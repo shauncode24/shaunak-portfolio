@@ -3,6 +3,8 @@ import floodAlert from '@/assets/projects/flood_alert.png';
 import nutriflow from '@/assets/projects/nutriflow.png';
 import zencare from '@/assets/projects/zencare.png';
 import portfolio from '@/assets/projects/portfolio.png';
+import crate from '@/assets/projects/crate.png';
+import altInvest from '@/assets/projects/altinvest.png';
 
 export const projectsData = [
     {
@@ -79,7 +81,7 @@ export const projectsData = [
         ],
         "preview": campusIntel,
         "date": "Jan 2026",
-        "role": "",
+        "role": "Sole Developer",
         "link": "",
         "github": "https://github.com/shauncode24/campus-intelligence"
     },
@@ -156,7 +158,7 @@ export const projectsData = [
         ],
         "preview": floodAlert,
         "date": "Nov 2025",
-        "role": "",
+        "role": "Full-Stack Developer",
         "link": "https://flood-alert-system.vercel.app/",
         "github": "https://github.com/shayaanamir/flood-alert-system"
     },
@@ -242,6 +244,163 @@ export const projectsData = [
         "role": "Full-Stack Developer",
         "link": "",
         "github": "https://github.com/shauncode24/Nutriflow"
+    },
+    {
+    "title": "Crate",
+    "technologies": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "Python",
+        "Spotify Web API (PKCE OAuth)",
+        "Gemini API",
+        "rapidfuzz",
+        "asyncio",
+        "Render",
+        "Vercel"
+    ],
+    "description": "Crate is a full-stack AI-assisted playlist importer that turns raw, unstructured tracklists — pasted text, messy lists, or prose — into fully matched Spotify playlists using LLM-based extraction and confidence-scored search resolution.",
+    "longDescription": "Crate was born from a practical frustration: importing large numbers of songs from posts, articles, or lists into Spotify by hand is slow and tedious. Crate automates the entire pipeline — a user pastes raw song text, an LLM (Gemini) extracts structured {title, artist} pairs along with a suggested playlist name and description, and the backend resolves each song against the Spotify Search API using a three-rung query ladder (field-qualified → plain-combined → title-only).\n\nEach candidate is scored using an explainable weighted formula (title similarity, artist similarity, popularity, with a modifier penalty for unrequested live/remix versions) and bucketed into auto-match, needs-review, or not-found. Ambiguous matches are surfaced in a batch review UI where the user can confirm, swap, or skip tracks in one pass before committing to a Spotify playlist.\n\nThe system is built as a monorepo (React + Vite frontend, FastAPI + Python backend) with production concerns baked in: bounded concurrency and 429 backoff for Spotify rate limits, a server-side in-memory match cache, LLM-assisted duplicate detection (parallelized with rapidfuzz + asyncio for large playlists), and a componentized, screen-by-screen UI architecture replacing an original ~1000-line monolithic pipeline file. It's deployed live with the backend on Render and frontend on Vercel.",
+    "features": [
+        "AI-Powered Extraction – Single LLM call parses messy, unstructured text into structured songs and suggests a playlist name/description.",
+        "Three-Rung Spotify Search Ladder – Field-qualified → plain-combined → title-only query fallback for maximum match coverage.",
+        "Explainable Scoring Engine – Weighted title/artist/popularity score with a live/remix modifier penalty, fully broken down in the UI.",
+        "Batch Review UI – Resolve all ambiguous matches in one screen with radio groups, manual re-search fallback, and atomic confirm.",
+        "Rate-Limit-Aware Resolution – Bounded concurrency with exponential backoff + jitter on Spotify 429s, streamed as live progress via NDJSON.",
+        "Server-Side Match Cache – In-memory resolution cache to avoid redundant Spotify calls within a session.",
+        "Smart Duplicate Detection – Exact + fuzzy (rapidfuzz) + LLM-confirmed near-duplicate checks against a target playlist, parallelized for speed.",
+        "Dry-Run Preview & Import Report – Full pre-commit review plus a post-import report breaking down added, skipped, not-found, and failed tracks."
+    ],
+    "motivation": "Crate started from a real, recurring annoyance: finding a list of songs somewhere — a blog post, a forum thread, a friend's text — and having no fast way to get them into Spotify without manually searching and adding each one. I wanted to build something that was both genuinely useful to me and resume-worthy: a clean, explainable pipeline rather than a black-box 'AI does everything' tool, where every match decision (score breakdown, query rung used, cache hit) is visible and auditable.",
+    "learnings": [
+        {
+            "title": "Explainable Matching & Scoring Design",
+            "description": "Building the resolution pipeline taught me how to design a scoring system that's both accurate and interpretable:",
+            "points": [
+                "Weighted multi-factor scoring (title similarity, artist similarity, popularity) instead of a single opaque confidence number",
+                "Handling ambiguity gracefully via auto/review/not-found bucketing thresholds",
+                "Applying penalty factors (e.g. live/remix) only when the original request didn't ask for them",
+                "Surfacing the full score breakdown in the UI so match decisions are auditable, not just trusted"
+            ],
+            "footer": "This shaped how I think about presenting AI/algorithmic decisions to users transparently rather than as a black box."
+        },
+        {
+            "title": "Rate-Limiting, Concurrency & Resilience",
+            "description": "Integrating real third-party API constraints into the core pipeline (not a side demo) taught me:",
+            "points": [
+                "Building a generic bounded-concurrency worker pool that preserves original ordering",
+                "Implementing exponential backoff with jitter to avoid thundering-herd retries on 429s",
+                "Streaming live progress and retry events to the frontend via NDJSON instead of a single blocking response",
+                "Treating rate limiting as a first-class pipeline feature, not an isolated developer tool"
+            ],
+            "footer": "This gave me hands-on experience with the kind of resilience engineering real production integrations require."
+        },
+        {
+            "title": "Performance Optimization Under Real Constraints",
+            "description": "Profiling and fixing a genuine slowdown on large playlists (~400 songs) taught me to diagnose before optimizing:",
+            "points": [
+                "Replacing O(n×m) difflib.SequenceMatcher loops with O(1) dict lookups on normalized titles",
+                "Swapping to rapidfuzz for C-optimized fuzzy matching",
+                "Parallelizing independent LLM verification calls with asyncio.gather + a bounded semaphore",
+                "Cutting runtime from 40–50s to ~15s while accepting irreducible Spotify pagination latency"
+            ],
+            "footer": "This reinforced measuring actual bottlenecks rather than guessing at optimizations."
+        },
+        {
+            "title": "Incremental Refactoring & Componentization",
+            "description": "Migrating a ~1000-line monolithic pipeline file into a clean architecture taught me discipline around refactor sequencing:",
+            "points": [
+                "Extracting existing logic exactly as-is before redesigning any UI around it",
+                "Splitting into a custom hook (state/handlers) plus pure presentational step components",
+                "Keeping feature-folder organization with colocated CSS instead of monolithic files",
+                "Catching regressions between playground/prototype versions and the polished production UI"
+            ],
+            "footer": "This experience sharpened my approach to large refactors: separate 'move' from 'change' whenever possible."
+        }
+    ],
+    "preview": crate,
+    "date": "Jul 2026",
+    "role": "Sole Developer",
+    "link": "https://crate-navy.vercel.app/",
+    "github": "https://github.com/shauncode24/crate"
+    },
+    {
+    "title": "AltInvest",
+    "technologies": [
+        "React",
+        "Vite",
+        "FastAPI",
+        "Python",
+        "MongoDB",
+        "Prophet",
+        "scikit-learn",
+        "TensorFlow",
+        "Framer Motion",
+        "Tailwind CSS"
+    ],
+    "description": "AltInvest (AI Asset Intelligence Platform) is an alternative investment analytics platform that combines price prediction, sentiment analysis, risk scoring, and NFT analytics into a single AI-powered composite metric — the AAI Score — to help users evaluate crypto and alternative assets.",
+    "longDescription": "AltInvest is a full-stack analytics platform built to bring institutional-grade intelligence to alternative asset investing — spanning crypto, NFTs, commodities, and tokenized real-world assets. The platform's centerpiece is the AAI (Alternative Asset Index) Score, a composite metric that blends ML-driven price forecasting, real-time sentiment analysis, and risk classification into a single explainable signal.\n\nThe architecture is split into independent, loosely-coupled services: a FastAPI backend that orchestrates requests, a dedicated ML microservice (Prophet + RandomForest + LSTM ensemble) serving 30-day price forecasts and risk scores, a sentiment engine that aggregates and scores news/social data using a VADER + FinBERT ensemble, and a polished React frontend built with an ultra-minimal, atmospheric design philosophy inspired by Apple, Linear, Vercel, and Notion.\n\nThe project is being built incrementally: the frontend and sentiment engine are functional, the ML microservice runs independently with pre-trained Prophet/RandomForest/LSTM models, and the AAI scoring engine currently blends real and mocked inputs while the remaining integration work (live price feeds, NFT backend, full explainability layer, end-to-end testing) is underway.",
+    "features": [
+        "AAI Score Engine – Composite scoring formula (40% prediction, 30% sentiment, 30% risk) that distills multiple signals into one explainable investment score.",
+        "ML Prediction Service – Standalone FastAPI microservice running Prophet, RandomForest, and LSTM models with an agreement/ensemble signal (STRONG_BUY / STRONG_SELL / UNCERTAIN).",
+        "Sentiment Engine – RSS + market-signal pipeline using a VADER/FinBERT ensemble with recency decay and trust-weighted source aggregation.",
+        "Risk Analytics – Dedicated risk classifier producing volatility, Sharpe ratio, and a contract-normalized 0–100 risk score.",
+        "Portfolio & Asset Dashboards – Real-time-styled dashboards for portfolio performance, trending assets, market depth, and asset-level intelligence.",
+        "NFT Analytics (in progress) – Frontend scaffolding in place for extending AAI scoring to NFT collections.",
+        "Minimal, Atmospheric UI – Restraint-first design system built with React, Framer Motion, and Tailwind, prioritizing whitespace and calm over data density."
+    ],
+    "motivation": "AltInvest was built to address a gap in alternative asset investing: the lack of a unified, explainable intelligence layer that ties together price prediction, market sentiment, and risk into one coherent signal. Rather than forcing investors to piece together data from disconnected dashboards, AltInvest consolidates prediction, sentiment, and risk models behind a single AAI Score — with the explicit goal of eventually making that score explainable, so users understand *why* an asset is scored the way it is, not just what the number is.",
+    "learnings": [
+        {
+            "title": "Multi-Service ML Architecture",
+            "description": "Designing the ML pipeline as an independent microservice taught key lessons in:",
+            "points": [
+                "Decoupling model training/inference from the main backend via a clean HTTP contract",
+                "Handling model cache loading, hot retraining, and graceful fallbacks (e.g. LSTM → Gradient Boosting when TensorFlow is unavailable)",
+                "Reconciling internal vs. contract-facing score conventions (e.g. inverted risk scores) without leaking implementation details across service boundaries",
+                "Building callable Python functions alongside HTTP endpoints for flexible integration"
+            ],
+            "footer": "This reinforced the value of strict, well-documented API contracts between independently developed services."
+        },
+        {
+            "title": "Composite Scoring & Explainability",
+            "description": "Building the AAI engine surfaced challenges around combining heterogeneous signals:",
+            "points": [
+                "Normalizing disparate inputs (raw prices, sentiment compounds, risk percentiles) onto a common 0–100 scale",
+                "Designing a weighted formula that degrades gracefully when some inputs are still mocked",
+                "Recognizing that a trustworthy score requires an explainability layer, not just a number",
+                "Iterating the formula in phases as real data sources came online"
+            ],
+            "footer": "This project underscored that a good composite metric is only as trustworthy as its transparency."
+        },
+        {
+            "title": "Design Restraint Over Data Density",
+            "description": "The frontend went through a deliberate design correction, teaching me:",
+            "points": [
+                "Why an overdesigned, widget-heavy dashboard can undermine trust in financial data",
+                "How whitespace, hierarchy, and atmosphere communicate confidence better than density",
+                "Applying calm, luxury-grade design language (inspired by Apple, Linear, Vercel, Notion) to a data-heavy domain",
+                "Balancing real-time-feeling UI (loading states, live badges) with a minimal aesthetic"
+            ],
+            "footer": "This shaped a lasting design philosophy: restraint and clarity outperform maximal information density."
+        },
+        {
+            "title": "Incremental Integration at Scale",
+            "description": "Working across frontend, backend, ML, and sentiment services in parallel required:",
+            "points": [
+                "Sequencing integration work so mocked data can be swapped for live data without breaking contracts",
+                "Coordinating shared schemas (Pydantic models) across independently developed services",
+                "Prioritizing end-to-end connectivity over polishing any single component in isolation",
+                "Planning for testing and validation as a distinct, later-phase milestone rather than an afterthought"
+            ],
+            "footer": "This project reinforced that integration — not any single component — is usually the hardest and most valuable part of a multi-service system."
+        }
+    ],
+    "preview": altInvest,
+    "date": "Ongoing",
+    "role": "Frontend and Sentiment Engine Engineer",
+    "link": null,
+    "github": "https://github.com/shayaanamir/AltInvest"
     },
     {
         "title": "ZenCare",

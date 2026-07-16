@@ -4,6 +4,7 @@ import { FiX } from 'react-icons/fi';
 import './Experience.css';
 import expBg from '@/assets/experience/exp_bg.png';
 import iconNew from '@/assets/experience/icon_new_exp.png';
+import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
 import ExperienceDetail from '../components/ExperienceDetail';
 import { experienceData } from '../data/experienceData';
@@ -69,7 +70,25 @@ export default function Experience({ onClose }) {
                                     <div className="exp-icon-container">
                                         <img src={iconNew} alt="New" className="exp-icon" />
                                         <img
-                                            src="https://media.licdn.com/dms/image/v2/D4D0BAQH9Tb4ebdY6YQ/company-logo_100_100/company-logo_100_100/0/1736855833945/hoc_logo?e=1772668800&v=beta&t=Jq8FN2PBuy6RDPF89HhhKy3wfGsVd1LEbE9pbX6QIp0"
+                                            src={experienceData.find(exp => exp.id === 'hoc')?.companyLogo}
+                                            alt="HOC Logo"
+                                            className="exp-logo-overlay"
+                                            style={{ width: '90%', height: '90%', top: '5%', left: '5%' }}
+                                        />
+                                    </div>
+                                    <span className="exp-label">HOC</span>
+                                </div>
+
+                                <div className="experience-connector-line"></div>
+
+                                <div
+                                    className="experience-node experience-node-new"
+                                    onClick={() => handleExperienceClick('hoc2')}
+                                >
+                                    <div className="exp-icon-container">
+                                        <img src={iconNew2} alt="New 2" className="exp-icon" />
+                                        <img
+                                            src={experienceData.find(exp => exp.id === 'hoc2')?.companyLogo}
                                             alt="HOC Logo"
                                             className="exp-logo-overlay"
                                             style={{ width: '90%', height: '90%', top: '5%', left: '5%' }}

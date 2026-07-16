@@ -1,10 +1,12 @@
+import hoClogo from '@/assets/experience/hoc_logo.jpeg';
+
 export const experienceData = [
   {
     id: 'hoc',
     title: 'Software Developer - Trainee (Internship)',
     role: 'Full Stack Developer Intern',
     company: 'House of Code (India) Pvt. Ltd.',
-    companyLogo: 'https://media.licdn.com/dms/image/v2/D4D0BAQH9Tb4ebdY6YQ/company-logo_100_100/company-logo_100_100/0/1736855833945/hoc_logo?e=1772668800&v=beta&t=Jq8FN2PBuy6RDPF89HhhKy3wfGsVd1LEbE9pbX6QIp0',
+    companyLogo: hoClogo,
     date: 'June 2025 - July 2025',
     type: 'Hybrid',
     location: 'Mumbai, India',
@@ -29,5 +31,38 @@ export const experienceData = [
     presentation: null,
     offerLetter: null,
     certificate: null
-  }
+  },
+  {
+  id: 'hoc2',
+  title: 'Software Developer - Trainee (Internship)',
+  role: 'Full Stack Developer Intern',
+  company: 'House of Code (India) Pvt. Ltd.',
+  companyLogo: hoClogo,
+  date: 'May 2026 - July 2026',
+  type: 'Hybrid',
+  location: 'Mumbai, India',
+  description: [
+    'Developed and enhanced multiple enterprise HR modules using ASP.NET Core, Angular, SQL Server, and REST APIs, delivering production-ready features across employee management, attendance, leave tracking, holiday management, and recognition workflows.',
+    'Refactored the portal architecture by consolidating 20+ fragmented pages into unified, role-aware workflows, improving navigation, maintainability, and overall user experience across the application.',
+    'Designed and built a responsive 6-step Employee Onboarding Wizard integrating 9 database entities, REST APIs, role-based authorization, comprehensive validation, and end-to-end employee profile management.',
+    'Implemented business-critical backend logic including country-aware attendance processing, eligibility-based workflows, role-specific access control, dynamic validations, and secure authentication features such as Forgot Password.',
+    'Collaborated in an Agile development environment to resolve production issues, optimize SQL queries, improve mobile responsiveness across the platform, and deliver scalable, maintainable solutions through code reviews and Git-based workflows.'
+  ],
+  techStack: [
+    'ASP.NET Core',
+    'Angular',
+    'C#',
+    'SQL Server',
+    'Entity Framework Core',
+    'REST APIs',
+    'JavaScript',
+    'TypeScript',
+    'DevExtreme',
+    'Git'
+  ],
+  linkedIn: 'https://www.linkedin.com/feed/update/urn:li:activity:7365595563913883650/',
+  presentation: null,
+  offerLetter: null,
+  certificate: null
+}
 ];
