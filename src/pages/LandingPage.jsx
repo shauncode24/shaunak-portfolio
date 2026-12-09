@@ -14,7 +14,7 @@ import bgDay from '@/assets/landing_page/bg_day.png';
 import bgSunrise from '@/assets/landing_page/bg_sunrise.png';
 import bgSunset from '@/assets/landing_page/bg_sunset_3.png';
 import fireplace from '@/assets/landing_page/fireplace_2.gif';
-import fireplaceExtinguish from '@/assets/landing_page/fireplace_extinguish.gif';
+import fireplaceExtinguish from '@/assets/landing_page/fireplace_extinguish_2.gif';
 import FireplaceEffects from '@/components/SmokeEffect';
 import RainEffect from '@/components/RainEffect';
 
