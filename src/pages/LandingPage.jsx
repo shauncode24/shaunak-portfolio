@@ -9,10 +9,10 @@ import { useParallax } from '@/hooks/useParallax';
 import { useAssetLoader } from '@/hooks/useAssetLoader';
 
 // Assets
-import bgNight from '@/assets/landing_page/bg_night.png';
-import bgDay from '@/assets/landing_page/bg_day.png';
-import bgSunrise from '@/assets/landing_page/bg_sunrise.png';
-import bgSunset from '@/assets/landing_page/bg_sunset_3.png';
+import bgNight from '@/assets/landing_page/bg_night_new.png';
+import bgDay from '@/assets/landing_page/bg_day_new.png';
+import bgSunrise from '@/assets/landing_page/bg_sunrise_new.png';
+import bgSunset from '@/assets/landing_page/bg_sunset_new_1.png';
 import fireplace from '@/assets/landing_page/fireplace_2.gif';
 import fireplaceExtinguish from '@/assets/landing_page/fireplace_extinguish_2.gif';
 import FireplaceEffects from '@/components/SmokeEffect';
