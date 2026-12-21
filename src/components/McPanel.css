@@ -14,9 +14,10 @@
     --mc-edge: #000000;
     --mc-text: #ffffff;
     --mc-text-shadow: #3f3f3f;
-    --mc-stone: #8d8d8d;
+    --mc-stone: #7a7a7a;
     --mc-stone-hi: rgba(170, 170, 170, 0.85); /* inner top + left border: #aaaaaa, slightly see-through */
-    --mc-stone-lo: #1f1f1faf;                    /* inner bottom + right border: much darker, fully opaque */
+    --mc-stone-lo: #1f1f1f44;                    /* inner bottom + right border: much darker, fully opaque */
+    --mc-glass: linear-gradient(rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.075)); /* flat tint shared by the body and the tabs, so both read as the same pane of glass */
     --mc-erode: #0c0d11;                       /* surface colour behind the text; used to thin the font (see text-stroke below) */
 }
 
@@ -28,9 +29,9 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    background: rgba(9, 10, 14, 0.8);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.8); /* more see-through: the blurred world shows behind everything */
+    backdrop-filter: blur(1px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
     font-family: var(--mc-font);
     font-size: 24px;
     line-height: 32px;
@@ -47,9 +48,11 @@
 /* ---------- Top bar + tabs ---------- */
 .mc-screen__bar {
     flex-shrink: 0;
-    height: 64px;
+    height: 80px;
     display: flex;
     align-items: stretch;
+    position: relative;
+    z-index: 1; /* paint above the body so the black border under the divider is not covered */
     background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.25));
 }
 
@@ -61,8 +64,8 @@
     justify-content: center;
     font: inherit;
     text-shadow: 2px 2px 0 var(--mc-text-shadow);
-    border-bottom: 2px solid var(--mc-line);
-    box-shadow: 0 2px 0 var(--mc-edge);
+    border-bottom: 3.5px solid #3a3b3d;
+    box-shadow: 0 3px 0 var(--mc-edge);
 }
 
 .mc-screen__tabs {
@@ -76,23 +79,31 @@
    so the line breaks under the active tab exactly like the game. */
 .mc-screen__tabfill {
     flex: 0 0 11.5%;
-    border-bottom: 2px solid var(--mc-line);
-    box-shadow: 0 2px 0 var(--mc-edge);
+    border-bottom: 3.5px solid #3a3b3d;
+    box-shadow: 0 3px 0 var(--mc-edge);
 }
 
 .mc-screen__tabcell {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
-    padding: 12px 5px 0;
-    border-bottom: 2px solid var(--mc-line);
-    box-shadow: 0 2px 0 var(--mc-edge);
+    padding: 20px 3px 0; /* 3px each side = 6px between neighbouring tabs; the divider stays unbroken */
+    border-bottom: 3.5px solid #3a3b3d;
+    box-shadow: 0 3px 0 var(--mc-edge);
 }
 
 .mc-screen__tabcell.is-active {
-    padding: 0 5px;
+    padding: 6px 0 0; /* sits a little higher than the other tabs, but its top border stays fully visible */
     border-bottom: 0;
     box-shadow: none;
+}
+
+/* keep the 6px gap beside the open tab now that it has no side padding */
+.mc-screen__tabcell.is-active + .mc-screen__tabcell {
+    padding-left: 6px;
+}
+.mc-screen__tabcell:has(+ .mc-screen__tabcell.is-active) {
+    padding-right: 6px;
 }
 
 .mc-screen__tab {
@@ -102,25 +113,41 @@
     align-items: center;
     justify-content: center;
     padding: 0 8px;
-    background: #000;
-    border: 2px solid var(--mc-line);
+    background: transparent; /* unselected tabs: see-through over the bar */
+    /* outer border: black. inner border: #3a3b3d (white on hover), drawn as an inset shadow */
+    border: 3px solid var(--mc-edge);
     border-bottom: 0;
     border-radius: 0;
+    box-shadow:
+        inset 3.5px 0 0 #3a3b3d,
+        inset -3.5px 0 0 #3a3b3d,
+        inset 0 3.5px 0 #3a3b3d;
     color: var(--mc-text);
     font-family: var(--mc-font);
-    font-size: 24px;
+    font-size: 48px;
     line-height: 32px;
     text-shadow: 2px 2px 0 var(--mc-text-shadow);
+    font-family: 'Minecraft-Buttons';
+    -webkit-text-stroke: 0; /* no outline on the tab text */
     cursor: pointer;
 }
 
 .mc-screen__tab:hover {
-    background: #161616;
+    box-shadow:
+        inset 3.5px 0 0 #fff,
+        inset -3.5px 0 0 #fff,
+        inset 0 3.5px 0 #fff;
 }
 
 .mc-screen__tabcell.is-active .mc-screen__tab {
-    background: transparent;
-    border-top: 0;
+    background: var(--mc-glass); /* selected tab: same glass as the body */
+    /* no black side border: the grey side lines run straight into the divider */
+    border-left: 0;
+    border-right: 0;
+    box-shadow:
+        inset 3.5px 0 0 #3a3b3d,
+        inset -3.5px 0 0 #3a3b3d,
+        inset 0 3.5px 0 #3a3b3d;
     padding-bottom: 6px;
     cursor: default;
 }
@@ -140,7 +167,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -4px;
+    bottom: -28px;
     height: 3px;
     background: #fff;
 }
@@ -165,6 +192,8 @@
     display: flex; /* lets the content column stretch to the full height */
     scrollbar-width: thin;
     scrollbar-color: var(--mc-line) transparent;
+    /* glassmorphism: frosted tint and soft sheen */
+    background: var(--mc-glass);
 }
 
 .mc-screen__body::-webkit-scrollbar {
@@ -197,14 +226,14 @@
     justify-content: center;
     align-items: stretch;
     gap: 38px;
-    padding: 18px 24px 20px;
-    border-top: 2px solid var(--mc-line);
-    box-shadow: 0 -2px 0 var(--mc-edge);
+    padding: 30px 24px 34px; /* taller footer = shorter main body */
+    border-top: 3.5px solid #3a3b3d;
+    box-shadow: 0 -3px 0 var(--mc-edge);
     background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.5));
 }
 
 .mc-screen__footer .mc-button-ui {
-    flex: 0 1 446px;
+    flex: 0 1 480px;
     min-width: 0;
 }
 
@@ -215,27 +244,31 @@
     justify-content: center;
     gap: 12px;
     min-width: 200px;
-    min-height: 52px;
+    min-height: 58px;
     padding: 6px 18px 10px;
     box-sizing: border-box;
     border: 0;
     border-radius: 0;
     background-color: var(--mc-stone);
-    background-image: url('../assets/ui/stone_noise.png'); /* 64px speckle tile shown at 3x, so every speck is 3px */
-    background-size: 192px 192px;
+    background-image: url('../assets/ui/stone_noise.png'); /* 64px speckle tile shown at 4x, so every speck is 4px */
+    background-size: 256px 256px;
     image-rendering: pixelated;
     box-shadow:
-        0 0 0 2px var(--mc-edge),
+        0 0 0 3px var(--mc-edge),
         inset -3px 0 0 var(--mc-stone-lo),  /* right: 3px */
-        inset 0 -6px 0 var(--mc-stone-lo),  /* bottom: taller, 6px */
+        inset 0 -7px 0 var(--mc-stone-lo),  /* bottom: taller, 6px */
         inset 3px 3px 0 var(--mc-stone-hi); /* top + left: 3px */
     color: var(--mc-text);
     font-family: var(--mc-font);
-    font-size: 24px;
+    font-size: 48px; /* Minecraft-Buttons: 1 font px = size/16, so keep a multiple of 16 */
     line-height: 32px;
     text-decoration: none;
-    text-shadow: 2px 2px 0 var(--mc-text-shadow);
-    -webkit-text-stroke: 0.5px var(--mc-stone);
+    text-shadow: 3px 3px 0px #3f3f3f;
+    font-family: 'Minecraft-Buttons';
+    -webkit-text-stroke: 0; /* no stroke: keeps pixel edges sharp (overrides the inherited .mc-screen stroke) */
+    letter-spacing: 1.2px;
+    -webkit-font-smoothing: none;
+    text-rendering: optimizeSpeed;
     cursor: pointer;
 }
 
@@ -243,37 +276,27 @@
     width: min(100%, 626px);
 }
 
-.mc-button-ui:hover:not(:disabled):not([aria-disabled='true']) {
-    background-color: #a2a2b0;
-    -webkit-text-stroke-color: #a2a2b0;
+.mc-button-ui:hover:not(:disabled):not([aria-disabled='true']),
+.mc-button-ui:active:not(:disabled) {
+    /* only the outer border turns white; everything else stays as-is */
     box-shadow:
-        0 0 0 2px #ffffff,
-        inset -3px 0 0 #2a2a33,
-        inset 0 -6px 0 #2a2a33,
-        inset 3px 3px 0 rgba(200, 200, 215, 0.9);
+        0 0 0 3px #ffffff,
+        inset -3px 0 0 var(--mc-stone-lo),
+        inset 0 -6px 0 var(--mc-stone-lo),
+        inset 3px 3px 0 var(--mc-stone-hi);
 }
 
-.mc-button-ui:active:not(:disabled) {
-    padding-top: 9px;
-    padding-bottom: 7px;
-    box-shadow:
-        0 0 0 2px #ffffff,
-        inset -3px 0 0 var(--mc-stone-hi),
-        inset 0 -3px 0 var(--mc-stone-hi),
-        inset 3px 6px 0 var(--mc-stone-lo);
-}
 
 .mc-button-ui:disabled,
 .mc-button-ui[aria-disabled='true'] {
     background-color: #4d4d4d;
-    -webkit-text-stroke-color: #4d4d4d;
     box-shadow:
-        0 0 0 2px var(--mc-edge),
+        0 0 0 3px var(--mc-edge),
         inset -3px 0 0 #1a1a1a,
         inset 0 -6px 0 #1a1a1a,
         inset 3px 3px 0 #666;
     color: #8c8c8c;
-    text-shadow: 2px 2px 0 #2a2a2a;
+    text-shadow: none;
     cursor: not-allowed;
 }
 
@@ -370,16 +393,16 @@
         line-height: 24px;
     }
     .mc-screen__bar {
-        height: 56px;
+        height: 68px;
     }
     .mc-screen__tabfill {
         flex-basis: 0;
     }
     .mc-screen__tabcell {
-        padding: 10px 3px 0;
+        padding: 14px 3px 0;
     }
     .mc-screen__tabcell.is-active {
-        padding: 0 3px;
+        padding: 4px 0 0;
     }
     .mc-screen__tab {
         font-size: 16px;
