@@ -1,0 +1,287 @@
+/* ============================================================
+   McPanel - shared Minecraft inventory-style window
+   Palette taken from the existing Skills crafting UI.
+   ============================================================ */
+
+.mc-panel,
+.mc-slot,
+.mc-button-ui {
+    --mc-gray: #c6c6c6;
+    --mc-gray-dark: #8b8b8b;
+    --mc-white: #ffffff;
+    --mc-shadow: #555555;
+    --mc-slot-shadow: #373737;
+    --mc-black: #000000;
+    --mc-text: #3f3f3f;
+    --mc-red: #b3302a;
+    --mc-red-hi: #e0554d;
+    --mc-red-lo: #6e1a16;
+}
+
+/* ---------- Backdrop ---------- */
+.mc-panel-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    /* Same darkening the game uses behind its menus: no blur, just a dim gradient */
+    background: linear-gradient(rgba(16, 16, 16, 0.75), rgba(16, 16, 16, 0.85));
+    cursor: default;
+}
+
+/* ---------- Frame ---------- */
+.mc-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: var(--mc-panel-width, min(92vw, 880px));
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box;
+    padding: 16px 18px 18px;
+    background: var(--mc-gray);
+    border: 4px solid;
+    border-color: var(--mc-white) var(--mc-shadow) var(--mc-shadow) var(--mc-white);
+    /* black outer outline + hard offset shadow, like the vanilla GUI */
+    box-shadow:
+        0 0 0 3px var(--mc-black),
+        6px 6px 0 3px rgba(0, 0, 0, 0.35);
+    border-radius: 0;
+    outline: none;
+    font-family: 'Minecraft-Regular', monospace;
+    word-spacing: 0.4em;
+    color: var(--mc-text);
+    image-rendering: pixelated;
+}
+
+.mc-panel img {
+    image-rendering: pixelated;
+}
+
+/* ---------- Header ---------- */
+.mc-panel__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+    margin: 0 0 12px;
+    padding-right: 44px; /* room for the close button */
+    flex-shrink: 0;
+}
+
+.mc-panel__title {
+    margin: 0;
+    font-family: inherit;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--mc-text);
+    letter-spacing: 0.04em;
+}
+
+.mc-panel__header-extra {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Body ---------- */
+.mc-panel__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-shadow) var(--mc-gray-dark);
+}
+
+.mc-panel__body::-webkit-scrollbar {
+    display: block;
+    width: 10px;
+}
+.mc-panel__body::-webkit-scrollbar-track {
+    background: var(--mc-gray-dark);
+    border-left: 2px solid var(--mc-slot-shadow);
+}
+.mc-panel__body::-webkit-scrollbar-thumb {
+    background: var(--mc-gray);
+    border: 2px solid;
+    border-color: var(--mc-white) var(--mc-shadow) var(--mc-shadow) var(--mc-white);
+}
+
+/* ---------- Close button (pixel red X) ---------- */
+.mc-panel__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mc-red);
+    border: 3px solid;
+    border-color: var(--mc-red-hi) var(--mc-red-lo) var(--mc-red-lo) var(--mc-red-hi);
+    box-shadow: 0 0 0 2px var(--mc-black);
+    color: var(--mc-white);
+    font-family: 'Minecraft-Bold', 'Minecraft-Regular', monospace;
+    font-size: 18px;
+    line-height: 1;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.mc-panel__close:hover {
+    background: #cf4038;
+}
+
+.mc-panel__close:active {
+    background: var(--mc-red-lo);
+    border-color: var(--mc-red-lo) var(--mc-red-hi) var(--mc-red-hi) var(--mc-red-lo);
+}
+
+.mc-panel__close:focus-visible,
+.mc-slot:focus-visible,
+.mc-button-ui:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------- Variants ---------- */
+
+/* dark: recipe book / advancements */
+.mc-panel--dark {
+    background: #373737;
+    color: #e8e8e8;
+    border-color: #6b6b6b #151515 #151515 #6b6b6b;
+}
+.mc-panel--dark .mc-panel__title {
+    color: #f0f0f0;
+}
+
+/* parchment: written book pages */
+.mc-panel--parchment {
+    background: #f4e6c3;
+    color: #3b2a14;
+    border-color: #a8703c #5b3a1c #5b3a1c #a8703c;
+    box-shadow:
+        0 0 0 3px var(--mc-black),
+        6px 6px 0 3px rgba(0, 0, 0, 0.35);
+}
+.mc-panel--parchment .mc-panel__title {
+    color: #3b2a14;
+}
+.mc-panel--parchment .mc-panel__body {
+    scrollbar-color: #a8703c #e6d3a4;
+}
+
+/* ---------- McSlot ---------- */
+.mc-slot {
+    --mc-slot-size: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--mc-slot-size);
+    height: var(--mc-slot-size);
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--mc-gray-dark);
+    border: 4px solid;
+    border-color: var(--mc-slot-shadow) var(--mc-white) var(--mc-white) var(--mc-slot-shadow);
+    border-radius: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+.mc-slot img {
+    max-width: 80%;
+    max-height: 80%;
+    image-rendering: pixelated;
+}
+
+.mc-slot.is-clickable {
+    cursor: pointer;
+}
+
+.mc-slot.is-clickable:hover,
+.mc-slot.is-active {
+    /* vanilla hover: lighter slot with a translucent white highlight */
+    background: #a9a9a9;
+    box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.18);
+}
+
+.mc-slot.is-active {
+    outline: 3px solid var(--mc-white);
+    outline-offset: -3px;
+}
+
+/* ---------- McButton ---------- */
+.mc-button-ui {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    min-height: 36px;
+    padding: 6px 16px;
+    box-sizing: border-box;
+    background: #7a7a7a;
+    border: 3px solid;
+    border-color: #b9b9b9 #3a3a3a #3a3a3a #b9b9b9;
+    box-shadow: 0 0 0 2px var(--mc-black);
+    color: #f0f0f0;
+    font-family: 'Minecraft-Regular', monospace;
+    font-size: 16px;
+    word-spacing: 0.4em;
+    text-shadow: 2px 2px 0 #333;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.mc-button-ui:hover {
+    background: #8a8aa8;
+    border-color: #ffffff #4a4a5a #4a4a5a #ffffff;
+    color: #ffffa0;
+}
+
+.mc-button-ui:active {
+    background: #555;
+    border-color: #3a3a3a #b9b9b9 #b9b9b9 #3a3a3a;
+}
+
+.mc-button-ui:disabled {
+    background: #5a5a5a;
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.mc-button-ui--danger {
+    background: var(--mc-red);
+    border-color: var(--mc-red-hi) var(--mc-red-lo) var(--mc-red-lo) var(--mc-red-hi);
+}
+.mc-button-ui--danger:hover {
+    background: #cf4038;
+    border-color: #ff8a82 var(--mc-red-lo) var(--mc-red-lo) #ff8a82;
+    color: #fff;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .mc-panel {
+        padding: 12px 12px 14px;
+    }
+    .mc-panel__title {
+        font-size: 20px;
+    }
+    .mc-slot {
+        width: min(var(--mc-slot-size), 56px);
+        height: min(var(--mc-slot-size), 56px);
+    }
+}
