@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import './Homepage.css';
 import Projects from './Projects';
-import aboutBg from '@/assets/about_me/about_me_bg_10.png';
+import aboutBg from '@/assets/about_me/about_me_bg_33.png';
 import AboutMe from './AboutMe';
 import Skills from './Skills';
 import Experience from './Experience';
@@ -197,18 +197,8 @@ export default function Homepage() {
                 onClick={actions.playDogBark}
             />
 
-            <img
-                className={`homepage-fireplace ${isLoaded ? 'appear' : ''}`}
-                src={fireplace}
-                alt="Fireplace"
-            />
 
-            <div className={`homepage-fire-effects ${isLoaded ? 'appear' : ''}`}>
-                <FireplaceEffects
-                    className="homepage-fireplace-canvas"
-                    style={{ opacity: 0.8 }}
-                />
-            </div>
+
 
             <div className={`mobile-nav ${isLoaded && !activeComponent ? 'appear' : ''}`}>
                 <a
