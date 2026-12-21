@@ -1,648 +1,274 @@
-.aboutmeinfo-container {
+/* About Me - tabs inside McPanel (Minecraft.ttf only; sizes are multiples of 8) */
+
+/* ---------- Player tab: viewer + written book ---------- */
+.about-tabpanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.about-player-tab {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+    gap: 32px;
+    align-items: stretch;
+    min-height: 420px;
+    max-height: 640px;
+}
+
+.about-viewer {
+    position: relative;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 88%, rgba(255, 190, 120, 0.22), transparent 62%),
+        linear-gradient(#1b1b1b, #0b0b0b);
+    border: 2px solid var(--mc-line);
+    box-shadow: 0 0 0 2px #000;
+}
+
+.about-nametag {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 0 10px 2px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    white-space: nowrap;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    pointer-events: none;
+}
+
+.about-character-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+}
+.about-character-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+.about-tilt {
+    position: relative;
+    transition: transform 0.12s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.about-character {
+    display: block;
+    height: clamp(240px, 44vh, 380px);
+    width: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+    transition: opacity 0.2s ease-in-out;
+}
+
+.about-character--wave {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 20;
-    background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
+    z-index: 2;
+}
+
+.about-viewer__hint {
+    padding: 10px 0 12px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #8c8c8c;
+    text-shadow: 2px 2px 0 #1f1f1f;
+}
+
+/* Written book */
+.about-book {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 22px 28px 18px;
+    box-sizing: border-box;
+    background: #f4e6c3;
+    border: 2px solid #a8703c;
+    box-shadow: 0 0 0 2px #000;
+    color: #3b2a14;
+    -webkit-text-stroke: 0.5px #f4e6c3; /* thin the font on the parchment */
+}
+
+.about-book__heading {
+    margin: 0 0 14px;
+    font-family: inherit;
+    font-weight: normal;
+    font-size: 40px;
+    line-height: 48px;
+    color: #3b2a14;
+    -webkit-text-stroke: 0.8px #f4e6c3; /* larger text needs a bit more thinning */
+}
+
+.about-book__text {
+    flex: 1;
+    margin: 0;
+    font-size: 32px;
+    line-height: 40px;
+    animation: aboutPageIn 0.25s ease-out;
+}
+
+@keyframes aboutPageIn {
+    from { opacity: 0; transform: translateX(8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.about-book__nav {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    margin-top: 14px;
 }
 
-::-webkit-scrollbar {
-  display: none;
+.about-book__counter {
+    font-size: 24px;
+    color: #5b3a1c;
 }
 
-.aboutme-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  z-index: 1;
+.about-page-btn.mc-button-ui {
+    min-width: 56px;
+    min-height: 44px;
+    padding: 2px 14px 6px;
 }
 
-.aboutme-content-wrapper {
-  position: relative;
-  z-index: 2;
-  max-width: 1300px;
-  width: 90%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ---------- Stats tab ---------- */
+.about-stats-tab {
+    max-width: 760px;
+    margin: 0 auto;
 }
 
-.aboutme-glass-panel {
-  background: rgba(28, 22, 16, 0.62);
-  backdrop-filter: blur(9px) saturate(130%);
-  border: 1px solid rgba(255, 200, 150, 0.3);
-  border-radius: 16px;
-  padding: 54px 52px;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  display: flex;
-  gap: 100px;
-  align-items: center;
-  width: 100%;
+.about-stats {
+    margin: 0;
+    border: 2px solid var(--mc-line);
+    box-shadow: 0 0 0 2px #000;
+    background: rgba(0, 0, 0, 0.45);
 }
 
-.aboutme-left {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding-top: 30px;
-}
-
-.minecraft-nametag {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: "Silkscreen", sans-serif;
-  font-weight: 400;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  color: #7DD3FC;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 4px 12px;
-  border-radius: 3px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-  white-space: nowrap;
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: geometricPrecision;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.aboutme-character {
-  height: 320px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
-  margin-bottom: 20px;
-}
-
-.aboutme-right {
-  flex: 1;
-  min-width: 0;
-}
-
-.aboutme-heading {
-  font-family: "Minecraft", sans-serif;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  letter-spacing: 0.08em;
-  color: #F5F1E6;
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: geometricPrecision;
-  text-shadow: 1px 2px 4px rgba(255, 255, 255, 0.54);
-  margin-bottom: 50px;
-}
-
-.aboutme-body {
-  font-family: "Inter", "Quicksand", system-ui, sans-serif;
-  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
-  color: #f8f8f8;
-  line-height: 2.1;
-  letter-spacing: 0.3px;
-  font-weight: 400;
-  margin-bottom: 2rem;
-}
-
-.aboutme-body p {
-  margin-bottom: 1.8rem;
-}
-
-.aboutme-body p:last-of-type {
-  margin-bottom: 0;
-}
-
-.aboutme-body strong {
-  color: #FFD89B;
-  font-weight: 700;
-}
-
-.about-content-body-rotating-text {
-  font-family: "Inter", "Quicksand", system-ui, sans-serif;
-  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
-  color: #FFEFD5;
-  font-weight: 500;
-  line-height: 2.1;
-  letter-spacing: 0.3px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 200, 150, 0.2);
-}
-
-.rotating-text-gradient {
-  display: inline-flex;
-  white-space: nowrap;
-  color: #FCD34D;
-  font-weight: 700;
-}
-
-/* Tablet Landscape (1024px - 1280px) */
-@media (max-width: 1280px) and (min-width: 1025px) {
-  .aboutme-content-wrapper {
-    width: 92%;
-    max-width: 1200px;
-  }
-
-  .aboutme-glass-panel {
-    padding: 48px 44px;
-    gap: 80px;
-  }
-
-  .aboutme-character {
-    height: 280px;
-  }
-
-  .aboutme-heading {
-    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-    margin-bottom: 40px;
-  }
-
-  .aboutme-body {
-    font-size: clamp(0.92rem, 1.02vw, 1.05rem);
-  }
-}
-
-/* Tablet Portrait & Small Laptops (768px - 1024px) */
-@media (max-width: 1024px) {
-  .aboutme-content-wrapper {
-    width: 94%;
-    max-width: 900px;
-  }
-
-  .aboutme-glass-panel {
-    flex-direction: column;
-    align-items: center;
-    padding: 40px 36px;
-    gap: 40px;
-  }
-  
-  .aboutme-left {
-    padding-top: 20px;
-  }
-
-  .aboutme-character {
-    height: 260px;
-  }
-  
-  .aboutme-right {
-    width: 100%;
-  }
-
-  .aboutme-heading {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 35px;
-    text-align: center;
-  }
-
-  .aboutme-body {
-    font-size: clamp(0.9rem, 1vw, 1.05rem);
-    line-height: 1.9;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: clamp(0.9rem, 1vw, 1.05rem);
-    justify-content: center;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.8rem;
-    padding: 3px 10px;
-  }
-}
-
-/* Tablet Landscape (768px - 1024px landscape) */
-@media (max-width: 1024px) and (orientation: landscape) and (min-width: 769px) {
-  .aboutme-content-wrapper {
-    width: 96%;
-    max-height: 92vh;
-    overflow-x: hidden;
-    align-items: flex-start;
-  }
-
-  .aboutme-glass-panel {
-    flex-direction: row;
-    padding: 32px 40px;
-    gap: 60px;
-  }
-
-  .aboutme-left {
-    padding-top: 15px;
-  }
-
-  .aboutme-character {
-    height: 220px;
-  }
-
-  .aboutme-heading {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    margin-bottom: 25px;
-    text-align: left;
-  }
-
-  .aboutme-body {
-    font-size: 0.88rem;
-    line-height: 1.7;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 1.2rem;
-  }
-
-  .about-content-body-rotating-text {
-    padding-top: 1rem;
-    font-size: 0.88rem;
-    justify-content: flex-start;
-  }
-}
-
-/* Mobile Landscape (481px - 768px landscape) */
-@media (max-width: 768px) and (orientation: landscape) {
-  .aboutme-content-wrapper {
-    width: 96%;
-    max-height: 90vh;
-    overflow-y: auto;
-    align-items: flex-start;
-  }
-
-  .aboutme-glass-panel {
-    flex-direction: row;
-    padding: 16px 24px;
-    gap: 30px;
-  }
-
-  .aboutme-left {
-    padding-top: 10px;
-    flex-shrink: 0;
-  }
-
-  .aboutme-character {
-    height: 150px;
-    margin-bottom: 8px;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-  }
-
-  .aboutme-heading {
-    font-size: 1.5rem;
-    margin-bottom: 15px;
-    text-align: left;
-  }
-
-  .aboutme-body {
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 0.8rem;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: 0.8rem;
-    padding-top: 0.6rem;
-    justify-content: flex-start;
-  }
-}
-
-/* Tablet Portrait & Mobile (max-width: 768px) */
-@media (max-width: 768px) {
-  /* .aboutmeinfo-container { 
-    align-items: flex-start;
-  } */
-
-  .aboutme-content-wrapper {
-    width: 95%;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-
-  .aboutme-glass-panel {
-    flex-direction: column;
-    padding: 28px 24px;
-    gap: 28px;
-  }
-  
-  .aboutme-left {
-    padding-top: 25px;
-  }
-
-  .aboutme-character {
-    height: 200px;
-  }
-  
-  .aboutme-heading {
-    font-size: 2rem;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-
-  .aboutme-body {
-    font-size: 0.9rem;
-    line-height: 1.7;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 1.4rem;
-  }
-
-  .about-content-body-rotating-text {
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-    justify-content: center;
-    padding-top: 1.2rem;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.75rem;
-    padding: 3px 9px;
-    top: 0px;
-  }
-}
-
-/* Mobile Portrait (max-width: 640px) */
-@media (max-width: 640px) and (orientation: portrait) {
-  .aboutme-content-wrapper {
-    width: 96%;
-    max-height: 88vh;
-    overflow-x: hidden;
-    align-items: flex-start;
-  }
-
-  .aboutme-glass-panel {
-    padding: 28px 20px 24px 20px;
-    gap: 24px;
-  }
-
-  .aboutme-left {
-    padding-top: 30px;
-  }
-
-  .minecraft-nametag {
-    top: 2px;
-  }
-
-  .aboutme-character {
-    height: 170px;
-  }
-
-  .aboutme-heading {
-    font-size: 1.85rem;
-    margin-bottom: 20px;
-  }
-
-  .aboutme-body {
-    font-size: 0.88rem;
-    line-height: 1.65;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 1.2rem;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: 0.88rem;
-    padding-top: 1rem;
-  }
-}
-
-/* Small Mobile Portrait (max-width: 480px) */
-@media (max-width: 480px) and (orientation: portrait) {
-  .aboutme-content-wrapper {
-    width: 97%;
-    max-height: 86vh;
-  }
-
-  .aboutme-glass-panel {
-    padding: 64px 16px 20px 16px;
-    gap: 20px;
-  }
-  
-  .aboutme-left {
-    padding-top: 28px;
-  }
-
-  .aboutme-character {
-    height: 150px;
-    margin-bottom: 12px;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-    top: 2px;
-  }
-  
-  .aboutme-heading {
-    font-size: 1.7rem;
-    margin-bottom: 18px;
-  }
-
-  .aboutme-body {
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 1rem;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: 0.85rem;
-    padding-top: 0.9rem;
-  }
-}
-
-/* Extra Small Mobile Portrait (max-width: 380px) */
-@media (max-width: 380px) and (orientation: portrait) {
-  .aboutme-content-wrapper {
-    width: 98%;
-    max-height: 84vh;
-  }
-
-  .aboutme-glass-panel {
-    padding: 24px 12px 16px 12px;
+.about-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 16px;
-  }
-
-  .aboutme-left {
-    padding-top: 26px;
-  }
-
-  .aboutme-character {
-    height: 130px;
-    margin-bottom: 10px;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.65rem;
-    padding: 2px 6px;
-    top: 2px;
-  }
-
-  .aboutme-heading {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-  }
-
-  .aboutme-body {
-    font-size: 0.8rem;
-    line-height: 1.55;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 0.9rem;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: 0.8rem;
-    padding-top: 0.8rem;
-  }
+    padding: 12px 20px 14px;
 }
 
-/* Small Mobile Landscape (max-width: 640px landscape) */
-@media (max-width: 640px) and (orientation: landscape) {
-  .aboutme-content-wrapper {
-    width: 98%;
-    max-height: 92vh;
-    overflow-y: auto;
-  }
-
-  .aboutme-glass-panel {
-    flex-direction: row;
-    padding: 20px 24px;
-    gap: 32px;
-  }
-
-  .aboutme-left {
-    padding-top: 8px;
-  }
-
-  .aboutme-character {
-    height: 160px;
-    margin-bottom: 8px;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.68rem;
-    padding: 2px 7px;
-  }
-
-  .aboutme-heading {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-    text-align: left;
-  }
-
-  .aboutme-body {
-    font-size: 0.78rem;
-    line-height: 1.5;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 0.9rem;
-  }
-
-  .about-content-body-rotating-text {
-    font-size: 0.78rem;
-    padding-top: 0.7rem;
-    justify-content: flex-start;
-  }
+/* alternating rows like the in-game Statistics list */
+.about-stat:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.06);
 }
 
-/* Extra Small Mobile Landscape (max-width: 480px landscape) */
-@media (max-width: 480px) and (orientation: landscape) {
-  .aboutme-content-wrapper {
-    width: 99%;
-    max-height: 94vh;
-  }
-
-  .aboutme-glass-panel {
-    padding: 16px 20px;
-    gap: 24px;
-  }
-
-  .aboutme-character {
-    height: 140px;
-    margin-bottom: 6px;
-  }
-
-  .minecraft-nametag {
-    font-size: 0.62rem;
-    padding: 2px 6px;
-  }
-
-  .aboutme-heading {
-    font-size: 1.3rem;
-    margin-bottom: 14px;
-  }
-
-  .aboutme-body {
-    font-size: 0.75rem;
-    line-height: 1.45;
-  }
-
-  .aboutme-body p {
-    margin-bottom: 0.8rem;
-  }
-
-
-  .about-content-body-rotating-text {
-    font-size: 0.75rem;
-    padding-top: 0.6rem;
-  }
+.about-stat dt {
+    margin: 0;
+    color: #c8c8c8;
 }
 
-.aboutme-glass-panel {
-  position: relative; /* Ensure close button positions correctly */
+.about-stat dd {
+    margin: 0;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #3f3f3f;
 }
 
-/* Mobile Close Button */
-.aboutme-mobile-close {
-  display: none;
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 30px;
-  height: 30px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  color: white;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 100;
-  backdrop-filter: blur(4px);
-  padding: 0;
-}
-
-@media (max-width: 768px) {
-  .aboutme-mobile-close {
+/* Hobbies: rotating text */
+.about-hobbies {
     display: flex;
-  }
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 2px solid var(--mc-line);
+    box-shadow: 0 -2px 0 #000;
+    line-height: 40px;
+    color: #d8d8d8;
 }
 
+.about-hobbies__rotating {
+    display: inline-flex;
+    white-space: nowrap;
+    color: #ffaa00; /* Minecraft gold */
+    text-shadow: 2px 2px 0 #3f2a00;
+}
+
+.about-hobbies__split {
+    overflow: hidden;
+    padding-bottom: 2px;
+}
+
+/* ---------- Contact tab: stacked stone buttons, like the option list ---------- */
+.about-contact-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 800px) {
+    .about-player-tab {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .about-player-tab {
+        max-height: none;
+    }
+    .about-viewer {
+        min-height: 340px;
+    }
+    .about-character {
+        height: 250px;
+    }
+    .about-book__text {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+@media (max-width: 700px) {
+    .about-viewer {
+        min-height: 300px;
+    }
+    .about-character {
+        height: 220px;
+    }
+    .about-nametag {
+        font-size: 16px;
+        line-height: 24px;
+    }
+    .about-book {
+        padding: 16px 16px 14px;
+    }
+    .about-book__heading {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 10px;
+    }
+    .about-book__text {
+        font-size: 16px;
+        line-height: 24px;
+    }
+    .about-book__counter {
+        font-size: 16px;
+    }
+    .about-stat {
+        padding: 10px 14px 12px;
+    }
+    .about-hobbies {
+        line-height: 28px;
+    }
+    .about-contact-tab {
+        gap: 16px;
+    }
+}

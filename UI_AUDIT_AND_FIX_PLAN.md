@@ -4,6 +4,8 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 
 **Verdict:** the pixel-art scenes (landing, home room) and the Skills crafting UI are strong. Everything else drops into generic web UI. Goal: one Minecraft design language everywhere.
 
+**Progress:** Phase 1 `McPanel` foundation done; About page rebuilt (Phase 3, About section done). Next up: Experience advancements tree.
+
 **Keep as is:** landing scenes (day/night/rain/campfire), home room framing, swan drawing, Skills crafting UI, Experience board frame.
 
 ---
@@ -11,14 +13,19 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 ## Phase 1 - Foundation and bugs
 
 ### Shared building blocks
-- [ ] Build one `McPanel` component (vanilla inventory frame: light-gray bevel, dark inner border, 9-slice scaling)
+- [x] Build one `McPanel` component (vanilla inventory frame: light-gray bevel, dark inner border, 9-slice scaling)
+  - [x] `src/components/McPanel.jsx` + `McPanel.css`: redesigned (v2) as a full-screen menu copied from the Create World screen: blurred dark world, tab bar (black tabs, open active tab with white underline), divider lines, stone-textured footer buttons; arrow keys switch tabs; Esc and footer button close; focus handling; reduced-motion support
+  - [x] Font: `Minecraft.ttf` only, sizes in multiples of 8 (16/24/32) so the pixel font stays crisp
+  - [x] Button bevel tuned step by step with the owner: inner top/left `#aaaaaa` at 85% opacity (3px), inner bottom/right darker `#3a3a3a` fully opaque (right 3px, bottom 6px)
+  - [ ] Further `McPanel` visual tweaks, guided by the owner one element at a time (tabs, dividers, backdrop, content area)
+  - [x] Companion pieces: `McButton` (stone button, can be a link, `wide` option), `McSlot` (dark inset slot), `McTooltip` (purple-border item tooltip; unused until later panels)
 - [ ] Fix pixel font spacing (`word-spacing: 0.4em`, `letter-spacing: 0.04em`) or swap in a font with a proper space glyph
   - [ ] "AboutMe" label on the home room
   - [ ] "Page1of7" on the projects book
   - [ ] "MUSIC:OFF" buttons
   - [ ] "House of Code(India)Pvt.Ltd." in experience detail
 - [ ] Replace Feather icons (`FiX`, `FiInfo`, `FiGithub`) with pixel icons
-- [ ] Create a pixel red "X" close button used by every panel
+- [x] Close control: v2 replaces the X with the in-game footer button row ("Done" / custom buttons); still to adopt in Projects, Experience and Skills
 - [ ] Add a custom pixel cursor (crosshair that turns into a hand on interactive blocks)
 
 ### Bugs
@@ -30,7 +37,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Fix home-wall Experience board cropped at its right edge (replace screenshot with an item frame holding a map or book)
 - [ ] Make Resume a clear oak sign or book and quill, with tooltip "Download Resume (PDF)"
 - [ ] Fix mobile Skills: result slot clipped at the bottom
-- [ ] Fix mobile About: "Away from the keyboard" line cut off
+- [x] Fix mobile About: "Away from the keyboard" line cut off (tabbed layout; verified at 390x844)
 - [ ] Set `<title>` in `index.html` (still "portfolio-v4") and add meta and OG tags
 
 ---
@@ -71,16 +78,16 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 ## Phase 3 - About and Experience
 
 ### About (Player screen)
-- [ ] Rebuild on `McPanel` (replace glass blur card)
-- [ ] Skin on the left, rotates with the mouse, waves on click
-- [ ] Statistics-style stats ("Years coding", "Projects built: 7", "Cups of coffee: infinity")
-- [ ] Paragraphs become three short book pages
-- [ ] Contact icons become named hotbar items with tooltips
+- [x] Rebuild on `McPanel` (replace glass blur card); now three tabs: Player, Stats, Contact
+- [x] Skin on the left, rotates with the mouse, waves on click (3D tilt toward the cursor; click replays the wave)
+- [x] Statistics-style stats on the Stats tab, as alternating rows like the in-game Statistics list (live from data: projects 7, internships 2, skills unlocked 32, home biome Mumbai; the "years coding" and "coffee" jokes were dropped to avoid made-up numbers)
+- [x] Paragraphs become three short book pages (parchment book with prev/next buttons and "Page 1 of 3")
+- [x] Contact becomes a Contact tab of stacked stone buttons (like the option list in the reference) with brand icons; "Download Resume" sits in the footer
   - [ ] Compass = LinkedIn
   - [ ] Ender pearl = GitHub
   - [ ] Book and quill = Email
-- [ ] Hobbies as a row of achievements (sketching, Minecraft, cricket)
-- [ ] Mobile: About as a written book with page-turn buttons
+- [x] Hobbies as the original rotating text only ("Away from the keyboard, I'm usually ...", gold, on the Stats tab)
+- [x] Mobile: About as a written book with page-turn buttons
 
 ### Experience (Advancements tree)
 - [ ] Root node "Education"; branches for each internship
@@ -162,6 +169,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Remove or revive unused `Hotbar.jsx` (reuse for the mobile nav) and `PageTransition.jsx`
 
 ### Code cleanup
+- [x] Delete leftover About-only code (`ContactCard` removed; `RotatingText` is used again for hobbies)
 - [ ] Deduplicate landing-page scene buttons (desktop and mobile)
 - [ ] Deduplicate sidebar markup in `Skills.jsx`
 
@@ -169,7 +177,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Add `prefers-reduced-motion` handling
 - [ ] Make scene objects keyboard-accessible (`button` or `tabIndex` + key handlers, focus states)
 - [ ] Add `aria-label`s and meaningful alt text on scene objects
-- [ ] Raise body text size and contrast over image backgrounds
+- [ ] Raise body text size and contrast over image backgrounds (About done: solid panel background; remaining panels pending)
 
 ---
 
