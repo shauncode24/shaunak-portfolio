@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { FaLinkedin, FaGithub, FaEnvelope, FaInstagram, FaPhone } from 'react-icons/fa';
 import McPanel, { McButton } from '@/components/ui/McPanel';
 import RotatingText from '@/components/ui/RotatingText';
 import characterGif from '@/assets/about_me/character.gif';
@@ -10,6 +9,7 @@ import chestplateIcon from '@/assets/about_me/armour_icons/armour.png';
 import leggingsIcon from '@/assets/about_me/armour_icons/leggins.png';
 import bootsIcon from '@/assets/about_me/armour_icons/boots.png';
 import { educationData } from '@/data/educationData';
+import { CONTACTS } from '@/data/contactData';
 import resumePdf from '@/assets/documents/resume.pdf';
 import './AboutMe.css';
 
@@ -17,14 +17,6 @@ const TABS = [
     { id: 'player', label: 'Player' },
     { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' },
-];
-
-const CONTACTS = [
-    { Icon: FaLinkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/shaunakkarve/' },
-    { Icon: FaGithub, label: 'GitHub', href: 'https://github.com/shauncode24' },
-    { Icon: FaInstagram, label: 'Instagram', href: 'https://www.instagram.com/shaunak_2005/' },
-    { Icon: FaEnvelope, label: 'Email', href: 'mailto:shaunakk05@gmail.com' },
-    { Icon: FaPhone, label: 'Phone', href: 'tel:+919152080687' },
 ];
 
 const INTRO = {

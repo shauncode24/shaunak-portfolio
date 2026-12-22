@@ -26,7 +26,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
   - [ ] "House of Code(India)Pvt.Ltd." in experience detail
 - [ ] Replace Feather icons (`FiX`, `FiInfo`, `FiGithub`) with pixel icons
 - [x] Close control: v2 replaces the X with the in-game footer button row ("Done" / custom buttons); adopted in About and Experience; still to adopt in Projects and Skills
-- [ ] Add a custom pixel cursor (crosshair that turns into a hand on interactive blocks)
+- [ ] Add a custom pixel cursor (crosshair that turns into a hand on interactive blocks): tried, then removed by choice; the original cursors are back
 
 ### Bugs
 - [x] `/projects` blank white page (crash: `Cannot read properties of undefined (reading 'title')`): the route now renders the home room with the Projects panel open
@@ -44,11 +44,11 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 ## Phase 2 - Home room and landing page
 
 ### Home room interactions
-- [ ] Esc opens a pause-menu panel (Back to Game, Resume, Contact, Music, Quit to Title)
+- [x] Esc opens a pause-menu panel (Back to Game, Resume, Contact, Music, Quit to Title): `components/ui/PauseMenu.jsx`; Esc closes an open panel first, and Music holds the music toggle, volume slider and global mute
 
 ### Landing page
-- [ ] Fix status-line contrast (dark text on the sunset scene): dark translucent tooltip background or text shadow
-- [ ] "ENTER WORLD" gets real button states (gray, light hover with white outline, dark pressed, click sound)
+- [x] Fix status-line contrast (dark text on the sunset scene): gold time on every scene, stronger text shadow and a soft dark fade behind the line; subtitle is now light cream with a dark shadow on all scenes; the smoke canvas no longer draws a hard-edged grey rectangle over the sky
+- [x] "ENTER WORLD" gets real button states (gray, light hover with white outline, dark pressed, click sound); it also fades to black before entering
 ---
 
 ## Phase 3 - About and Experience
@@ -137,10 +137,10 @@ Detail screen
 - [x] Near-miss hint: when one ingredient is missing, the result slot shows a faded "???" icon
 
 ### Crafting table - still open
-- [ ] Recipe-book glow until first opened
+- [x] Recipe-book glow until first opened (remembered in `localStorage`)
 - [ ] Clicking a recipe fills the grid with translucent ghost items (currently real items, placed step by step)
-- [ ] Correct craft: item-pickup bounce, advancement toast ("Full Stack Crafter")
-- [ ] Wrong combo: grid shakes plus "No matching recipe" tooltip
+- [ ] Correct craft: advancement toast ("Full Stack Crafter"); the item-pickup bounce is done
+- [x] Wrong combo: grid shakes plus "No matching recipe" tooltip (only when the ingredients can never become a recipe)
 - [ ] Hint line under the grid: "Drag items from your inventory into the grid" (also mention tap on mobile)
 - [ ] Mobile: single-column scrolling inventory with a fixed tab row
 - [ ] Inventory is capped at 9 slots (`slice(0, 9)`); make it scroll or add rows before any tab grows past 9
@@ -157,8 +157,8 @@ Detail screen
   - [ ] Craft the MERN stack
   - [ ] Open the chest twice
 - [ ] `/` chat styled like Minecraft chat (`/hire`, `/resume`, `/email`)
-- [ ] Sound pass: chest, book page, anvil (project open), XP orb (advancement)
-- [ ] Pause-menu-style volume slider
+- [x] Sound pass: chest (already in), book page, anvil (project open), XP orb (on craft); the advancement-toast part is still open
+- [x] Pause-menu-style volume slider (plus a global mute, both saved in `localStorage`)
 
 ---
 

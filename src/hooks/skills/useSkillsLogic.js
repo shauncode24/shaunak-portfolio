@@ -1,8 +1,19 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { skillsData, recipes } from "@/data/skillsData";
+import { xpOrb } from "@/audio/sfx";
 
 const DISCOVERED_KEY = "portfolio-discovered-recipes";
 const FILL_DELAY_MS = 140;
+const BOOK_OPENED_KEY = "portfolio-recipe-book-opened";
+const NO_RECIPE_MS = 1800;
+
+const loadBookOpened = () => {
+    try {
+        return localStorage.getItem(BOOK_OPENED_KEY) === "1";
+    } catch {
+        return false;
+    }
+};
 
 const loadDiscovered = () => {
     try {
@@ -10,32 +21,6 @@ const loadDiscovered = () => {
         return new Set(raw ? JSON.parse(raw) : []);
     } catch {
         return new Set();
-    }
-};
-
-// Short, synthesized "level-up" style chime (no audio asset needed)
-const playCraftSound = () => {
-    try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        const notes = [523.25, 659.25, 783.99]; // C5 E5 G5
-        notes.forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            const start = ctx.currentTime + i * 0.07;
-            osc.type = "square";
-            osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.exponentialRampToValueAtTime(0.06, start + 0.01);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
-            osc.connect(gain).connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.16);
-        });
-        setTimeout(() => ctx.close(), 600);
-    } catch {
-        /* audio is optional */
     }
 };
 
@@ -60,6 +45,10 @@ export const useSkillsLogic = () => {
     const [selectedSkill, setSelectedSkill] = useState(null);
     const [isRecipeBookOpen, setIsRecipeBookOpen] = useState(false);
     const [isBookHovered, setIsBookHovered] = useState(false);
+    const [hasOpenedBook, setHasOpenedBook] = useState(loadBookOpened);
+    const [wrongCombo, setWrongCombo] = useState(0);
+    const [showNoRecipe, setShowNoRecipe] = useState(false);
+    const noRecipeTimer = useRef(null);
     const [isPortrait, setIsPortrait] = useState(window.innerHeight > window.innerWidth);
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 820);
     const [isOverlay, setIsOverlay] = useState(window.innerWidth < 1024);
@@ -74,6 +63,19 @@ export const useSkillsLogic = () => {
     };
 
     useEffect(() => cancelFill, []);
+    useEffect(() => () => clearTimeout(noRecipeTimer.current), []);
+
+    // The recipe book glows until it has been opened once
+    const openRecipeBook = (open) => {
+        setIsRecipeBookOpen(open);
+        if (!open || hasOpenedBook) return;
+        setHasOpenedBook(true);
+        try {
+            localStorage.setItem(BOOK_OPENED_KEY, "1");
+        } catch {
+            /* storage is optional */
+        }
+    };
 
     useEffect(() => {
         const handleResize = () => {
@@ -104,7 +106,7 @@ export const useSkillsLogic = () => {
 
             if (lastCrafted.current !== match.result) {
                 lastCrafted.current = match.result;
-                playCraftSound();
+                xpOrb();
                 setCraftBurst(n => n + 1);
                 setDiscovered(prev => {
                     if (prev.has(match.result)) return prev;
@@ -128,6 +130,19 @@ export const useSkillsLogic = () => {
                 isSubMultiset(currentIngredients, recipe.ingredients)
             );
             setHintItem(partial ? { name: partial.result, icon: partial.icon } : null);
+
+            // Wrong combo: these ingredients can never become any recipe
+            const impossible = currentIngredients.length >= 2 &&
+                !recipes.some(recipe => isSubMultiset(currentIngredients, recipe.ingredients));
+            if (impossible) {
+                setWrongCombo(n => n + 1);
+                setShowNoRecipe(true);
+                clearTimeout(noRecipeTimer.current);
+                noRecipeTimer.current = setTimeout(() => setShowNoRecipe(false), NO_RECIPE_MS);
+            } else {
+                clearTimeout(noRecipeTimer.current);
+                setShowNoRecipe(false);
+            }
         }
     }, [craftingGrid]);
 
@@ -227,8 +242,11 @@ export const useSkillsLogic = () => {
         discovered,
         selectedSkill,
         isRecipeBookOpen,
-        setIsRecipeBookOpen,
+        setIsRecipeBookOpen: openRecipeBook,
         isBookHovered,
+        hasOpenedBook,
+        wrongCombo,
+        showNoRecipe,
         setIsBookHovered,
         isPortrait,
         isMobile,

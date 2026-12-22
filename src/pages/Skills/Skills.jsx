@@ -26,6 +26,9 @@ export default function Skills({ onClose }) {
         isRecipeBookOpen,
         setIsRecipeBookOpen,
         isBookHovered,
+        hasOpenedBook,
+        wrongCombo,
+        showNoRecipe,
         setIsBookHovered,
         isPortrait,
         isMobile,
@@ -129,7 +132,7 @@ export default function Skills({ onClose }) {
 
                         <div className={`ci-crafting-row ${isPortrait && isMobile ? 'mobile-portrait-crafting' : ''}`}>
                             <div
-                                className="ci-slot-1 ci-result-slot-1"
+                                className={`ci-slot-1 ci-result-slot-1 ${hasOpenedBook ? '' : 'recipe-book-glow'}`}
                                 onClick={() => setIsRecipeBookOpen(!isRecipeBookOpen)}
                                 onMouseEnter={() => setIsBookHovered(true)}
                                 onMouseLeave={() => setIsBookHovered(false)}
@@ -142,7 +145,7 @@ export default function Skills({ onClose }) {
                                 />
                             </div>
 
-                            <div className="ci-crafting-grid">
+                            <div key={`grid-${wrongCombo}`} className={`ci-crafting-grid ${wrongCombo > 0 ? 'is-shaking' : ''}`}>
                                 {craftingGrid.map((slot, i) => (
                                     <div
                                         key={i}
@@ -157,6 +160,10 @@ export default function Skills({ onClose }) {
                                     </div>
                                 ))}
                             </div>
+
+                            {showNoRecipe && (
+                                <div className="skills-no-recipe" role="status">No matching recipe</div>
+                            )}
 
                             <div className="ci-arrow-space">
                                 <img src={arrow} alt="arrow" />
@@ -185,9 +192,11 @@ export default function Skills({ onClose }) {
                                 )}
                                 {craftedItem && (
                                     <motion.div
+                                        key={craftBurst}
                                         className="crafted-item-content"
-                                        initial={{ scale: 0.5, opacity: 0 }}
-                                        animate={{ scale: 1, opacity: 1 }}
+                                        initial={{ scale: 0.5, opacity: 0, y: 0 }}
+                                        animate={{ scale: [0.5, 1.25, 0.95, 1], opacity: 1, y: [0, -16, 0, -5, 0] }}
+                                        transition={{ duration: 0.55, ease: "easeOut" }}
                                     >
                                         <img src={craftedItem.icon} alt={craftedItem.name} className="crafted-item-icon" />
                                         <span className="crafted-item-name">{craftedItem.name}</span>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './LandingPage.css';
 
@@ -20,6 +20,9 @@ import RainEffect from '@/components/effects/RainEffect';
 
 // Utils
 import { generateFireflies } from '@/utils/fireflies';
+import { playSample, unlock } from '@/audio/audioEngine';
+import { thunder, hiss, crackle } from '@/audio/sfx';
+import buttonClick from '@/assets/audio/sfx/button_click.mp3';
 
 export default function LandingPage() {
     const navigate = useNavigate();
@@ -33,11 +36,7 @@ export default function LandingPage() {
         atmospherePhrases
     } = useAtmosphere();
 
-    const {
-        isMusicOn, setIsMusicOn,
-        sfxRef, rainRef, musicRef,
-        selectedMusic, fireCrackling, rainSFX, playAll
-    } = useAudioController(isRainOn);
+    const { isMusicOn, setIsMusicOn } = useAudioController(isRainOn);
 
     const { bgTransform, fireplaceTransform } = useParallax();
 
@@ -45,6 +44,50 @@ export default function LandingPage() {
     const isLoaded = useAssetLoader(imageSources);
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isEntering, setIsEntering] = useState(false);
+    const [sparks, setSparks] = useState([]);
+    const sparkId = useRef(0);
+
+    // Thunder rumbles when rain starts (not on the first render)
+    const wasRaining = useRef(isRainOn);
+    useEffect(() => {
+        if (isRainOn && !wasRaining.current) thunder();
+        wasRaining.current = isRainOn;
+    }, [isRainOn]);
+
+    // Clicking the fire: sparks pop and the wood crackles; the rain-soaked fire only hisses
+    const handleFireClick = (e) => {
+        if (isRainOn) {
+            hiss();
+            return;
+        }
+        crackle();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height * 0.3;
+        const batch = Array.from({ length: 14 }, () => ({
+            id: sparkId.current++,
+            x: originX + (Math.random() - 0.5) * rect.width * 0.3,
+            y: originY,
+            dx: (Math.random() - 0.5) * 140,
+            dy: -(60 + Math.random() * 140),
+            size: 3 + Math.floor(Math.random() * 3),
+            color: ['#ffd24a', '#ff9a2e', '#ff6a1f', '#fff1a8'][Math.floor(Math.random() * 4)],
+        }));
+        const ids = batch.map((s) => s.id);
+        setSparks((prev) => [...prev, ...batch]);
+        setTimeout(() => setSparks((prev) => prev.filter((s) => !ids.includes(s.id))), 1000);
+    };
+
+    // Press-down, click sound, then a short fade to black before entering
+    const handleEnter = (e) => {
+        e.stopPropagation();
+        if (isEntering) return;
+        unlock();
+        playSample(buttonClick, 0.5);
+        setIsEntering(true);
+        setTimeout(() => navigate('/homepage'), 700);
+    };
     const fireflies = useMemo(() => generateFireflies(), []);
 
     const backgrounds = {
@@ -55,16 +98,7 @@ export default function LandingPage() {
     };
 
     return (
-        <div className="landing-container" onClick={() => playAll()}>
-            <audio ref={sfxRef} loop autoPlay preload="auto">
-                <source src={fireCrackling} type="audio/mpeg" />
-            </audio>
-            <audio ref={rainRef} loop autoPlay preload="auto">
-                <source src={rainSFX} type="audio/mpeg" />
-            </audio>
-            <audio ref={musicRef} loop autoPlay preload="auto">
-                <source src={selectedMusic} type="audio/mpeg" />
-            </audio>
+        <div className="landing-container">
 
             {/* Top Status Bar */}
             <div className={`landing-top-status ${timeOfDay} ${isLoaded ? 'appear' : ''}`}>
@@ -138,7 +172,7 @@ export default function LandingPage() {
             </div>
 
             {/* Fireflies */}
-            <div className={`fireflies-container ${isLoaded ? 'appear' : ''}`}>
+            <div className={`fireflies-container ${isLoaded && timeOfDay === 'night' ? 'appear' : ''}`}>
                 {fireflies.map((firefly) => (
                     <div
                         key={firefly.id}
@@ -177,12 +211,14 @@ export default function LandingPage() {
                 className={`landing-fireplace ${!isRainOn && isLoaded ? 'appear' : ''}`}
                 src={fireplace}
                 alt="Fireplace"
+                onClick={handleFireClick}
                 style={fireplaceTransform}
             />
             <img
                 className={`landing-fireplace extinguished ${isRainOn && isLoaded ? 'appear' : ''}`}
                 src={fireplaceExtinguish}
                 alt="Extinguished Fireplace"
+                onClick={handleFireClick}
                 style={fireplaceTransform}
             />
 
@@ -193,15 +229,22 @@ export default function LandingPage() {
 
             <div className={`landing-enter-container ${isLoaded ? 'appear' : ''}`}>
                 <button
-                    className="default mc-button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        navigate('/homepage');
-                    }}
+                    className={`default mc-button ${isEntering ? 'is-pressed' : ''}`}
+                    onClick={handleEnter}
                 >
                     ENTER  &nbsp;WORLD
                 </button>
             </div>
+
+            {sparks.map((s) => (
+                <span
+                    key={s.id}
+                    className="landing-spark"
+                    style={{ left: s.x, top: s.y, width: s.size, height: s.size, background: s.color, '--dx': `${s.dx}px`, '--dy': `${s.dy}px` }}
+                />
+            ))}
+
+            <div className={`landing-fade ${isEntering ? 'active' : ''}`} />
         </div>
     );
 }

@@ -1058,3 +1058,53 @@
     right: 10px;
   }
 }
+
+/* Wrong combo: the grid shakes and a tooltip says why nothing was crafted */
+.ci-crafting-grid.is-shaking {
+  animation: grid-shake 0.4s ease-in-out;
+}
+
+@keyframes grid-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px); }
+  35% { transform: translateX(6px); }
+  55% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+}
+
+.ci-crafting-row {
+  position: relative;
+}
+
+.skills-no-recipe {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 6px 14px;
+  white-space: nowrap;
+  font-family: "Minecraft-Regular", monospace;
+  font-size: 13px;
+  color: #ff5555;
+  background: rgba(16, 0, 16, 0.94);
+  border: 2px solid #2a0a4a;
+  box-shadow: 0 0 0 2px #100010;
+  pointer-events: none;
+  animation: no-recipe-in 0.15s ease-out;
+}
+
+@keyframes no-recipe-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Recipe book glows until it has been opened once */
+.recipe-book-glow img {
+  animation: book-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes book-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 214, 90, 0.5)); }
+  50% { filter: drop-shadow(0 0 10px rgba(255, 214, 90, 1)) brightness(1.2); }
+}

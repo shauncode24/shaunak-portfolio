@@ -1,0 +1,93 @@
+.pause-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.pause-menu__column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(420px, 86vw);
+}
+
+.pause-menu__title {
+    margin: 0 0 12px;
+    font-family: 'Minecraft', monospace;
+    font-weight: normal;
+    font-size: 32px;
+    line-height: 40px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #3f3f3f;
+}
+
+/* the McButton is sized for the full-screen menus: scale it down for this small column */
+.pause-menu .mc-button-ui {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 32px;
+    line-height: 24px;
+    padding: 4px 12px 8px;
+}
+
+/* ---------- Volume slider (vanilla options style) ---------- */
+.pause-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    background: #000000;
+    border: 3px solid #ffffff22;
+    box-shadow: 0 0 0 3px #000000;
+    cursor: pointer;
+}
+
+.pause-slider:hover {
+    border-color: #ffffff;
+}
+
+.pause-slider__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #3a3a3a;
+    pointer-events: none;
+}
+
+.pause-slider__label {
+    position: relative;
+    font-family: 'Minecraft-Buttons', monospace;
+    font-size: 32px;
+    line-height: 24px;
+    letter-spacing: 1.2px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #3f3f3f;
+    pointer-events: none;
+}
+
+.pause-slider input[type='range'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pause-slider:focus-within {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}

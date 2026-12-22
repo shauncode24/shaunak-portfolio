@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import LandingPage from './pages/LandingPage/LandingPage';
 import Homepage from './pages/Homepage/Homepage';
 import LoadingScreen from './pages/LoadingScreen/LoadingScreen';
+import PauseMenu from '@/components/ui/PauseMenu';
+import { playSample } from '@/audio/audioEngine';
 import buttonClickSound from '@/assets/audio/sfx/button_click.mp3';
 
 const PageTitleUpdater = () => {
@@ -75,10 +77,7 @@ function App() {
       const isPointer = computedStyle.cursor === 'pointer';
 
       if (target || isPointer) {
-        const audio = new Audio(buttonClickSound);
-        audio.volume = 0.5; // Slightly louder to be sure
-        audio.currentTime = 0; // Reset just in case (though new instance doesn't need it, good habit)
-        audio.play().catch(() => { }); // catch interrupt errors silently
+        playSample(buttonClickSound, 0.5);
       }
     };
 
@@ -91,6 +90,7 @@ function App() {
       {isLoading && <LoadingScreen onFinished={handleLoadComplete} />}
       <Router>
         <PageTitleUpdater />
+        {!isLoading && <PauseMenu />}
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/homepage" element={<Homepage />} />

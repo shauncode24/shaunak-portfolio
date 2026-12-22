@@ -12,6 +12,7 @@ import buttonTemplate from '@/assets/ui/button_template.png';
 import pageButton from '@/assets/projects/ui/page_button.png';
 import pageButtonHover from '@/assets/projects/ui/page_button_hover.png';
 import { motion, AnimatePresence } from 'motion/react';
+import { pageTurn, anvil } from '@/audio/sfx';
 
 // Desktop uses the wide book art (1717x810). It is laid out at a fixed 1240x585 "stage" and the
 // whole stage is scaled to fit the window, so text and art always keep the same proportions.
@@ -40,6 +41,11 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
     const [direction, setDirection] = useState(1);
     const [layout, setLayout] = useState(getBookLayout);
 
+    // Anvil clang when the book opens
+    useEffect(() => {
+        anvil();
+    }, []);
+
     useEffect(() => {
         const handleResize = () => setLayout(getBookLayout());
         window.addEventListener('resize', handleResize);
@@ -48,11 +54,13 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
 
     const goNext = () => {
         setDirection(1);
+        pageTurn();
         onNextProject();
     };
 
     const goPrev = () => {
         setDirection(-1);
+        pageTurn();
         onPrevProject();
     };
 

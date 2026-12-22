@@ -12,6 +12,7 @@ import lecturn from '@/assets/about_me/lecturn.png';
 import dogGif from '@/assets/about_me/dog.gif';
 import dogStill from '@/assets/about_me/dog_still.gif';
 import FireplaceEffects from '@/components/effects/SmokeEffect';
+import { setPanelOpen } from '@/utils/panelState';
 import RoomAtmosphere from '@/components/effects/RoomAtmosphere';
 import resumePdf from '@/assets/documents/resume.pdf';
 import sign from '@/assets/about_me/item_frame.png';
@@ -22,10 +23,6 @@ import { useDogAnimation } from '@/hooks/home/useDogAnimation';
 import { useProjectNavigation } from '@/hooks/home/useProjectNavigation';
 import { useAboutMeInteractions } from '@/hooks/home/useAboutMeInteractions';
 
-import fireCrackling from '@/assets/audio/sfx/fire_cackling.mp3';
-import dogBark from '@/assets/audio/sfx/dog_bark.mp3';
-import chestOpenSound from '@/assets/audio/sfx/chest_open.ogg';
-import chestCloseSound from '@/assets/audio/sfx/chest_close.ogg';
 
 export default function Homepage({ initialPanel = null }) {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -33,8 +30,6 @@ export default function Homepage({ initialPanel = null }) {
     const {
         isMusicOn,
         toggleMusic,
-        selectedMusic,
-        refs,
         actions
     } = useAboutMeAudio();
 
@@ -54,6 +49,11 @@ export default function Homepage({ initialPanel = null }) {
         activeComponent,
         setActiveComponent
     } = useAboutMeInteractions(actions.playChestClose, initialPanel);
+
+    useEffect(() => {
+        setPanelOpen(Boolean(activeComponent));
+        return () => setPanelOpen(false);
+    }, [activeComponent]);
 
     useEffect(() => {
         const baseTitle = "Shaunak Karve | ";
@@ -82,13 +82,6 @@ export default function Homepage({ initialPanel = null }) {
 
     return (
         <div className="homepage-container">
-            <audio ref={refs.sfxRef} loop autoPlay={false} preload="auto">
-                <source src={fireCrackling} type="audio/mpeg" />
-            </audio>
-            <audio ref={refs.musicRef} loop autoPlay={false} preload="auto">
-                <source src={selectedMusic} type="audio/mpeg" />
-            </audio>
-
             <div className={`homepage-controls ${isLoaded ? 'appear' : ''}`}>
                 <button
                     className={`pixel-button ${isMusicOn ? 'active' : ''}`}
@@ -176,16 +169,6 @@ export default function Homepage({ initialPanel = null }) {
                 </div>
 
             </div>
-
-            <audio ref={refs.dogBarkRef} preload="auto">
-                <source src={dogBark} type="audio/mpeg" />
-            </audio>
-            <audio ref={refs.chestOpenRef} preload="auto">
-                <source src={chestOpenSound} type="audio/ogg" />
-            </audio>
-            <audio ref={refs.chestCloseRef} preload="auto">
-                <source src={chestCloseSound} type="audio/ogg" />
-            </audio>
 
             <img
                 className={`homepage-dog ${isLoaded ? 'appear' : ''}`}
