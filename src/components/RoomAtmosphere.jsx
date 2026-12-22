@@ -32,7 +32,7 @@ function DustParticles({ count = 100 }) {
 
     const dummy = useMemo(() => new THREE.Object3D(), []);
 
-    useFrame((state) => {
+    useFrame(() => {
         particles.forEach((p, i) => {
             p.y += p.ySpeed;
             p.x += p.xSpeed;

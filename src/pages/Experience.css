@@ -57,7 +57,7 @@
 .experience-panel {
     width: 100%;
     /* Keep aspect ratio of the image or standard 16:9 like a screen */
-    aspect-ratio: 1006 / 560; /* matches exp_bg_1.png so cover does not crop or stretch */
+    aspect-ratio: 1006 / 560; /* matches exp_bg.png so cover does not crop or stretch */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

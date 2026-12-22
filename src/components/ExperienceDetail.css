@@ -106,7 +106,7 @@
     text-align: center;
     gap: 2px;
     padding: 10px 10px 12px;
-    background: #5c4529 url('../assets/projects/button-template.png') center / cover no-repeat;
+    background: #5c4529 url('../assets/ui/button_template.png') center / cover no-repeat;
     image-rendering: pixelated;
     border: 2px solid #2b1d0e;
     box-shadow: 0 0 0 2px #000, inset 0 0 0 2px rgba(255, 255, 255, 0.08);
@@ -189,7 +189,7 @@
     font-size: 14px;
     /* same purple tooltip frame the Skills page uses (slice 6, drawn at 2x) */
     border: solid 12px transparent;
-    border-image: url('../assets/skills/hover.png') 6 fill stretch;
+    border-image: url('../assets/ui/hover.png') 6 fill stretch;
     image-rendering: pixelated;
     color: #ffffff;
 }

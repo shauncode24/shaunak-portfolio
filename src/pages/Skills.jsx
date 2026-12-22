@@ -1,5 +1,5 @@
 import "./Skills.css";
-import arrow from "@/assets/about_me/crafting_arrow.png";
+import arrow from "@/assets/skills/crafting_arrow.png";
 import craftingBook from "@/assets/skills/crafting_book.png";
 import craftingBookSelected from "@/assets/skills/crafting_book_selected.png";
 import { useState } from "react";

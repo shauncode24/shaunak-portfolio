@@ -3,14 +3,14 @@ import { FiX } from 'react-icons/fi';
 import { BsArrowUpRight } from 'react-icons/bs';
 import { FaGithub } from 'react-icons/fa';
 import './Projects.css';
-import projectsBg from '@/assets/about_me/lecturn_page.png';
-import projectsBgWide from '@/assets/about_me/lecturn_page_extended.png';
+import projectsBg from '@/assets/projects/lecturn_page.png';
+import projectsBgWide from '@/assets/projects/lecturn_page_extended.png';
 import projectFrame from '@/assets/projects/project-frame.png';
 import skillsIcon from '@/assets/projects/skills-icon.png';
 import whyIcon from '@/assets/projects/why-icon.png';
-import buttonTemplate from '@/assets/projects/button-template.png';
-import pageButton from '@/assets/about_me/page_button.png';
-import pageButtonHover from '@/assets/about_me/page_button_hover.png';
+import buttonTemplate from '@/assets/ui/button_template.png';
+import pageButton from '@/assets/projects/page_button.png';
+import pageButtonHover from '@/assets/projects/page_button_hover.png';
 import { motion, AnimatePresence } from 'motion/react';
 
 // Desktop uses the wide book art (1717x810). It is laid out at a fixed 1240x585 "stage" and the

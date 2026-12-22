@@ -2,7 +2,7 @@ import { useState, useEffect, Fragment } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FiX } from 'react-icons/fi';
 import './Experience.css';
-import expBg from '@/assets/experience/exp_bg_1.png';
+import expBg from '@/assets/experience/exp_bg.png';
 import iconNew from '@/assets/experience/icon_new_exp.png';
 import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';

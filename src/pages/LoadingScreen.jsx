@@ -3,7 +3,7 @@ import "./LoadingScreen.css";
 import { useProgress } from "@react-three/drei";
 
 const LoadingScreen = ({ onFinished }) => {
-    const { progress: realProgress, active } = useProgress();
+    const { progress: realProgress } = useProgress();
     const [fakeProgress, setFakeProgress] = useState(0);
     const [isRevealed, setIsRevealed] = useState(false);
     const [isAnimationFinished, setIsAnimationFinished] = useState(false);
