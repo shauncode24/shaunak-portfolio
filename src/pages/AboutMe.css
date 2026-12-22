@@ -16,14 +16,17 @@
     align-items: stretch;
     min-height: 380px;
     max-height: 560px;
+    /* wider than the shared 1080px content column: the extra width goes to the book */
+    width: min(1380px, calc(100vw - 40px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .about-inventory {
-    align-self: center;
-    width: clamp(340px, 28vw, 420px); /* wider viewer */
-    max-height: 440px;
+    align-self: stretch; /* same height as the book panel */
+    width: clamp(420px, 32vw, 520px);
     min-height: 0;
-    height: 100%;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     min-height: 0;
@@ -44,16 +47,11 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    /* same edge layers as the viewer (first = on top): grey top/left over white right/bottom,
-       with a 4px #8b8b8b square where they overlap (top-right, bottom-left) */
-    background:
-        linear-gradient(#8b8b8b, #8b8b8b) right top / 4px 4px no-repeat,
-        linear-gradient(#8b8b8b, #8b8b8b) left bottom / 4px 4px no-repeat,
-        linear-gradient(#373737, #373737) left top / 100% 4px no-repeat,
-        linear-gradient(#373737, #373737) left top / 4px 100% no-repeat,
-        linear-gradient(#fff, #fff) right top / 4px 100% no-repeat,
-        linear-gradient(#fff, #fff) left bottom / 100% 4px no-repeat,
-        #8b8b8b;
+    /* edges come from one 9-slice image, so there are no seams between layers at fractional zoom levels */
+    background: #8b8b8b;
+    border: 4px solid transparent;
+    border-image: url('../assets/ui/frame_slot.png') 4 / 4px stretch;
+    image-rendering: pixelated;
 }
 .about-armor__icon {
     margin-left: 2px;
@@ -74,18 +72,11 @@
     justify-content: flex-end;
     box-sizing: border-box;
     overflow: hidden;
-    /* edges drawn as layers (first = on top): the grey top/left edges run the full length and the
-       white right/bottom edges sit underneath them, so the white tucks in under the grey corner */
-    border: 0;
-    background:
-        /* the two 4px squares where grey and white overlap (top-right, bottom-left) */
-        linear-gradient(#8b8b8b, #8b8b8b) right top / 4px 4px no-repeat,
-        linear-gradient(#8b8b8b, #8b8b8b) left bottom / 4px 4px no-repeat,
-        linear-gradient(#373737, #373737) left top / 100% 4px no-repeat,
-        linear-gradient(#373737, #373737) left top / 4px 100% no-repeat,
-        linear-gradient(#fff, #fff) right top / 4px 100% no-repeat,
-        linear-gradient(#fff, #fff) left bottom / 100% 4px no-repeat,
-        #000;
+    /* grey top/left over white right/bottom, #8b8b8b squares at the overlap: one 9-slice image */
+    background: #000;
+    border: 4px solid transparent;
+    border-image: url('../assets/ui/frame_slot.png') 4 / 4px stretch;
+    image-rendering: pixelated;
     margin: 0;
 }
 
@@ -127,7 +118,7 @@
 
 .about-character {
     display: block;
-    height: clamp(330px, 40vh, 340px);
+    height: clamp(320px, 48vh, 420px);
     width: auto;
     image-rendering: pixelated;
     filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
@@ -150,18 +141,35 @@
     -webkit-text-stroke: 0; /* no thin outline */
 }
 
-/* Written book */
+/* Written book: grey frame around a dark panel.
+   Layers are listed top-first so every corner stays square: the white top/left and #555 bottom/right
+   frame edges, with a 5px #c6c6c6 square where the light and dark edges meet. */
 .about-book {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    padding: 22px 28px 18px;
+    padding: 10px; /* the light-grey face; the 5px edge is the border */
     box-sizing: border-box;
-    background: #f4e6c3;
-    border: 2px solid #a8703c;
-    box-shadow: 0 0 0 2px #000;
-    color: #3b2a14;
-    -webkit-text-stroke: 0.5px #f4e6c3; /* thin the font on the parchment */
+    background: #c6c6c6;
+    border: 5px solid transparent;
+    border-image: url('../assets/ui/frame_book.png') 5 / 5px stretch;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 3px #000;
+    color: #fff;
+}
+
+.about-book__panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 24px 28px 18px;
+    box-sizing: border-box;
+    /* inner edge: black top/left, white bottom/right, 3px (9-slice image) */
+    background: #303030;
+    border: 3px solid transparent;
+    border-image: url('../assets/ui/frame_panel.png') 3 / 3px stretch;
+    image-rendering: pixelated;
 }
 
 .about-book__heading {
@@ -170,76 +178,17 @@
     font-weight: normal;
     font-size: 40px;
     line-height: 48px;
-    color: #3b2a14;
-    -webkit-text-stroke: 0.8px #f4e6c3; /* larger text needs a bit more thinning */
+    color: #fff;
+    text-shadow: 2px 2px 0 #1f1f1f;
 }
 
 .about-book__text {
-    flex: 1;
-    margin: 0;
-    font-size: 32px;
-    line-height: 40px;
-    animation: aboutPageIn 0.25s ease-out;
-}
-
-@keyframes aboutPageIn {
-    from { opacity: 0; transform: translateX(8px); }
-    to   { opacity: 1; transform: translateX(0); }
-}
-
-.about-book__nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 14px;
-}
-
-.about-book__counter {
-    font-size: 24px;
-    color: #5b3a1c;
-}
-
-.about-page-btn.mc-button-ui {
-    min-width: 56px;
-    min-height: 44px;
-    padding: 2px 14px 6px;
-}
-
-/* ---------- Stats tab ---------- */
-.about-stats-tab {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-.about-stats {
-    margin: 0;
-    border: 2px solid var(--mc-line);
-    box-shadow: 0 0 0 2px #000;
-    background: rgba(0, 0, 0, 0.45);
-}
-
-.about-stat {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 20px 14px;
-}
-
-/* alternating rows like the in-game Statistics list */
-.about-stat:nth-child(odd) {
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.about-stat dt {
-    margin: 0;
-    color: #c8c8c8;
-}
-
-.about-stat dd {
-    margin: 0;
-    color: #ffffff;
-    text-shadow: 2px 2px 0 #3f3f3f;
+    margin: 0 0 16px;
+    font-family: 'Minecraft-Regular';
+    font-size: 17px;
+    line-height: 28px;
+    color: #aaaaaa;
+    -webkit-text-stroke: 0;
 }
 
 /* Hobbies: rotating text */
@@ -247,19 +196,19 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 2px solid var(--mc-line);
-    box-shadow: 0 -2px 0 #000;
-    line-height: 40px;
-    color: #d8d8d8;
+    margin-top: auto; /* pinned to the bottom of the panel */
+    padding-top: 16px;
+    font-size: 18px;
+    border-top: 2px solid #555;
+    color: #aaaaaa;
+    -webkit-text-stroke: 0;
 }
 
 .about-hobbies__rotating {
     display: inline-flex;
     white-space: nowrap;
     color: #ffaa00; /* Minecraft gold */
-    text-shadow: 2px 2px 0 #3f2a00;
+    -webkit-text-stroke: 0;
 }
 
 .about-hobbies__split {
@@ -267,11 +216,20 @@
     padding-bottom: 2px;
 }
 
+
+
 /* ---------- Contact tab: stacked stone buttons, like the option list ---------- */
+/* the phone glyph points the wrong way; flip it horizontally */
+.about-contact__icon--mirror {
+    transform: scaleX(-1);
+}
+
 .about-contact-tab {
+    flex: 1; /* fill the body so the buttons can be centred vertically */
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 22px;
 }
 
@@ -280,12 +238,20 @@
     .about-player-tab {
         grid-template-columns: 1fr;
         gap: 24px;
+        width: 100%;
+        left: 0;
+        transform: none;
     }
     .about-player-tab {
         max-height: none;
     }
+    .about-inventory {
+        width: 100%;
+        height: 380px;
+        max-height: none;
+    }
     .about-viewer {
-        min-height: 340px;
+        min-height: 0;
     }
     .about-character {
         height: 250px;
@@ -307,8 +273,8 @@
         font-size: 16px;
         line-height: 24px;
     }
-    .about-book {
-        padding: 16px 16px 14px;
+    .about-book__panel {
+        padding: 16px 16px 14px; /* inside the frame, not on the frame itself */
     }
     .about-book__heading {
         font-size: 24px;
@@ -318,12 +284,6 @@
     .about-book__text {
         font-size: 16px;
         line-height: 24px;
-    }
-    .about-book__counter {
-        font-size: 16px;
-    }
-    .about-stat {
-        padding: 10px 14px 12px;
     }
     .about-hobbies {
         line-height: 28px;

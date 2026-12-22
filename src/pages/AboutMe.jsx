@@ -10,14 +10,10 @@ import chestplateIcon from '@/assets/about_me/armour_icons/armour.png';
 import leggingsIcon from '@/assets/about_me/armour_icons/leggins.png';
 import bootsIcon from '@/assets/about_me/armour_icons/boots.png';
 import resumePdf from '@/assets/resume.pdf';
-import { projectsData } from '@/data/projectsData';
-import { experienceData } from '@/data/experienceData';
-import { skillsData } from '@/data/skillsData';
 import './AboutMe.css';
 
 const TABS = [
     { id: 'player', label: 'Player' },
-    { id: 'stats', label: 'Stats' },
     { id: 'contact', label: 'Contact' },
 ];
 
@@ -29,20 +25,14 @@ const CONTACTS = [
     { Icon: FaPhone, label: 'Phone', href: 'tel:+919152080687' },
 ];
 
-const PAGES = [
-    {
-        heading: 'Hey There!',
-        text: "I'm a full-stack developer who enjoys turning rough ideas into things people actually enjoy using.",
-    },
-    {
-        heading: 'The Little Things',
-        text: "Animations that land just right, code that doesn't make future-me cry, and interfaces that just make sense. I'm all about making things that work well and feel even better.",
-    },
-    {
-        heading: 'Where I Spawn',
-        text: 'Mumbai-based, full-stack focused, perpetually experimenting. I jump between frontend polish and backend logic depending on what needs fixing.',
-    },
-];
+const INTRO = {
+    heading: 'Hey There!',
+    paragraphs: [
+        "I'm a full-stack developer who enjoys turning rough ideas into things people actually enjoy using.",
+        "Animations that land just right, code that doesn't make future-me cry, and interfaces that just make sense. I'm all about making things that work well and feel even better.",
+        'Mumbai-based, full-stack focused, perpetually experimenting. I jump between frontend polish and backend logic depending on what needs fixing.',
+    ],
+};
 
 const HOBBIES = [
     'sketching',
@@ -62,20 +52,10 @@ const ARMOR_SLOTS = [
     { id: 'boots', icon: bootsIcon },
 ];
 
-const totalSkills = Object.values(skillsData).reduce((sum, list) => sum + list.length, 0);
-
-const STATS = [
-    { label: 'Projects built', value: projectsData.length },
-    { label: 'Internships completed', value: experienceData.length },
-    { label: 'Skills unlocked', value: totalSkills },
-    { label: 'Home biome', value: 'Mumbai' },
-];
-
 function PlayerTab() {
     const reduceMotion = useReducedMotion();
     const [isGifPlaying, setIsGifPlaying] = useState(false);
     const [gifKey, setGifKey] = useState(0);
-    const [page, setPage] = useState(0);
     const tiltRef = useRef(null);
 
     // Wave once shortly after the tab opens
@@ -109,8 +89,6 @@ function PlayerTab() {
     const handleViewerLeave = () => {
         if (tiltRef.current) tiltRef.current.style.transform = '';
     };
-
-    const current = PAGES[page];
 
     return (
         <div className="about-player-tab">
@@ -156,60 +134,27 @@ function PlayerTab() {
             </div>
 
             <div className="about-book" aria-live="polite">
-                <h3 className="about-book__heading">{current.heading}</h3>
-                <p key={page} className="about-book__text">{current.text}</p>
-                <div className="about-book__nav">
-                    <McButton
-                        className="about-page-btn"
-                        onClick={() => setPage((p) => Math.max(0, p - 1))}
-                        disabled={page === 0}
-                        aria-label="Previous page"
-                    >
-                        &lt;
-                    </McButton>
-                    <span className="about-book__counter">
-                        Page {page + 1} of {PAGES.length}
-                    </span>
-                    <McButton
-                        className="about-page-btn"
-                        onClick={() => setPage((p) => Math.min(PAGES.length - 1, p + 1))}
-                        disabled={page === PAGES.length - 1}
-                        aria-label="Next page"
-                    >
-                        &gt;
-                    </McButton>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function StatsTab() {
-    return (
-        <div className="about-stats-tab">
-            <dl className="about-stats">
-                {STATS.map(({ label, value }) => (
-                    <div key={label} className="about-stat">
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
+                <div className="about-book__panel">
+                    <h3 className="about-book__heading">{INTRO.heading}</h3>
+                    {INTRO.paragraphs.map((text) => (
+                        <p key={text} className="about-book__text">{text}</p>
+                    ))}
+                    <div className="about-hobbies">
+                        <span>Away from the keyboard, I'm usually&nbsp;</span>
+                        <RotatingText
+                            texts={HOBBIES}
+                            mainClassName="about-hobbies__rotating"
+                            splitLevelClassName="about-hobbies__split"
+                            staggerFrom="last"
+                            initial={{ y: '100%' }}
+                            animate={{ y: 0 }}
+                            exit={{ y: '-120%' }}
+                            staggerDuration={0.025}
+                            transition={{ type: 'spring', damping: 30, stiffness: 400 }}
+                            rotationInterval={3000}
+                        />
                     </div>
-                ))}
-            </dl>
-
-            <div className="about-hobbies">
-                <span>Away from the keyboard, I'm usually&nbsp;</span>
-                <RotatingText
-                    texts={HOBBIES}
-                    mainClassName="about-hobbies__rotating"
-                    splitLevelClassName="about-hobbies__split"
-                    staggerFrom="last"
-                    initial={{ y: '100%' }}
-                    animate={{ y: 0 }}
-                    exit={{ y: '-120%' }}
-                    staggerDuration={0.025}
-                    transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-                    rotationInterval={3000}
-                />
+                </div>
             </div>
         </div>
     );
@@ -227,7 +172,7 @@ function ContactTab() {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <Icon size={22} aria-hidden="true" />
+                    <Icon size={22} aria-hidden="true" className={label === 'Phone' ? 'about-contact__icon--mirror' : undefined} />
                     {label}
                 </McButton>
             ))}
@@ -257,7 +202,6 @@ export default function AboutMe({ onClose }) {
         >
             <div className="about-tabpanel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.label}>
                 {tab === 'player' && <PlayerTab />}
-                {tab === 'stats' && <StatsTab />}
                 {tab === 'contact' && <ContactTab />}
             </div>
         </McPanel>
