@@ -4,7 +4,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 
 **Verdict:** the pixel-art scenes (landing, home room) and the Skills crafting UI are strong. Everything else drops into generic web UI. Goal: one Minecraft design language everywhere.
 
-**Progress:** Phase 1 `McPanel` foundation done; About page rebuilt (Phase 3, About section done). Next up: Experience advancements tree.
+**Progress:** Phase 1 `McPanel` foundation done; About page rebuilt (Phase 3, About section done); Projects rebuilt as a lectern book (Phase 4, first pass done); Skills crafting table upgraded with touch input, tooltips and craft feedback (Phase 5, first pass done). Next up: Experience advancements tree.
 
 **Keep as is:** landing scenes (day/night/rain/campfire), home room framing, swan drawing, Skills crafting UI, Experience board frame.
 
@@ -105,6 +105,8 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 
 ## Phase 4 - Projects
 
+**Status:** first pass shipped (commit "refined project section"). The original plan (item-frame wall plus written book) was replaced by a single lectern book that pages through projects; the unchecked items below are still open ideas.
+
 ### Overview
 - [ ] Wall of item frames, one per project, all 7 visible at once
 - [ ] Click a frame to zoom into the project
@@ -112,8 +114,18 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Status shown as item rarity colors (gold flagship, aqua live, gray in-progress)
 - [ ] Larger, readable previews (current screenshots are tiny with whitespace)
 
-### Project detail (written book)
-- [ ] Replace the dark SaaS modal with a written book
+### Done: lectern book viewer
+- [x] Projects open as a book on the lectern (`lecturn_page.png` portrait on mobile/tablet, new `lecturn_page_extended.png` wide art on desktop) instead of the dark SaaS modal
+- [x] Desktop book is laid out on a fixed 1240x585 stage and scaled to fit the window (0.5x-1.5x), so text and art keep their proportions
+- [x] Page turning: prev/next page buttons, left/right arrow keys, sliding page-turn animation, "Project X of N" counter
+- [x] Each page: title, GitHub button (and Live Demo button only when a link exists), framed preview (image, or looping muted video for projects with one, e.g. brag), "Built with" stack list, summary, Highlights list, "Why I Built It"
+- [x] Projects data gained `summary`, `why`, `stack` and `highlights` fields (with fallbacks to the long description, features and technologies)
+- [x] Pixel UI assets for the book: `project-frame`, `bullet`, `button-template`, `skills-icon`, `why-icon`
+- [x] Responsive CSS for the portrait book on tablets and phones, plus a mobile close button
+- [x] Removes the empty bottom third and the hard-to-spot "i" entry point (the book opens directly)
+
+### Project detail (written book) - still open
+- [x] Replace the dark SaaS modal with a written book
 - [ ] Book pages of 6-8 lines with "Page 2/5" footer and real next-page arrows
   - [ ] Cover with screenshot
   - [ ] Problem
@@ -122,27 +134,41 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Architecture as a redstone-style diagram
 - [ ] Features as advancements with icons
 - [ ] Learnings as loot drops ("You obtained: RAG pipeline design")
-- [ ] Tech stack as item icons in a mini hotbar with vanilla tooltips (remove the 3-badge limit)
-- [ ] Missing live link shows a barrier block with tooltip "Not deployed yet. Source on GitHub"
+- [ ] Tech stack as item icons in a mini hotbar with vanilla tooltips (text list of up to 5 is in; icons and tooltips are not)
+- [ ] Missing live link shows a barrier block with tooltip "Not deployed yet. Source on GitHub" (for now the Live Demo button is simply hidden)
 - [ ] Project title uses the pixel font (currently Nunito)
-- [ ] Make the detail entry point obvious (current "i" icon is easy to miss)
-- [ ] Remove the empty bottom third of each book page
+- [x] Make the detail entry point obvious (the book opens directly; no "i" icon)
+- [x] Remove the empty bottom third of each book page
 
 ---
 
 ## Phase 5 - Skills feedback and polish
 
-### Crafting table
+### Crafting table - done (first pass)
+- [x] Touch support: tap a skill to select it (yellow outline), tap a grid slot to place it; tapping a filled slot with nothing selected clears it (drag and drop still works on desktop)
+- [x] Shift-click or double-click a skill to send it to the first empty slot
+- [x] Clicking a recipe clears the grid and places the ingredients one by one (140 ms apart)
+- [x] Hover tooltip with the skill name only, framed with `hover.png` (9-slice border-image, 13px pixel font, 6px/14px padding), follows the cursor, mouse-only; applies to inventory and grid slots
+- [x] Correct craft: synthesized chime (Web Audio, no audio file) plus a pixel particle burst from the result slot
+- [x] "Discovered X/16" recipe counter, saved in `localStorage`
+- [x] Recipe book shows undiscovered recipes as dark silhouettes with a "???" tooltip (still clickable to auto-fill)
+- [x] Near-miss hint: when one ingredient is missing, the result slot shows a faded "???" icon
+
+### Crafting table - still open
 - [ ] Recipe-book glow until first opened
-- [ ] Clicking a recipe fills the grid with translucent ghost items
-- [ ] Correct craft: pop sound, item-pickup bounce, advancement toast ("Full Stack Crafter")
+- [ ] Clicking a recipe fills the grid with translucent ghost items (currently real items, placed step by step)
+- [ ] Correct craft: item-pickup bounce, advancement toast ("Full Stack Crafter")
 - [ ] Wrong combo: grid shakes plus "No matching recipe" tooltip
-- [ ] Hint line under the grid: "Drag items from your inventory into the grid"
+- [ ] Hint line under the grid: "Drag items from your inventory into the grid" (also mention tap on mobile)
 - [ ] Mobile: single-column scrolling inventory with a fixed tab row
+- [ ] Inventory is capped at 9 slots (`slice(0, 9)`); make it scroll or add rows before any tab grows past 9
+- [ ] AI/ML tab is still disabled ("coming soon"); enable it or hide it, and host its hotlinked icons locally
+- [ ] Add missing skills (Git, Tailwind, Next.js, Linux, SQL) with matching recipes if used
+- [ ] Move the Skills hover tooltip onto the shared `McTooltip` so panels use one component
 
 ### Advancements and extras
 - [ ] Advancement toasts sliding in at top right ("Local Explorer")
-- [ ] "4/8 found" progress counter
+- [ ] "4/8 found" progress counter for advancements (the recipe "Discovered X/16" counter already exists in Skills)
 - [ ] Trophy item opens an Advancements view with hidden ones
   - [ ] Pet the dog
   - [ ] Light the lantern
@@ -171,7 +197,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 ### Code cleanup
 - [x] Delete leftover About-only code (`ContactCard` removed; `RotatingText` is used again for hobbies)
 - [ ] Deduplicate landing-page scene buttons (desktop and mobile)
-- [ ] Deduplicate sidebar markup in `Skills.jsx`
+- [ ] Deduplicate sidebar markup in `Skills.jsx` (tab slot is copy-pasted four times; extract a `TabSlot` component and a label map)
 
 ### Accessibility
 - [ ] Add `prefers-reduced-motion` handling

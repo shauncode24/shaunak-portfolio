@@ -1,13 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FiX } from 'react-icons/fi';
 import './Experience.css';
-import expBg from '@/assets/experience/exp_bg.png';
+import expBg from '@/assets/experience/exp_bg_1.png';
 import iconNew from '@/assets/experience/icon_new_exp.png';
 import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
 import ExperienceDetail from '../components/ExperienceDetail';
 import { experienceData } from '../data/experienceData';
+
+// Each experience gets its own frame icon so the nodes read as different advancements.
+const NODE_ICONS = [iconNew, iconNew2];
+
+// Player level = completed internships. The bar is how far into the next level.
+const LEVEL = experienceData.length;
+const XP_PROGRESS = 0.6;
 
 export default function Experience({ onClose }) {
     const [selectedExperience, setSelectedExperience] = useState(null);
@@ -27,15 +34,14 @@ export default function Experience({ onClose }) {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [onClose, selectedExperience]);
 
-    const handleExperienceClick = (id) => {
-        const data = experienceData.find(exp => exp.id === id);
-        if (data) {
-            setSelectedExperience(data);
-        }
-    };
-
     return (
-        <div className="experience-container" onClick={onClose}>
+        <div
+            className="experience-container"
+            onClick={(e) => {
+                // Only a click on the backdrop itself closes; clicks inside the detail screen do not
+                if (e.target === e.currentTarget) onClose();
+            }}
+        >
             <AnimatePresence mode="wait">
                 {!selectedExperience ? (
                     <motion.div
@@ -54,47 +60,50 @@ export default function Experience({ onClose }) {
                             className="experience-panel"
                             style={{ backgroundImage: `url(${expBg})` }}
                         >
-                            {/* Dark overlay for readability if needed, or rely on bg */}
                             <div className="experience-content-container">
                                 <div className="experience-node experience-node-start">
-                                    <img src={iconStart} alt="Start" className="exp-icon" />
-                                    <span className="exp-label">Start</span>
+                                    <img src={iconStart} alt="" className="exp-icon" />
+                                    <span className="exp-caption">
+                                        <span className="exp-label">Start</span>
+                                    </span>
                                 </div>
 
-                                <div className="experience-connector-line"></div>
+                                {experienceData.map((exp, i) => (
+                                    <Fragment key={exp.id}>
+                                        <div className="experience-connector-line" />
+                                        <button
+                                            type="button"
+                                            className="experience-node experience-node-new"
+                                            onClick={() => setSelectedExperience(exp)}
+                                            aria-label={`${exp.advancement}, ${exp.shortDate}. Open details`}
+                                        >
+                                            <div className="exp-icon-container">
+                                                <img src={NODE_ICONS[i % NODE_ICONS.length]} alt="" className="exp-icon" />
+                                                <img src={exp.companyLogo} alt="" className="exp-logo-overlay" />
+                                            </div>
+                                            <span className="exp-caption">
+                                                <span className="exp-label exp-label--title">{exp.advancement}</span>
+                                                {exp.nodeLabel && <span className="exp-label">{exp.nodeLabel}</span>}
+                                                <span className="exp-date">{exp.shortDate}</span>
+                                            </span>
+                                        </button>
+                                    </Fragment>
+                                ))}
+                            </div>
 
-                                <div
-                                    className="experience-node experience-node-new"
-                                    onClick={() => handleExperienceClick('hoc')}
-                                >
-                                    <div className="exp-icon-container">
-                                        <img src={iconNew} alt="New" className="exp-icon" />
-                                        <img
-                                            src={experienceData.find(exp => exp.id === 'hoc')?.companyLogo}
-                                            alt="HOC Logo"
-                                            className="exp-logo-overlay"
-                                            style={{ width: '90%', height: '90%', top: '5%', left: '5%' }}
-                                        />
-                                    </div>
-                                    <span className="exp-label">HOC</span>
-                                </div>
-
-                                <div className="experience-connector-line"></div>
-
-                                <div
-                                    className="experience-node experience-node-new"
-                                    onClick={() => handleExperienceClick('hoc2')}
-                                >
-                                    <div className="exp-icon-container">
-                                        <img src={iconNew2} alt="New 2" className="exp-icon" />
-                                        <img
-                                            src={experienceData.find(exp => exp.id === 'hoc2')?.companyLogo}
-                                            alt="HOC Logo"
-                                            className="exp-logo-overlay"
-                                            style={{ width: '90%', height: '90%', top: '5%', left: '5%' }}
-                                        />
-                                    </div>
-                                    <span className="exp-label">HOC</span>
+                            <div
+                                className="exp-xp"
+                                role="img"
+                                aria-label={`Level ${LEVEL}`}
+                            >
+                                <span className="exp-xp__level">{LEVEL}</span>
+                                <div className="exp-xp__bar">
+                                    <motion.div
+                                        className="exp-xp__fill"
+                                        initial={{ width: 0 }}
+                                        animate={{ width: `${XP_PROGRESS * 98.9}%` }}
+                                        transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
+                                    />
                                 </div>
                             </div>
                         </div>
