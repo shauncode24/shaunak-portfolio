@@ -11,11 +11,58 @@
 .about-player-tab {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 32px;
     align-items: stretch;
     min-height: 380px;
     max-height: 560px;
+}
+
+.about-inventory {
+    align-self: center;
+    width: clamp(340px, 28vw, 420px); /* wider viewer */
+    max-height: 440px;
+    min-height: 0;
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 0;
+    background: #8b8b8b;
+    /* no frame edges of its own: the slots and the viewer draw their own bevels, so nothing stacks up at the corners */
+    padding: 0;
+    box-shadow: none; /* black outline removed */
+}
+
+/* armor column: four square slots stacked, as in the inventory screen */
+.about-armor {
+    aspect-ratio: 1 / 4;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+}
+.about-armor__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    /* same edge layers as the viewer (first = on top): grey top/left over white right/bottom,
+       with a 4px #8b8b8b square where they overlap (top-right, bottom-left) */
+    background:
+        linear-gradient(#8b8b8b, #8b8b8b) right top / 4px 4px no-repeat,
+        linear-gradient(#8b8b8b, #8b8b8b) left bottom / 4px 4px no-repeat,
+        linear-gradient(#373737, #373737) left top / 100% 4px no-repeat,
+        linear-gradient(#373737, #373737) left top / 4px 100% no-repeat,
+        linear-gradient(#fff, #fff) right top / 4px 100% no-repeat,
+        linear-gradient(#fff, #fff) left bottom / 100% 4px no-repeat,
+        #8b8b8b;
+}
+.about-armor__icon {
+    margin-left: 2px;
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
 }
 
 .about-viewer {
@@ -27,11 +74,19 @@
     justify-content: flex-end;
     box-sizing: border-box;
     overflow: hidden;
+    /* edges drawn as layers (first = on top): the grey top/left edges run the full length and the
+       white right/bottom edges sit underneath them, so the white tucks in under the grey corner */
+    border: 0;
     background:
-        radial-gradient(ellipse at 50% 88%, rgba(255, 190, 120, 0.22), transparent 62%),
-        linear-gradient(#1b1b1b, #0b0b0b);
-    border: 2px solid var(--mc-line);
-    box-shadow: 0 0 0 2px #000;
+        /* the two 4px squares where grey and white overlap (top-right, bottom-left) */
+        linear-gradient(#8b8b8b, #8b8b8b) right top / 4px 4px no-repeat,
+        linear-gradient(#8b8b8b, #8b8b8b) left bottom / 4px 4px no-repeat,
+        linear-gradient(#373737, #373737) left top / 100% 4px no-repeat,
+        linear-gradient(#373737, #373737) left top / 4px 100% no-repeat,
+        linear-gradient(#fff, #fff) right top / 4px 100% no-repeat,
+        linear-gradient(#fff, #fff) left bottom / 100% 4px no-repeat,
+        #000;
+    margin: 0;
 }
 
 .about-nametag {
@@ -42,9 +97,13 @@
     z-index: 3;
     padding: 0 10px 2px;
     background: rgba(0, 0, 0, 0.6);
-    color: #ffffff;
+    font-family: 'Silkscreen';
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0; /* no thin outline */
+    color: #7DD3FC;
     white-space: nowrap;
-    text-shadow: 2px 2px 0 #3f3f3f;
     pointer-events: none;
 }
 
@@ -68,7 +127,7 @@
 
 .about-character {
     display: block;
-    height: clamp(240px, 44vh, 380px);
+    height: clamp(330px, 40vh, 340px);
     width: auto;
     image-rendering: pixelated;
     filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
@@ -84,10 +143,11 @@
 
 .about-viewer__hint {
     padding: 10px 0 12px;
-    font-size: 16px;
+    font-size: 25px;
     line-height: 24px;
     color: #8c8c8c;
-    text-shadow: 2px 2px 0 #1f1f1f;
+    font-family: 'Minecraft-Buttons';
+    -webkit-text-stroke: 0; /* no thin outline */
 }
 
 /* Written book */

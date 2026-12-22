@@ -5,6 +5,10 @@ import McPanel, { McButton } from '@/components/McPanel';
 import RotatingText from '@/components/RotatingText';
 import characterGif from '@/assets/about_me/character_2.gif';
 import characterStill from '@/assets/about_me/character_2.png';
+import helmetIcon from '@/assets/about_me/armour_icons/helmet.png';
+import chestplateIcon from '@/assets/about_me/armour_icons/armour.png';
+import leggingsIcon from '@/assets/about_me/armour_icons/leggins.png';
+import bootsIcon from '@/assets/about_me/armour_icons/boots.png';
 import resumePdf from '@/assets/resume.pdf';
 import { projectsData } from '@/data/projectsData';
 import { experienceData } from '@/data/experienceData';
@@ -48,6 +52,14 @@ const HOBBIES = [
     'reading history',
     'watching movies',
     'enjoying some cricket',
+];
+
+/* Armor slot icons (PNGs in assets/about_me/armour_icons) */
+const ARMOR_SLOTS = [
+    { id: 'helmet', icon: helmetIcon },
+    { id: 'chestplate', icon: chestplateIcon },
+    { id: 'leggings', icon: leggingsIcon },
+    { id: 'boots', icon: bootsIcon },
 ];
 
 const totalSkills = Object.values(skillsData).reduce((sum, list) => sum + list.length, 0);
@@ -102,6 +114,14 @@ function PlayerTab() {
 
     return (
         <div className="about-player-tab">
+            <div className="about-inventory">
+            <div className="about-armor" aria-hidden="true">
+                {ARMOR_SLOTS.map((slot) => (
+                    <div key={slot.id} className="about-armor__slot">
+                        <img className="about-armor__icon" src={slot.icon} alt="" draggable="false" />
+                    </div>
+                ))}
+            </div>
             <div
                 className="about-viewer"
                 onMouseMove={handleViewerMove}
@@ -132,6 +152,7 @@ function PlayerTab() {
                     </div>
                 </button>
                 <div className="about-viewer__hint">Click to wave</div>
+            </div>
             </div>
 
             <div className="about-book" aria-live="polite">
