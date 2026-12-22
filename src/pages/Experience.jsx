@@ -7,17 +7,17 @@ import iconNew from '@/assets/experience/icon_new_exp.png';
 import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
 import ExperienceDetail from '../components/ExperienceDetail';
-import { experienceData } from '../data/experienceData';
+import { experienceData, getLevel, getXpProgress } from '../data/experienceData';
 
 // Each experience gets its own frame icon so the nodes read as different advancements.
 const NODE_ICONS = [iconNew, iconNew2];
 
-// Player level = completed internships. The bar is how far into the next level.
-const LEVEL = experienceData.length;
-const XP_PROGRESS = 0.6;
-
 export default function Experience({ onClose }) {
     const [selectedExperience, setSelectedExperience] = useState(null);
+
+    // Level = internships; fill = progress through the latest one (see experienceData.js)
+    const level = getLevel();
+    const xpProgress = getXpProgress();
 
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -94,14 +94,14 @@ export default function Experience({ onClose }) {
                             <div
                                 className="exp-xp"
                                 role="img"
-                                aria-label={`Level ${LEVEL}`}
+                                aria-label={`Level ${level}, ${Math.round(xpProgress * 100)}% to the next`}
                             >
-                                <span className="exp-xp__level">{LEVEL}</span>
+                                <span className="exp-xp__level">{level}</span>
                                 <div className="exp-xp__bar">
                                     <motion.div
                                         className="exp-xp__fill"
                                         initial={{ width: 0 }}
-                                        animate={{ width: `${XP_PROGRESS * 98.9}%` }}
+                                        animate={{ width: `${xpProgress * 98.9}%` }}
                                         transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
                                     />
                                 </div>

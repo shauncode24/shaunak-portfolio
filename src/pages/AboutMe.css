@@ -233,6 +233,96 @@
     gap: 22px;
 }
 
+/* ---------- Education tab: written-book panel with one row per school ---------- */
+.about-edu-tab {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.about-edu {
+    width: 100%;
+    max-width: 960px;
+}
+
+.about-edu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-edu__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 2px solid #555;
+    -webkit-text-stroke: 0;
+}
+
+.about-edu__item:first-child {
+    border-top: 0;
+    padding-top: 4px;
+}
+
+.about-edu__item:last-child {
+    padding-bottom: 4px;
+}
+
+.about-edu__main {
+    min-width: 0;
+}
+
+.about-edu__school {
+    margin: 0;
+    font: inherit;
+    font-size: 24px;
+    line-height: 32px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #1f1f1f;
+}
+
+.about-edu__program {
+    margin: 2px 0 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #aaaaaa;
+}
+
+.about-edu__score {
+    color: #ffaa00; /* gold */
+}
+
+.about-edu__side {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.about-edu__date {
+    color: #ffffff;
+}
+
+.about-edu__loc {
+    color: #aaaaaa;
+}
+
+.about-edu__badge {
+    margin-top: 4px;
+    padding: 0 8px;
+    color: #55ff55; /* advancement green */
+    background: rgba(0, 0, 0, 0.45);
+    border: 2px solid #1f4d1f;
+}
+
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 800px) {
     .about-player-tab {
@@ -290,5 +380,23 @@
     }
     .about-contact-tab {
         gap: 16px;
+    }
+    .about-edu__item {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .about-edu__side {
+        align-items: flex-start;
+        text-align: left;
+        font-size: 12px;
+        line-height: 16px;
+    }
+    .about-edu__school {
+        font-size: 16px;
+        line-height: 24px;
+    }
+    .about-edu__program {
+        font-size: 12px;
+        line-height: 16px;
     }
 }

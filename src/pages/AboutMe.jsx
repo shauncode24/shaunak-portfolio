@@ -9,11 +9,13 @@ import helmetIcon from '@/assets/about_me/armour_icons/helmet.png';
 import chestplateIcon from '@/assets/about_me/armour_icons/armour.png';
 import leggingsIcon from '@/assets/about_me/armour_icons/leggins.png';
 import bootsIcon from '@/assets/about_me/armour_icons/boots.png';
+import { educationData } from '@/data/educationData';
 import resumePdf from '@/assets/resume.pdf';
 import './AboutMe.css';
 
 const TABS = [
     { id: 'player', label: 'Player' },
+    { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' },
 ];
 
@@ -160,6 +162,36 @@ function PlayerTab() {
     );
 }
 
+function EducationTab() {
+    return (
+        <div className="about-edu-tab">
+            <div className="about-book about-edu">
+                <div className="about-book__panel">
+                    <h3 className="about-book__heading">Education</h3>
+                    <ol className="about-edu__list">
+                        {educationData.map((e) => (
+                            <li key={e.id} className="about-edu__item">
+                                <div className="about-edu__main">
+                                    <h4 className="about-edu__school">{e.school}</h4>
+                                    <p className="about-edu__program">
+                                        {e.program}
+                                        <span className="about-edu__score"> | {e.score}</span>
+                                    </p>
+                                </div>
+                                <div className="about-edu__side">
+                                    <span className="about-edu__date">{e.date}</span>
+                                    <span className="about-edu__loc">{e.location}</span>
+                                    {e.current && <span className="about-edu__badge">In progress</span>}
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 function ContactTab() {
     return (
         <div className="about-contact-tab">
@@ -202,6 +234,7 @@ export default function AboutMe({ onClose }) {
         >
             <div className="about-tabpanel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.label}>
                 {tab === 'player' && <PlayerTab />}
+                {tab === 'education' && <EducationTab />}
                 {tab === 'contact' && <ContactTab />}
             </div>
         </McPanel>

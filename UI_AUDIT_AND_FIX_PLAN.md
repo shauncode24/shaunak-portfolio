@@ -4,7 +4,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 
 **Verdict:** the pixel-art scenes (landing, home room) and the Skills crafting UI are strong. Everything else drops into generic web UI. Goal: one Minecraft design language everywhere.
 
-**Progress:** Phase 1 `McPanel` foundation done; About page rebuilt (Phase 3, About section done); Projects rebuilt as a lectern book (Phase 4, first pass done); Skills crafting table upgraded with touch input, tooltips and craft feedback (Phase 5, first pass done). Next up: Experience advancements tree.
+**Progress:** Phase 1 `McPanel` foundation done; About page rebuilt (Phase 3, About section done); Projects rebuilt as a lectern book (Phase 4, first pass done); Skills crafting table upgraded with touch input, tooltips and craft feedback (Phase 5, first pass done); Experience rebuilt as an advancements map plus a McPanel detail screen (Phase 3, Experience section done bar the open items below).
 
 **Keep as is:** landing scenes (day/night/rain/campfire), home room framing, swan drawing, Skills crafting UI, Experience board frame.
 
@@ -25,7 +25,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
   - [ ] "MUSIC:OFF" buttons
   - [ ] "House of Code(India)Pvt.Ltd." in experience detail
 - [ ] Replace Feather icons (`FiX`, `FiInfo`, `FiGithub`) with pixel icons
-- [x] Close control: v2 replaces the X with the in-game footer button row ("Done" / custom buttons); still to adopt in Projects, Experience and Skills
+- [x] Close control: v2 replaces the X with the in-game footer button row ("Done" / custom buttons); adopted in About and Experience; still to adopt in Projects and Skills
 - [ ] Add a custom pixel cursor (crosshair that turns into a hand on interactive blocks)
 
 ### Bugs
@@ -82,6 +82,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [x] Skin on the left, rotates with the mouse, waves on click (3D tilt toward the cursor; click replays the wave)
 - [x] Statistics-style stats on the Stats tab, as alternating rows like the in-game Statistics list (live from data: projects 7, internships 2, skills unlocked 32, home biome Mumbai; the "years coding" and "coffee" jokes were dropped to avoid made-up numbers)
 - [x] Paragraphs become three short book pages (parchment book with prev/next buttons and "Page 1 of 3")
+- [x] Education tab (B.Tech, Class XII, Class X from the resume) in a written-book panel; add schools in `educationData.js`
 - [x] Contact becomes a Contact tab of stacked stone buttons (like the option list in the reference) with brand icons; "Download Resume" sits in the footer
   - [ ] Compass = LinkedIn
   - [ ] Ender pearl = GitHub
@@ -90,16 +91,31 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [x] Mobile: About as a written book with page-turn buttons
 
 ### Experience (Advancements tree)
-- [ ] Root node "Education"; branches for each internship
-  - [ ] "Internship 1: Hello, Production" (Jun-Jul 2025)
-  - [ ] "Internship 2: The Wizard" (May-Jul 2026)
-- [ ] Show dates and distinct icons on each node
-- [ ] Locked gray final node "Next Adventure: You?" with a hire-me link
-- [ ] Click opens a tooltip-style card with 3 headline numbers (e.g. "20+ pages consolidated", "9 DB entities", "6-step wizard")
-- [ ] Full text behind "Read more"
-- [ ] "Level 2 Developer" XP counter on top
-- [ ] Replace navy glass detail modal with `McPanel`
-- [ ] Give each internship its own correct link (both currently share one LinkedIn URL)
+**Status:** shipped. Map nodes and the detail screen are driven by `src/data/experienceData.js`, so a new internship is one new entry (set `advancement`, `nodeLabel`, `shortDate`, `highlights`, `description`, `details`, `techStack`, `linkedIn`).
+
+Map
+- [x] Branches for each internship, named as vanilla advancements: "Stone Age" (Jun-Jul 2025) and "Getting an Upgrade" (May-Jul 2026) (replaces the earlier "Hello, Production" / "The Wizard" names)
+- [x] Nodes generated from the data (no per-node JSX), real `<button>`s with keyboard focus
+- [x] Distinct frame icon per node, date under each node
+- [x] Labels are advancement toasts under each icon (dark rounded box, yellow title, white body, orange date); absolutely positioned so the connector centres on the icon
+- [x] Short connector: white bar with black bands above and below
+- [x] XP bar with the level number (Level 2 = internships done), built from `experience_bar.png` (frame) and `experience_advance.png` (fill, animates in on open); no "Developer" caption
+- [x] Background `exp_bg_1.png` kept sharp (`image-rendering: pixelated`, panel aspect matches the image)
+- [x] Education lives on the About screen as its own tab instead (data in `src/data/educationData.js`); the map root stays the grass-block "Start" node
+- [x] XP is real: level = number of internships (add/remove one and it moves by 1); fill = progress through the most recent internship by its `start`/`end` dates (capped at 90%, so the bar is never full). See `getLevel` / `getXpProgress` in `experienceData.js`
+- [ ] Per-level level-up animation (currently only the fill animates on open)
+- [x] ~~Locked grey final node "Next Adventure: You?"~~ dropped by choice
+
+Detail screen
+- [x] Rebuilt on `McPanel` (title bar, glass body, "Done" footer button); navy glass modal and Feather close icon removed
+- [x] Header: company logo inside `logo_frame.png`, "Advancement made: ..." line, role, date | type | location
+- [x] 3 headline numbers on wood-plank boxes (`button-template.png`), e.g. 20+ pages / 9 DB entities / 6-step wizard
+- [x] Full write-up shown by default ("Read more" button tried and removed); `description` holds short bullets as a fallback
+- [x] Gold nugget bullets (`bullet_point.png`)
+- [x] Tech stack chips framed with `skills/hover.png`, aligned with the heading, bottom padding matches the top
+- [ ] Internship 1 stats are placeholders (6 HR modules / RBAC / SQL): replace with real numbers
+- [ ] Give "Getting an Upgrade" its own LinkedIn link (currently `null`, button hidden); the shared URL was removed
+- [ ] Remove the thin dark text outline (`-webkit-text-stroke` from McPanel) on the rest of the detail text if wanted (done on the stat numbers only)
 
 ---
 

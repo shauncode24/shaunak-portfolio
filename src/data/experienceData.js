@@ -5,6 +5,7 @@ import hoClogo from '@/assets/experience/hoc_logo.jpeg';
  *   advancement  Minecraft advancement name (toast heading under the map node, and "Advancement made" on the detail screen)
  *   nodeLabel    Toast body text under the map node (e.g. "House of Code Internship")
  *   shortDate    Compact date shown under the node
+ *   start / end  ISO dates (YYYY-MM-DD). Drive the XP bar: see getXpProgress()
  *   highlights   Up to 3 headline numbers [{ value, label }] shown at the top of the detail screen
  *   description  Short, scannable bullets (shown by default)
  *   details      Full-length write-up (shown behind "Read more")
@@ -21,6 +22,8 @@ export const experienceData = [
     company: 'House of Code (India) Pvt. Ltd.',
     companyLogo: hoClogo,
     date: 'June 2025 - July 2025',
+    start: '2025-06-01',
+    end: '2025-07-31',
     type: 'Hybrid',
     location: 'Mumbai, India',
     highlights: [
@@ -67,6 +70,8 @@ export const experienceData = [
     company: 'House of Code (India) Pvt. Ltd.',
     companyLogo: hoClogo,
     date: 'May 2026 - July 2026',
+    start: '2026-05-01',
+    end: '2026-07-31',
     type: 'Hybrid',
     location: 'Mumbai, India',
     highlights: [
@@ -107,3 +112,32 @@ export const experienceData = [
     certificate: null
   }
 ];
+
+/** Player level = number of internships. Adding or removing an entry moves it by 1. */
+export const getLevel = (data = experienceData) => data.length;
+
+/** The bar never fills completely: there is always a next level to reach. */
+export const XP_MAX = 0.9;
+
+/**
+ * XP bar fill (0..XP_MAX) = how far through the most recent internship we are.
+ * Ongoing internship: elapsed / total. Finished (or no dates): XP_MAX.
+ * Not started yet: empty.
+ */
+export const getXpProgress = (data = experienceData, now = new Date()) => {
+  const raw = rawProgress(data, now);
+  return Math.min(raw, 1) * XP_MAX;
+};
+
+const rawProgress = (data, now) => {
+  const latest = data
+    .filter((e) => e.start && e.end)
+    .sort((a, b) => new Date(b.end) - new Date(a.end))[0];
+  if (!latest) return data.length ? 1 : 0;
+  const start = new Date(latest.start).getTime();
+  const end = new Date(latest.end).getTime();
+  const t = now.getTime();
+  if (t <= start) return 0;
+  if (t >= end) return 1;
+  return (t - start) / (end - start);
+};
