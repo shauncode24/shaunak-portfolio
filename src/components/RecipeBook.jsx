@@ -3,7 +3,7 @@ import craftingBookCheck from "@/assets/skills/crafting_book_check.png";
 import { recipes } from "@/data/skillsData";
 import "./RecipeBook.css";
 
-export default function RecipeBook({ isOpen, onClose, isOverlay, onRecipeClick }) {
+export default function RecipeBook({ isOpen, onClose, isOverlay, onRecipeClick, discovered }) {
     return (
         <AnimatePresence>
             {isOpen && (
@@ -49,9 +49,9 @@ export default function RecipeBook({ isOpen, onClose, isOverlay, onRecipeClick }
                                     {recipes.map((recipe, i) => (
                                         <div
                                             key={i}
-                                            className="rb-grid-slot"
+                                            className={`rb-grid-slot ${discovered?.has(recipe.result) ? "" : "rb-undiscovered"}`}
                                             onClick={() => onRecipeClick(recipe)}
-                                            title={recipe.result}
+                                            title={discovered?.has(recipe.result) ? recipe.result : "???"}
                                             style={{ cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
                                         >
                                             <img src={recipe.icon} alt={recipe.result} style={{ width: '80%', height: '80%', objectFit: 'contain' }} />

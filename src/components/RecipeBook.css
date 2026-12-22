@@ -192,3 +192,9 @@
     width: 100%;
   }
 }
+
+
+/* Recipes not crafted yet show as silhouettes */
+.rb-undiscovered img {
+  filter: brightness(0) opacity(0.45);
+}

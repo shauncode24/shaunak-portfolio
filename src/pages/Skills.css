@@ -987,3 +987,74 @@
         height: 55px !important;
     }
 }
+
+
+/* ========================= */
+/* HOVER TOOLTIP             */
+/* ========================= */
+.mc-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-style: solid;
+  border-width: 12px;
+  border-image: url("../assets/skills/hover.png") 6 fill stretch;
+  image-rendering: pixelated;
+  color: #ffffff;
+  font-family: 'Minecraft-Regular', monospace;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+/* ========================= */
+/* SELECTION / FEEDBACK      */
+/* ========================= */
+.skill-slot.selected {
+  background-color: #b5c2ff;
+  outline: 3px solid #fcee4b;
+  outline-offset: -3px;
+}
+
+.ci-discovered {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  font-family: 'Minecraft-Regular', monospace;
+  font-size: 14px;
+  color: #3F3F3F;
+}
+
+.crafted-hint {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.craft-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.craft-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 768px) {
+  .ci-discovered {
+    font-size: 11px;
+    top: 12px;
+    right: 10px;
+  }
+}
