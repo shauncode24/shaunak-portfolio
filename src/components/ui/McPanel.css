@@ -250,7 +250,7 @@
     border: 0;
     border-radius: 0;
     background-color: var(--mc-stone);
-    background-image: url('../assets/ui/stone_noise.png'); /* 64px speckle tile shown at 4x, so every speck is 4px */
+    background-image: url('../../assets/ui/stone_noise.png'); /* 64px speckle tile shown at 4x, so every speck is 4px */
     background-size: 256px 256px;
     image-rendering: pixelated;
     box-shadow:

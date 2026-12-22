@@ -6,8 +6,8 @@ import { useState } from "react";
 import { motion } from 'motion/react';
 import { FiX } from 'react-icons/fi';
 import { skillsData, tabNames, tabIcons } from "@/data/skillsData";
-import { useSkillsLogic } from "@/hooks/useSkillsLogic";
-import RecipeBook from "@/components/RecipeBook";
+import { useSkillsLogic } from "@/hooks/skills/useSkillsLogic";
+import RecipeBook from "@/components/skills/RecipeBook";
 import { recipes } from "@/data/skillsData";
 
 const BURST_ANGLES = Array.from({ length: 12 }, (_, i) => (i / 12) * Math.PI * 2);

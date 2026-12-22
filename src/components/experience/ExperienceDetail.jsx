@@ -1,4 +1,4 @@
-import McPanel, { McButton } from './McPanel';
+import McPanel, { McButton } from '@/components/ui/McPanel';
 import logoFrame from '@/assets/experience/logo_frame.png';
 import './ExperienceDetail.css';
 

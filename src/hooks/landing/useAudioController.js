@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
-import fireCrackling from '@/assets/audio/fire_cackling.mp3';
-import rainSFX from '@/assets/audio/rain.mp3';
-import bgMusic1 from '@/assets/audio/bg_music_1.mp3';
-import bgMusic2 from '@/assets/audio/bg_music_2.mp3';
-import bgMusic3 from '@/assets/audio/bg_music_3.mp3';
+import fireCrackling from '@/assets/audio/sfx/fire_cackling.mp3';
+import rainSFX from '@/assets/audio/sfx/rain.mp3';
+import bgMusic1 from '@/assets/audio/music/bg_music_1.mp3';
+import bgMusic2 from '@/assets/audio/music/bg_music_2.mp3';
+import bgMusic3 from '@/assets/audio/music/bg_music_3.mp3';
 
 export const useAudioController = (isRainOn) => {
     const [isMusicOn, setIsMusicOn] = useState(false);

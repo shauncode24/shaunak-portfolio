@@ -1001,7 +1001,7 @@
   padding: 6px 14px;
   border-style: solid;
   border-width: 12px;
-  border-image: url("../assets/ui/hover.png") 6 fill stretch;
+  border-image: url("../../assets/ui/hover.png") 6 fill stretch;
   image-rendering: pixelated;
   color: #ffffff;
   font-family: 'Minecraft-Regular', monospace;

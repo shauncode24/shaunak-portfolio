@@ -1366,7 +1366,7 @@
     top: -0.04em;
     width: 0.9rem;
     height: 0.9rem;
-    background: url("../assets/projects/bullet.png") center / contain no-repeat;
+    background: url("../../assets/projects/ui/bullet.png") center / contain no-repeat;
     image-rendering: pixelated;
 }
 

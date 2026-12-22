@@ -149,7 +149,7 @@ button.experience-node:focus-visible {
     position: relative;
     width: 100%;
     aspect-ratio: 728 / 20;
-    background: url('../assets/experience/experience_bar.png') center / 100% 100% no-repeat;
+    background: url('../../assets/experience/experience_bar.png') center / 100% 100% no-repeat;
     image-rendering: pixelated;
 }
 
@@ -160,7 +160,7 @@ button.experience-node:focus-visible {
     bottom: 20%;
     left: 0.55%;
     max-width: 98.9%;
-    background: url('../assets/experience/experience_advance.png') left center / auto 100% repeat-x;
+    background: url('../../assets/experience/experience_advance.png') left center / auto 100% repeat-x;
     image-rendering: pixelated;
 }
 

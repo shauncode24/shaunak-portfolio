@@ -1,31 +1,31 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import './Homepage.css';
-import Projects from './Projects';
+import Projects from '../Projects/Projects';
 import aboutBg from '@/assets/about_me/about_me_bg.png';
-import AboutMe from './AboutMe';
-import Skills from './Skills';
-import Experience from './Experience';
+import AboutMe from '../AboutMe/AboutMe';
+import Skills from '../Skills/Skills';
+import Experience from '../Experience/Experience';
 import chest from '@/assets/about_me/chest.png';
 import craftingTable from '@/assets/about_me/crafting_table.png';
 import lecturn from '@/assets/about_me/lecturn.png';
 import dogGif from '@/assets/about_me/dog.gif';
 import dogStill from '@/assets/about_me/dog_still.gif';
-import FireplaceEffects from '../components/SmokeEffect';
-import RoomAtmosphere from '../components/RoomAtmosphere';
-import resumePdf from '@/assets/resume.pdf';
+import FireplaceEffects from '@/components/effects/SmokeEffect';
+import RoomAtmosphere from '@/components/effects/RoomAtmosphere';
+import resumePdf from '@/assets/documents/resume.pdf';
 import sign from '@/assets/about_me/item_frame.png';
 import expButton from '@/assets/experience/exp_button.png';
-import { projectsData } from '../data/projectsData';
-import { useAboutMeAudio } from '../hooks/useAboutMeAudio';
-import { useDogAnimation } from '../hooks/useDogAnimation';
-import { useProjectNavigation } from '../hooks/useProjectNavigation';
-import { useAboutMeInteractions } from '../hooks/useAboutMeInteractions';
+import { projectsData } from '@/data/projectsData';
+import { useAboutMeAudio } from '@/hooks/home/useAboutMeAudio';
+import { useDogAnimation } from '@/hooks/home/useDogAnimation';
+import { useProjectNavigation } from '@/hooks/home/useProjectNavigation';
+import { useAboutMeInteractions } from '@/hooks/home/useAboutMeInteractions';
 
-import fireCrackling from '@/assets/audio/fire_cackling.mp3';
-import dogBark from '@/assets/audio/dog_bark.mp3';
-import chestOpenSound from '@/assets/audio/chest_open.ogg';
-import chestCloseSound from '@/assets/audio/chest_close.ogg';
+import fireCrackling from '@/assets/audio/sfx/fire_cackling.mp3';
+import dogBark from '@/assets/audio/sfx/dog_bark.mp3';
+import chestOpenSound from '@/assets/audio/sfx/chest_open.ogg';
+import chestCloseSound from '@/assets/audio/sfx/chest_close.ogg';
 
 export default function Homepage() {
     const [isLoaded, setIsLoaded] = useState(false);

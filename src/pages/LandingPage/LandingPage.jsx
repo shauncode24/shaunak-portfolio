@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import './LandingPage.css';
 
 // Hooks
-import { useAtmosphere } from '@/hooks/useAtmosphere';
-import { useAudioController } from '@/hooks/useAudioController';
-import { useParallax } from '@/hooks/useParallax';
-import { useAssetLoader } from '@/hooks/useAssetLoader';
+import { useAtmosphere } from '@/hooks/landing/useAtmosphere';
+import { useAudioController } from '@/hooks/landing/useAudioController';
+import { useParallax } from '@/hooks/landing/useParallax';
+import { useAssetLoader } from '@/hooks/landing/useAssetLoader';
 
 // Assets
 import bgNight from '@/assets/landing_page/bg_night.png';
@@ -15,11 +15,11 @@ import bgSunrise from '@/assets/landing_page/bg_sunrise.png';
 import bgSunset from '@/assets/landing_page/bg_sunset.png';
 import fireplace from '@/assets/landing_page/fireplace.gif';
 import fireplaceExtinguish from '@/assets/landing_page/fireplace_extinguish.gif';
-import FireplaceEffects from '@/components/SmokeEffect';
-import RainEffect from '@/components/RainEffect';
+import FireplaceEffects from '@/components/effects/SmokeEffect';
+import RainEffect from '@/components/effects/RainEffect';
 
 // Utils
-import { generateFireflies } from '@/utils/helpers';
+import { generateFireflies } from '@/utils/fireflies';
 
 export default function LandingPage() {
     const navigate = useNavigate();

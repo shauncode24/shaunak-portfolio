@@ -6,8 +6,8 @@ import expBg from '@/assets/experience/exp_bg.png';
 import iconNew from '@/assets/experience/icon_new_exp.png';
 import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
-import ExperienceDetail from '../components/ExperienceDetail';
-import { experienceData, getLevel, getXpProgress } from '../data/experienceData';
+import ExperienceDetail from '@/components/experience/ExperienceDetail';
+import { experienceData, getLevel, getXpProgress } from '@/data/experienceData';
 
 // Each experience gets its own frame icon so the nodes read as different advancements.
 const NODE_ICONS = [iconNew, iconNew2];

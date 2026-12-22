@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { FaLinkedin, FaGithub, FaEnvelope, FaInstagram, FaPhone } from 'react-icons/fa';
-import McPanel, { McButton } from '@/components/McPanel';
-import RotatingText from '@/components/RotatingText';
+import McPanel, { McButton } from '@/components/ui/McPanel';
+import RotatingText from '@/components/ui/RotatingText';
 import characterGif from '@/assets/about_me/character.gif';
 import characterStill from '@/assets/about_me/character.png';
 import helmetIcon from '@/assets/about_me/armour_icons/helmet.png';
@@ -10,7 +10,7 @@ import chestplateIcon from '@/assets/about_me/armour_icons/armour.png';
 import leggingsIcon from '@/assets/about_me/armour_icons/leggins.png';
 import bootsIcon from '@/assets/about_me/armour_icons/boots.png';
 import { educationData } from '@/data/educationData';
-import resumePdf from '@/assets/resume.pdf';
+import resumePdf from '@/assets/documents/resume.pdf';
 import './AboutMe.css';
 
 const TABS = [

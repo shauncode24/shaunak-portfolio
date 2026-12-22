@@ -1,12 +1,12 @@
-import campusIntel from '@/assets/projects/campus_intel.png';
-import floodAlert from '@/assets/projects/flood_alert.png';
-import nutriflow from '@/assets/projects/nutriflow.png';
-import zencare from '@/assets/projects/zencare.png';
-import portfolio from '@/assets/projects/portfolio.png';
-import crate from '@/assets/projects/crate.png';
-import altInvest from '@/assets/projects/altinvest.png';
+import campusIntel from '@/assets/projects/screenshots/campus_intel.png';
+import floodAlert from '@/assets/projects/screenshots/flood_alert.png';
+import nutriflow from '@/assets/projects/screenshots/nutriflow.png';
+import zencare from '@/assets/projects/screenshots/zencare.png';
+import portfolio from '@/assets/projects/screenshots/portfolio.png';
+import crate from '@/assets/projects/screenshots/crate.png';
+import altInvest from '@/assets/projects/screenshots/altinvest.png';
 // Placeholder demo video, used for every project until each one gets its own
-import bragVideo from '@/assets/projects/brag.mp4';
+import bragVideo from '@/assets/projects/screenshots/brag.mp4';
 
 export const projectsData = [
     {

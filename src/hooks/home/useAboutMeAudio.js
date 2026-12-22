@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
-import bgMusic1 from '@/assets/audio/bg_music_1.mp3';
-import bgMusic2 from '@/assets/audio/bg_music_2.mp3';
-import bgMusic3 from '@/assets/audio/bg_music_3.mp3';
+import bgMusic1 from '@/assets/audio/music/bg_music_1.mp3';
+import bgMusic2 from '@/assets/audio/music/bg_music_2.mp3';
+import bgMusic3 from '@/assets/audio/music/bg_music_3.mp3';
 
 export const useAboutMeAudio = () => {
     const [isMusicOn, setIsMusicOn] = useState(false);

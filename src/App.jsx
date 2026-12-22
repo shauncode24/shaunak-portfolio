@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import LandingPage from './pages/LandingPage';
-import Homepage from './pages/Homepage';
-import Projects from './pages/Projects';
-import Skills from './pages/Skills';
-import LoadingScreen from './pages/LoadingScreen';
-import buttonClickSound from '@/assets/audio/button_click.mp3';
+import LandingPage from './pages/LandingPage/LandingPage';
+import Homepage from './pages/Homepage/Homepage';
+import Projects from './pages/Projects/Projects';
+import Skills from './pages/Skills/Skills';
+import LoadingScreen from './pages/LoadingScreen/LoadingScreen';
+import buttonClickSound from '@/assets/audio/sfx/button_click.mp3';
 
 const PageTitleUpdater = () => {
   const location = useLocation();

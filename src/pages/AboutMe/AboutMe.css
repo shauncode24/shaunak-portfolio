@@ -50,7 +50,7 @@
     /* edges come from one 9-slice image, so there are no seams between layers at fractional zoom levels */
     background: #8b8b8b;
     border: 4px solid transparent;
-    border-image: url('../assets/ui/frame_slot.png') 4 / 4px stretch;
+    border-image: url('../../assets/ui/frame_slot.png') 4 / 4px stretch;
     image-rendering: pixelated;
 }
 .about-armor__icon {
@@ -75,7 +75,7 @@
     /* grey top/left over white right/bottom, #8b8b8b squares at the overlap: one 9-slice image */
     background: #000;
     border: 4px solid transparent;
-    border-image: url('../assets/ui/frame_slot.png') 4 / 4px stretch;
+    border-image: url('../../assets/ui/frame_slot.png') 4 / 4px stretch;
     image-rendering: pixelated;
     margin: 0;
 }
@@ -152,7 +152,7 @@
     box-sizing: border-box;
     background: #c6c6c6;
     border: 5px solid transparent;
-    border-image: url('../assets/ui/frame_book.png') 5 / 5px stretch;
+    border-image: url('../../assets/ui/frame_book.png') 5 / 5px stretch;
     image-rendering: pixelated;
     box-shadow: 0 0 0 3px #000;
     color: #fff;
@@ -168,7 +168,7 @@
     /* inner edge: black top/left, white bottom/right, 3px (9-slice image) */
     background: #303030;
     border: 3px solid transparent;
-    border-image: url('../assets/ui/frame_panel.png') 3 / 3px stretch;
+    border-image: url('../../assets/ui/frame_panel.png') 3 / 3px stretch;
     image-rendering: pixelated;
 }
 
