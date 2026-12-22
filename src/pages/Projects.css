@@ -13,6 +13,11 @@
     justify-content: center;
 }
 
+.projects-scaler {
+    display: flex;
+    transform-origin: center center;
+}
+
 .projects-wrapper {
     position: relative;
     display: inline-block;
@@ -79,9 +84,14 @@
     width: 95%;
     aspect-ratio: 16/9;
     background: linear-gradient(135deg, #2C1810 0%, #1a1a2e 100%);
-    border-radius: 8px;
+    border-radius: 0;
     overflow: hidden;
-    border: 1px solid rgba(139, 115, 85, 0.4);
+    /* Pixel item-frame look: dark wood border with a lit top/left edge and a shaded bottom/right edge */
+    border: 4px solid #3a2414;
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 2px #8a5a32,
+        3px 4px 0 2px rgba(44, 24, 16, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,17 +116,19 @@
 }
 
 .project-title {
-    font-family: "Nunito Sans", sans-serif;
-    font-size: clamp(1.4rem, 1.8vw, 2rem);
+    font-family: "Minecraft", sans-serif;
+    font-size: clamp(1.5rem, 2vw, 2.1rem);
     color: #2C1810;
     margin: 0;
-    font-weight: 800;
-    padding-bottom: 0.7rem;
-    border-bottom: 1px solid rgba(139, 115, 85, 0.25);
+    font-weight: 400;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid rgba(139, 115, 85, 0.35);
     width: 100%;
     text-align: center;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+    word-spacing: 0.3em;
+    text-shadow: 2px 2px 0 rgba(139, 115, 85, 0.3);
+    margin-bottom: 0.2rem;
 }
 
 .project-technologies {
@@ -127,14 +139,20 @@
     padding: 0rem 0;
 }
 
+.tech-badge-more {
+    background: rgba(61, 40, 23, 0.2);
+    border-color: rgba(61, 40, 23, 0.35);
+    cursor: help;
+}
+
 .tech-badge {
     font-family: "Nunito Sans", sans-serif;
     font-size: 0.65rem;
     color: #5D4037;
     background: rgba(61, 40, 23, 0.08);
     padding: 0.3rem 0.6rem;
-    border: 1px solid rgba(61, 40, 23, 0.15);
-    border-radius: 4px;
+    border: 2px solid rgba(61, 40, 23, 0.2);
+    border-radius: 0;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -150,21 +168,91 @@
 }
 
 .project-description {
-    font-family: "Nunito Sans", sans-serif;
-    font-size: clamp(0.9rem, 1vw, 1.1rem);
+    font-family: "Minecraft-Regular";
+    font-size: 0.85rem;
     color: #3D2817;
-    line-height: 1.8;
+    line-height: 1.7;
+    word-spacing: 1em;
     margin: 0;
     font-weight: 500;
     width: 95%;
     text-align: justify;
+    hyphens: auto;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
+
+/* Always-visible action buttons (pixel wood buttons) */
+.project-actions {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    width: 95%;
+}
+
+.project-action-btn {
+    flex: 1;
+    max-width: 9rem;
+    text-align: center;
+    font-family: "Minecraft-Regular", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #f6ecd6;
+    text-shadow: 2px 2px 0 rgba(44, 24, 16, 0.7);
+    background: #7a4a2a;
+    border: 2px solid #2c1810;
+    box-shadow:
+        inset 2px 2px 0 #a8703f,
+        inset -2px -2px 0 #4a2c16;
+    padding: 0.45rem 0.5rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.project-action-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.project-action-btn:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 2px 2px 0 #4a2c16,
+        inset -2px -2px 0 #a8703f;
+}
+
+.project-action-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.project-action-btn.is-disabled {
+    background: #b9ad98;
+    color: #7a6a55;
+    text-shadow: none;
+    box-shadow:
+        inset 2px 2px 0 #d3c9b6,
+        inset -2px -2px 0 #9b8f7a;
+    border-color: #6b5b46;
+    cursor: not-allowed;
+}
+
+.project-action-btn.is-disabled:hover {
+    filter: none;
+    transform: none;
+}
+
 .page-counter {
     position: absolute;
     bottom: 2.8rem;
     transform: translate(-50%);
     left: 50%;
     font-family: "Minecraft-Regular", sans-serif;
+    letter-spacing: 0.04em;
     font-size: 0.8rem;
     color: #2C1810;
     text-align: center;
@@ -282,7 +370,7 @@
 
 .project-title {
     position: relative;
-    cursor: pointer;
+    cursor: default;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1187,4 +1275,495 @@
         bottom: 1.3rem;
         font-size: 0.52rem;
     }
+}
+
+/* ========================================
+   Action buttons and status tag: responsive scaling
+   ======================================== */
+@media screen and (max-width: 1024px) and (orientation: portrait) {
+    .project-action-btn { font-size: 1rem; padding: 0.55rem 0.5rem; max-width: 11rem; }
+}
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+    .project-actions { gap: 0.35rem; }
+    .project-action-btn { font-size: 0.65rem; padding: 0.35rem 0.25rem; letter-spacing: 0; word-spacing: 0.2em; }
+    .project-title { font-size: clamp(1.1rem, 5vw, 1.4rem); }
+}
+
+@media screen and (max-width: 926px) and (orientation: landscape) {
+    .project-actions { gap: 0.3rem; }
+    .project-action-btn { font-size: 0.55rem; padding: 0.2rem 0.2rem; letter-spacing: 0; }
+}
+
+/* ========================================
+   Single-page project layout
+   header / preview / description / highlights / tech stack
+   ======================================== */
+
+/* Shared pieces */
+.project-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.project-heading {
+    text-align: center;
+    width: 100%;
+}
+
+.project-section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.4rem 0 0.5rem;
+    font-family: "Minecraft";
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3D2817;
+}
+
+.project-section-label::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: rgba(139, 115, 85, 0.3);
+}
+
+.project-highlights,
+.project-tech {
+    width: 95%;
+    margin: 0;
+}
+
+.project-highlights ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem 1rem;
+}
+
+.project-highlights li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-family: "Minecraft-Regular", sans-serif;
+    font-size: 0.5rem;
+    line-height: 1.3;
+    color: #3D2817;
+    text-align: left;
+}
+
+/* Pixel bullet (projects/bullet.png) */
+.project-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -0.04em;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: url("../assets/projects/bullet.png") center / contain no-repeat;
+    image-rendering: pixelated;
+}
+
+.project-tech .project-technologies {
+    justify-content: flex-start;
+}
+
+/* Compact layout (tablet / phone): the portrait book stays, extra content scrolls inside the page */
+.projects-wrapper:not(.is-wide) .projects-content {
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* fade the scrolling content out above the page arrows and counter */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent calc(100% - 3.4rem));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 4.6rem), transparent calc(100% - 3.4rem));
+}
+
+.projects-wrapper:not(.is-wide) .project-display-div::after {
+    content: "";
+    flex: none;
+    height: 4.5rem;
+}
+
+.projects-wrapper:not(.is-wide) .project-highlights ul {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Wide layout (desktop): fixed 1240x585 stage, scaled to the window by JS */
+.projects-wrapper.is-wide {
+    display: block;
+    flex: none;
+    width: 1240px;
+    height: 585px;
+    max-width: none;
+    max-height: none;
+}
+
+.projects-wrapper.is-wide .projects-background {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+
+.projects-wrapper.is-wide .projects-content {
+    /* equal visual margins: spine stitching -> content on the left, content -> page edge on the right */
+    padding: 46px 67px 84px 64px;
+}
+
+.projects-wrapper.is-wide .project-display-div {
+    display: grid;
+    grid-template-columns: 597px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "left header"
+        "left desc"
+        "left high"
+        "why  why";
+    column-gap: 40px;
+    row-gap: 12px;
+    height: 100%;
+    min-height: 0;
+    align-items: stretch;
+    justify-content: normal;
+}
+
+.projects-wrapper.is-wide .project-header { grid-area: header; align-items: flex-start; gap: 0.3rem; padding-bottom: 0.7rem; border-bottom: 2px solid rgba(139, 115, 85, 0.35); }
+.projects-wrapper.is-wide .project-description { grid-area: desc; }
+.projects-wrapper.is-wide .project-highlights { grid-area: high; }
+.projects-wrapper.is-wide .project-why { grid-area: why; }
+
+.projects-wrapper.is-wide .project-heading { text-align: left; }
+
+.projects-wrapper.is-wide .project-title {
+    width: auto;
+    margin: 0 0 0.1rem;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+.projects-wrapper.is-wide .project-actions {
+    width: auto;
+    justify-content: flex-start;
+    gap: 0.6rem;
+}
+
+.projects-wrapper.is-wide .project-action-btn {
+    flex: none;
+    max-width: none;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Left column: preview on top, tech chips right below it */
+.project-left {
+    display: contents;
+}
+
+.projects-wrapper.is-wide .project-left {
+    grid-area: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+}
+
+.projects-wrapper:not(.is-wide) .project-tech {
+    order: 10;
+}
+
+.projects-wrapper:not(.is-wide) .project-display-div::after {
+    order: 11;
+}
+
+.projects-wrapper.is-wide .project-description {
+    width: 100%;
+    line-height: 1.55;
+    text-align: left;
+    hyphens: none;
+    -webkit-line-clamp: 3;
+    min-height: 3.1em;
+}
+
+.projects-wrapper.is-wide .project-highlights,
+.projects-wrapper.is-wide .project-tech {
+    width: 100%;
+}
+
+.projects-wrapper.is-wide .project-highlights ul {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.projects-wrapper.is-wide .project-highlights li {
+    font-size: 0.78rem;
+}
+
+.projects-wrapper.is-wide .tech-badge {
+    font-size: 0.68rem;
+}
+
+.projects-wrapper.is-wide .project-display-div::after {
+    display: none;
+}
+
+.projects-wrapper.is-wide .projects-wrapper.is-wide .tech-badge {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.62rem;
+}
+
+/* ========================================
+   Screenshot frame: projects/project-frame.png (85x48, 8px border) drawn as a 9-slice over the image
+   ======================================== */
+.project-preview {
+    --frame-w: 10px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    filter: none;
+    /* plain box-shadow: a drop-shadow filter left a pale seam and a notch along the frame edge */
+    box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.3);
+}
+
+.projects-wrapper .project-preview {
+    display: block;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    flex: none; /* never shrink below the 16:9 media, or it pokes out under the frame */
+    padding: calc(var(--frame-w) - 1px);
+}
+
+/* The opening inside the frame is exactly 16:9, so a 16:9 video or screenshot is never cropped */
+.projects-wrapper .project-preview .project-image {
+    position: static;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.project-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-style: solid;
+    border-width: var(--frame-w);
+    border-image-source: var(--project-frame);
+    border-image-slice: 8;
+    border-image-width: var(--frame-w);
+    border-image-repeat: stretch;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.projects-wrapper.is-wide .project-preview {
+    --frame-w: 16px;
+}
+
+
+/* ========================================
+   "Built with" strip: pickaxe icon | label | tech names separated by dots
+   ======================================== */
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    width: 95%;
+    margin: 0;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid rgba(139, 115, 85, 0.35);
+}
+
+.project-tech-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    image-rendering: pixelated;
+}
+
+.project-tech-label {
+    margin: 0;
+    font-family: "Minecraft";
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3D2817;
+    white-space: nowrap;
+    position: relative;
+    top: 2px; /* glyph box sits high in its line; center caps on the divider */
+}
+
+.project-tech-divider {
+    width: 2px;
+    height: 1.1rem;
+    flex: none;
+    background: rgba(139, 115, 85, 0.55);
+}
+
+.project-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-tech-list li {
+    position: relative;
+    top: 1px;
+    font-family: "Minecraft-Regular", sans-serif;
+    font-size: 0.78rem;
+    color: #3D2817;
+    white-space: nowrap;
+}
+
+.project-tech-list li + li::before {
+    content: "\2022";
+    margin: 0 0.5rem;
+    color: #8a5a32;
+}
+
+.projects-wrapper.is-wide .project-tech {
+    width: 100%;
+}
+
+.projects-wrapper.is-wide .project-tech-list li {
+    font-size: 0.78rem;
+}
+
+/* keep the skills on a single row so the strip never grows into the banner below */
+.projects-wrapper.is-wide .project-tech,
+.projects-wrapper.is-wide .project-tech-list {
+    flex-wrap: nowrap;
+}
+.projects-wrapper.is-wide .project-tech-list li + li::before {
+    margin: 0 0.4rem;
+}
+
+/* tighter gap between the preview frame and the strip */
+.projects-wrapper.is-wide .project-left {
+    gap: 10px;
+}
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+    .project-tech { gap: 0.3rem 0.5rem; width: 100%; }
+    .project-tech-icon { width: 18px; height: 18px; }
+    .project-tech-label { font-size: 0.7rem; }
+    .project-tech-list li { font-size: 0.7rem; }
+    .project-tech-list li + li::before { margin: 0 0.35rem; }
+}
+
+/* ========================================
+   "Why I built it" banner: book icon | label | italic quote
+   ======================================== */
+.project-why {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.8rem;
+    width: 95%;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0.5rem 0.9rem;
+    background: rgba(222, 196, 150, 0.28);
+    border: 2px solid rgba(139, 115, 85, 0.5);
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.55),
+        inset -2px -2px 0 rgba(139, 115, 85, 0.2);
+}
+
+.project-why-icon {
+    width: 28px;
+    height: auto;
+    flex: none;
+    image-rendering: pixelated;
+}
+
+.project-why-label {
+    margin: 0;
+    font-family: "Minecraft";
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: #3D2817;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.project-why-divider {
+    width: 2px;
+    align-self: stretch;
+    flex: none;
+    background: rgba(139, 115, 85, 0.45);
+}
+
+.project-why p {
+    flex: 1 1 14rem;
+    margin: 0;
+    font-family: "Minecraft-Regular", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #4a3322;
+    text-align: left;
+}
+
+.projects-wrapper.is-wide .project-why {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.8rem;
+}
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+    .project-why { width: 100%; padding: 0.4rem 0.6rem; gap: 0.3rem 0.5rem; }
+    .project-why-icon { width: 22px; }
+    .project-why-label { font-size: 0.7rem; }
+    .project-why-divider { display: none; }
+    .project-why p { flex-basis: 100%; font-size: 0.7rem; }
+}
+
+.projects-wrapper.is-wide .project-preview {
+    width: 100%;
+}
+
+/* GitHub button: the template image as-is, stretched behind the label */
+.projects-wrapper .project-action-btn:not(.is-disabled) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 0;
+    box-shadow: none;
+    background: var(--btn-tex) center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    padding: 0.55rem 1.1rem;
+    text-transform: none;
+    word-spacing: 0;
+}
+.project-btn-icon { font-size: 1.15em; flex: none; }
+.project-btn-arrow { font-size: 1em; flex: none; stroke: currentColor; stroke-width: 0.9px; }
+
+/* A little more space between words (not letters) for all Minecraft-Regular text */
+.projects-wrapper .project-description,
+.projects-wrapper .project-highlights li,
+.projects-wrapper .project-tech-list li,
+.projects-wrapper .project-why p,
+.projects-wrapper .page-counter,
+.projects-wrapper .project-action-btn:not(.is-disabled) {
+    word-spacing: 0.25em;
 }

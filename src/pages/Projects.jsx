@@ -1,19 +1,81 @@
-import { useState } from 'react';
-import { FiGithub, FiExternalLink, FiInfo, FiX } from 'react-icons/fi';
+import { useState, useEffect } from 'react';
+import { FiX } from 'react-icons/fi';
+import { BsArrowUpRight } from 'react-icons/bs';
+import { FaGithub } from 'react-icons/fa';
 import './Projects.css';
 import projectsBg from '@/assets/about_me/lecturn_page.png';
+import projectsBgWide from '@/assets/about_me/lecturn_page_extended.png';
+import projectFrame from '@/assets/projects/project-frame.png';
+import skillsIcon from '@/assets/projects/skills-icon.png';
+import whyIcon from '@/assets/projects/why-icon.png';
+import buttonTemplate from '@/assets/projects/button-template.png';
 import pageButton from '@/assets/about_me/page_button.png';
 import pageButtonHover from '@/assets/about_me/page_button_hover.png';
 import { motion, AnimatePresence } from 'motion/react';
-import ProjectInfo from './ProjectInfo';
+
+// Desktop uses the wide book art (1717x810). It is laid out at a fixed 1240x585 "stage" and the
+// whole stage is scaled to fit the window, so text and art always keep the same proportions.
+// Tablets and phones keep the original portrait book (584x720) with its own responsive CSS.
+const BOOK_WIDTH = 1240;
+const BOOK_HEIGHT = 585;
+const MIN_BOOK_SCALE = 0.5;
+const MAX_BOOK_SCALE = 1.5;
+
+function getBookLayout() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (w <= 1024 || w <= h) return { wide: false, scale: 1 };
+    const fit = Math.min((w * 0.95) / BOOK_WIDTH, (h * 0.92) / BOOK_HEIGHT);
+    return { wide: true, scale: Math.max(MIN_BOOK_SCALE, Math.min(fit, MAX_BOOK_SCALE)) };
+}
+
+// Slide direction for the "page turn": next slides in from the right, previous from the left.
+const pageVariants = {
+    enter: (dir) => ({ opacity: 0, x: dir * 28 }),
+    center: { opacity: 1, x: 0 },
+    exit: (dir) => ({ opacity: 0, x: dir * -28 }),
+};
 
 export default function Projects({ project, onNextProject, onPrevProject, currentPage, totalPages, onClose }) {
-    const [showInfo, setShowInfo] = useState(false);
+    const [direction, setDirection] = useState(1);
+    const [layout, setLayout] = useState(getBookLayout);
+
+    useEffect(() => {
+        const handleResize = () => setLayout(getBookLayout());
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const goNext = () => {
+        setDirection(1);
+        onNextProject();
+    };
+
+    const goPrev = () => {
+        setDirection(-1);
+        onPrevProject();
+    };
+
+    // Arrow keys turn the page
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === 'ArrowRight') goNext();
+            if (e.key === 'ArrowLeft') goPrev();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    });
+
+    const isLive = Boolean(project.link);
+    const stack = project.stack ?? project.technologies.slice(0, 5);
+    const highlights = project.highlights
+        ?? project.features.slice(0, 4).map((f) => f.split(' – ')[0]);
 
     return (
         <div className="projects-container" onClick={onClose}>
+            <div className="projects-scaler" style={{ transform: `scale(${layout.scale})` }}>
             <motion.div
-                className='projects-wrapper'
+                className={`projects-wrapper${layout.wide ? ' is-wide' : ''}`}
                 onClick={(e) => e.stopPropagation()}
                 initial={{ scale: 0.95, opacity: 0, filter: 'blur(10px)' }}
                 animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
@@ -24,83 +86,133 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
                     <FiX size={20} />
                 </button>
                 <img
-                    className="projects-background"
-                    src={projectsBg}
-                    alt="Projects Background"
+                    className={`projects-background${layout.wide ? ' projects-background-wide' : ''}`}
+                    src={layout.wide ? projectsBgWide : projectsBg}
+                    alt=""
                 />
                 <div className="projects-content">
-                    <div className="project-display-div">
-                        <h2
-                            className="project-title"
-                            onClick={() => setShowInfo(true)}
-                            title="Click for details"
+                    <AnimatePresence mode="wait" initial={false} custom={direction}>
+                        <motion.div
+                            key={project.title}
+                            className="project-display-div"
+                            custom={direction}
+                            variants={pageVariants}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            transition={{ duration: 0.18, ease: "easeOut" }}
                         >
-                            {project.title}
-                            <span className="project-info-icon">
-                                <FiInfo />
-                            </span>
-                        </h2>
-                        <div className="project-preview">
-                            <img src={project.preview} alt="Project Preview" className="project-image" width="100%" height="100%" />
-
-                            <div className="project-overlay">
-                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
-                                    <FiGithub size={24} />
-                                    <span className="link-arrow">↗</span>
-                                </a>
-                                {/* <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link"> */}
-                                {project.link ? (
-                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link">
-                                        <FiExternalLink size={24} />
-                                        <span className="link-arrow">↗</span>
+                            <header className="project-header">
+                                <div className="project-heading">
+                                    <h2 className="project-title">{project.title}</h2>
+                                </div>
+                                <div className="project-actions" style={{ '--btn-tex': `url(${buttonTemplate})` }}>
+                                    <a
+                                        href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="project-action-btn"
+                                    >
+                                        <FaGithub className="project-btn-icon" aria-hidden="true" />
+                                        <span>GitHub</span>
+                                        <BsArrowUpRight className="project-btn-arrow" aria-hidden="true" />
                                     </a>
+                                    {isLive ? (
+                                        <a
+                                            href={project.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="project-action-btn"
+                                        >
+                                            Live Demo
+                                        </a>
+                                    ) : null}
+                                </div>
+                            </header>
+
+                            <div className="project-left">
+                            <div className="project-preview" style={{ '--project-frame': `url(${projectFrame})` }}>
+                                {project.video ? (
+                                    <video
+                                        key={project.video + project.title}
+                                        className="project-image"
+                                        src={project.video}
+                                        poster={project.preview}
+                                        autoPlay
+                                        muted
+                                        loop
+                                        playsInline
+                                        preload="auto"
+                                        aria-label={`${project.title} demo video`}
+                                    />
                                 ) : (
-                                    <span className="project-link disabled" style={{ opacity: 0.5, cursor: 'not-allowed' }}>
-                                        <FiExternalLink size={24} />
-                                        <span className="link-arrow">↗</span>
-                                    </span>
+                                    <img src={project.preview} alt={`${project.title} preview`} className="project-image" />
                                 )}
                             </div>
-                        </div>
-                        <div className="project-info">
-                            <p className="project-description">
-                                {project.description}
-                            </p>
-                            <div className="project-technologies">
-                                {project.technologies.slice(0, 3).map((tech, index) => (
-                                    <span key={index} className="tech-badge">{tech}</span>
-                                ))}
+
+                            <section className="project-tech">
+                                <img src={skillsIcon} alt="" className="project-tech-icon" />
+                                <h3 className="project-tech-label">Built with</h3>
+                                <span className="project-tech-divider" aria-hidden="true" />
+                                <ul className="project-tech-list">
+                                    {stack.map((tech) => (
+                                        <li key={tech}>{tech}</li>
+                                    ))}
+                                </ul>
+                            </section>
                             </div>
-                        </div>
-                    </div>
+
+                            <p className="project-description">
+                                {project.summary ?? project.description}
+                            </p>
+
+                            <section className="project-highlights">
+                                <h3 className="project-section-label">Highlights</h3>
+                                <ul>
+                                    {highlights.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </section>
+
+                            {project.why && (
+                                <section className="project-why">
+                                    <img src={whyIcon} alt="" className="project-why-icon" />
+                                    <h3 className="project-why-label">Why I Built It</h3>
+                                    <span className="project-why-divider" aria-hidden="true" />
+                                    <p>{project.why}</p>
+                                </section>
+                            )}
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
                 <div className="page-counter">
-                    Page {currentPage} of {totalPages}
+                    Project {currentPage} of {totalPages}
                 </div>
                 <img
                     className="page-button"
                     src={pageButton}
-                    alt="Next Page"
-                    onClick={onNextProject}
+                    alt="Next Project"
+                    role="button"
+                    tabIndex={0}
+                    onClick={goNext}
+                    onKeyDown={(e) => { if (e.key === 'Enter') goNext(); }}
                     onMouseEnter={(e) => e.currentTarget.src = pageButtonHover}
                     onMouseLeave={(e) => e.currentTarget.src = pageButton}
                 />
                 <img
                     className="page-button page-button-prev"
                     src={pageButton}
-                    alt="Previous Page"
-                    onClick={onPrevProject}
+                    alt="Previous Project"
+                    role="button"
+                    tabIndex={0}
+                    onClick={goPrev}
+                    onKeyDown={(e) => { if (e.key === 'Enter') goPrev(); }}
                     onMouseEnter={(e) => e.currentTarget.src = pageButtonHover}
                     onMouseLeave={(e) => e.currentTarget.src = pageButton}
                 />
             </motion.div>
-
-            {/* Project Info Overlay */}
-            {showInfo && (
-                <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 1000 }} onClick={(e) => e.stopPropagation()}>
-                    <ProjectInfo project={project} onClose={() => setShowInfo(false)} />
-                </div>
-            )}
+            </div>
         </div>
     );
 }

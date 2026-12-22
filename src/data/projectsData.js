@@ -5,6 +5,8 @@ import zencare from '@/assets/projects/zencare.png';
 import portfolio from '@/assets/projects/portfolio.png';
 import crate from '@/assets/projects/crate.png';
 import altInvest from '@/assets/projects/altinvest.png';
+// Placeholder demo video, used for every project until each one gets its own
+import bragVideo from '@/assets/projects/brag.mp4';
 
 export const projectsData = [
     {
@@ -79,7 +81,12 @@ export const projectsData = [
                 "footer": "This experience enhanced my ability to build focused, high-impact MVPs under hackathon constraints."
             }
         ],
+        "summary": "AI assistant that answers student questions from official campus PDFs, with citations.",
+        "highlights": ["Citation-backed answers (RAG)", "Step-by-step process guidance", "Automatic deadline extraction", "Student and admin dashboards"],
+        "why": "Students rely on unofficial sources for deadlines and policies. I wanted answers grounded only in verified documents.",
+        "stack": ["Gemini API", "Vertex AI", "Firebase", "GCP", "React"],
         "preview": campusIntel,
+        "video": bragVideo,
         "date": "Jan 2026",
         "role": "Sole Developer",
         "link": "",
@@ -156,7 +163,12 @@ export const projectsData = [
                 "footer": "This project enhanced my ability to design socially impactful technology solutions."
             }
         ],
+        "summary": "Flood prediction and emergency platform with live rainfall data, risk heatmaps and alerts.",
+        "highlights": ["Live rainfall dashboards", "Flood-risk heatmaps", "Threshold-based alerts", "Shelter finder and damage reports"],
+        "why": "Late flood warnings hurt vulnerable regions. I wanted monitoring, alerts and response in one place.",
+        "stack": ["React", "Node.js", "PostgreSQL", "Google Maps", "Chart.js"],
         "preview": floodAlert,
+        "video": bragVideo,
         "date": "Nov 2025",
         "role": "Full-Stack Developer",
         "link": "https://flood-alert-system.vercel.app/",
@@ -239,7 +251,12 @@ export const projectsData = [
                 "footer": "Building NutriFlow deepened my understanding of relational database design and SQL query optimization."
             }
         ],
+        "summary": "Meal planning and workout tracking app with AI-powered nutrition insights.",
+        "highlights": ["Meal plans with real nutrition data", "Gemini AI diet analysis", "Custom workouts and set logging", "Macro and progress charts"],
+        "why": "Health goals need structure and data, not just willpower. I wanted nutrition and fitness planning in one place.",
+        "stack": ["React", "Node.js", "PostgreSQL", "Gemini AI", "Recharts"],
         "preview": nutriflow,
+        "video": bragVideo,
         "date": "Jul 2025",
         "role": "Full-Stack Developer",
         "link": "",
@@ -318,7 +335,12 @@ export const projectsData = [
             "footer": "This experience sharpened my approach to large refactors: separate 'move' from 'change' whenever possible."
         }
     ],
+    "summary": "Paste a messy tracklist and Crate turns it into a matched Spotify playlist.",
+    "highlights": ["LLM song extraction", "Explainable match scoring", "Batch review for unsure matches", "Rate-limit-aware, cached search"],
+    "why": "Moving songs from a post or a chat into Spotify by hand is slow. I wanted a pipeline where every match is explainable.",
+    "stack": ["React", "FastAPI", "Spotify API", "Gemini API"],
     "preview": crate,
+    "video": bragVideo,
     "date": "Jul 2026",
     "role": "Sole Developer",
     "link": "https://crate-navy.vercel.app/",
@@ -396,9 +418,14 @@ export const projectsData = [
             "footer": "This project reinforced that integration — not any single component — is usually the hardest and most valuable part of a multi-service system."
         }
     ],
+    "summary": "Blends price forecasts, sentiment and risk into one explainable AAI Score.",
+    "highlights": ["Composite AAI Score", "Prophet, LSTM and RandomForest forecasts", "VADER and FinBERT sentiment", "Volatility and Sharpe risk scoring"],
+    "why": "Alternative asset data lives in disconnected dashboards. I wanted one explainable score for prediction, sentiment and risk.",
+    "stack": ["React", "FastAPI", "MongoDB", "Prophet", "TensorFlow"],
     "preview": altInvest,
+    "video": bragVideo,
     "date": "Ongoing",
-    "role": "Frontend and Sentiment Engine Engineer",
+    "role": "Frontend & Sentiment Engineer",
     "link": null,
     "github": "https://github.com/shayaanamir/AltInvest"
     },
@@ -466,7 +493,12 @@ export const projectsData = [
                 "footer": "I learned that impactful solutions often come from combining empathy, design, and technology."
             }
         ],
+        "summary": "Mental wellness site built in a 36-hour sprint at the Devstorm hackathon (BITS Goa), top 25 teams.",
+        "highlights": ["Guided audio sessions", "Reading and yoga therapy", "Pomodoro focus timer", "Professional help resources"],
+        "why": "Mental wellbeing should be accessible. It was also my first hackathon and my first full web project.",
+        "stack": ["HTML", "CSS", "JavaScript"],
         "preview": zencare,
+        "video": bragVideo,
         "date": "Jan 2024",
         "role": "Frontend Developer",
         "link": "https://www.shreyanstatiya.tech/projects/zencare",
@@ -543,9 +575,14 @@ export const projectsData = [
                 "footer": "It represents the fusion of creativity, engineering, and storytelling in my development journey."
             }
         ],
+        "summary": "An immersive Minecraft-world portfolio with day and night modes, sound and custom pixel art.",
+        "highlights": ["Sunrise, sunset and night modes", "Animated campfire and dog", "Custom pixel assets in LibreSprite", "Interactive blocks with sound"],
+        "why": "Minecraft means building from scratch, which is how I approach software. I wanted a portfolio people remember.",
+        "stack": ["HTML", "CSS", "JavaScript", "Three.js", "GSAP"],
         "preview": portfolio,
+        "video": bragVideo,
         "date": "Feb 2026",
-        "role": "Frontend Developer & Creative Designer",
+        "role": "Frontend Dev & Designer",
         "link": "https://shaunak-portfolio-seven.vercel.app/",
         "github": "https://github.com/shauncode24/portfolio-v4"
     }
