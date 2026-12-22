@@ -162,7 +162,7 @@ export default function FireplaceEffects({ style, className }) {
             className={className}
             style={{ ...defaultStyle, ...style }}
         >
-            <Canvas camera={{ position: [0, 0, 15], fov: 45 }} alpha={true}>
+            <Canvas camera={{ position: [0, 0, 15], fov: 45 }} gl={{ alpha: true }}>
                 <SmokeParticles count={25} />
                 <FireParticles count={40} />
             </Canvas>

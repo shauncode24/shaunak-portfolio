@@ -67,7 +67,7 @@ export default function RainEffect() {
             pointerEvents: 'none',
             zIndex: 15,
         }}>
-            <Canvas camera={{ position: [0, 0, 15], fov: 45 }} alpha={true}>
+            <Canvas camera={{ position: [0, 0, 15], fov: 45 }} gl={{ alpha: true }}>
                 <RainDrops count={800} />
             </Canvas>
         </div>

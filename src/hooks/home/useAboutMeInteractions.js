@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
-export const useAboutMeInteractions = (playChestClose) => {
-    const [activeComponent, setActiveComponent] = useState(null);
+export const useAboutMeInteractions = (playChestClose, initialComponent = null) => {
+    const [activeComponent, setActiveComponent] = useState(initialComponent);
 
     useEffect(() => {
         const handleKeyDown = (e) => {

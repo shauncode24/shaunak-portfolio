@@ -27,7 +27,7 @@ import dogBark from '@/assets/audio/sfx/dog_bark.mp3';
 import chestOpenSound from '@/assets/audio/sfx/chest_open.ogg';
 import chestCloseSound from '@/assets/audio/sfx/chest_close.ogg';
 
-export default function Homepage() {
+export default function Homepage({ initialPanel = null }) {
     const [isLoaded, setIsLoaded] = useState(false);
 
     const {
@@ -53,7 +53,7 @@ export default function Homepage() {
     const {
         activeComponent,
         setActiveComponent
-    } = useAboutMeInteractions(actions.playChestClose);
+    } = useAboutMeInteractions(actions.playChestClose, initialPanel);
 
     useEffect(() => {
         const baseTitle = "Shaunak Karve | ";

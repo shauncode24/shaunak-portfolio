@@ -14,7 +14,7 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 
 ### Shared building blocks
 - [x] Build one `McPanel` component (vanilla inventory frame: light-gray bevel, dark inner border, 9-slice scaling)
-  - [x] `src/components/McPanel.jsx` + `McPanel.css`: redesigned (v2) as a full-screen menu copied from the Create World screen: blurred dark world, tab bar (black tabs, open active tab with white underline), divider lines, stone-textured footer buttons; arrow keys switch tabs; Esc and footer button close; focus handling; reduced-motion support
+  - [x] `src/components/ui/McPanel.jsx` + `McPanel.css`: redesigned (v2) as a full-screen menu copied from the Create World screen: blurred dark world, tab bar (black tabs, open active tab with white underline), divider lines, stone-textured footer buttons; arrow keys switch tabs; Esc and footer button close; focus handling; reduced-motion support
   - [x] Font: `Minecraft.ttf` only, sizes in multiples of 8 (16/24/32) so the pixel font stays crisp
   - [x] Button bevel tuned step by step with the owner: inner top/left `#aaaaaa` at 85% opacity (3px), inner bottom/right darker `#3a3a3a` fully opaque (right 3px, bottom 6px)
   - [ ] Further `McPanel` visual tweaks, guided by the owner one element at a time (tabs, dividers, backdrop, content area)
@@ -29,50 +29,26 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [ ] Add a custom pixel cursor (crosshair that turns into a hand on interactive blocks)
 
 ### Bugs
-- [ ] `/projects` blank white page (crash: `Cannot read properties of undefined (reading 'title')`)
-- [ ] `/skills` renders on flat gray with no room behind it
-- [ ] Redirect unknown routes to `/homepage`; `/projects` and `/skills` open the matching panel (deep links)
+- [x] `/projects` blank white page (crash: `Cannot read properties of undefined (reading 'title')`): the route now renders the home room with the Projects panel open
+- [x] `/skills` renders on flat gray with no room behind it: the route now renders the home room with the Skills panel open
+- [x] Redirect unknown routes to `/homepage`; `/projects` and `/skills` open the matching panel (deep links)
 - [ ] Add a "Connection Lost" dirt-screen 404 with a "Back to Title Screen" button
-- [ ] Fix React console warning about non-boolean attribute (`alpha`) on every load
+- [x] Fix React console warning about non-boolean attribute (`alpha`) on every load (`Canvas` now gets `gl={{ alpha: true }}`)
 - [ ] Fix home-wall Experience board cropped at its right edge (replace screenshot with an item frame holding a map or book)
-- [ ] Make Resume a clear oak sign or book and quill, with tooltip "Download Resume (PDF)"
 - [ ] Fix mobile Skills: result slot clipped at the bottom
 - [x] Fix mobile About: "Away from the keyboard" line cut off (tabbed layout; verified at 390x844)
-- [ ] Set `<title>` in `index.html` (still "portfolio-v4") and add meta and OG tags
+- [x] Set `<title>` in `index.html` (still "portfolio-v4") and add meta and OG tags
 
 ---
 
 ## Phase 2 - Home room and landing page
 
 ### Home room interactions
-- [ ] Block-select outline (black wireframe) on hover for chest, lectern, crafting table, frame, sign
-- [ ] Vanilla-style tooltip with lore (purple border, white name, gray italic line, e.g. "Opens: About Me")
-- [ ] Remove floating black label pills (fixes "Projects" overlapping the lectern)
-- [ ] One-time hint: "Look around, click the blocks."
-- [ ] Physical click feedback
-  - [ ] Chest lid opens
-  - [ ] Lectern page flips
-  - [ ] Crafting table crafts
-- [ ] Room life
-  - [ ] Dog follows the cursor, sits when idle
-  - [ ] Cat jumps on the lectern
-  - [ ] Lanterns flicker
-  - [ ] Clicking the window cycles day/night
-- [ ] Bottom hotbar navigation (slots 1-5: About, Projects, Skills, Experience, Resume)
-- [ ] Number keys 1-5 select hotbar slots on desktop
 - [ ] Esc opens a pause-menu panel (Back to Game, Resume, Contact, Music, Quit to Title)
 
 ### Landing page
 - [ ] Fix status-line contrast (dark text on the sunset scene): dark translucent tooltip background or text shadow
 - [ ] "ENTER WORLD" gets real button states (gray, light hover with white outline, dark pressed, click sound)
-- [ ] Add yellow rotated splash text beside the title ("Now hiring!", "Also try Skills!")
-- [ ] Replace tagline with a role line ("Full-stack developer - Mumbai"); keep "Inspire to Create" as a rotating splash
-
-### Loading screen
-- [ ] Rebuild as "Joining world": tiled dirt background, "Loading terrain...", green XP-style bar
-- [ ] Rotating loading tips
-- [ ] Drive progress from real asset loading (remove fake timer)
-
 ---
 
 ## Phase 3 - About and Experience
@@ -84,9 +60,6 @@ Based on real screenshots (desktop 1440x900, tablet 1024x768, ultrawide 2560x108
 - [x] Paragraphs become three short book pages (parchment book with prev/next buttons and "Page 1 of 3")
 - [x] Education tab (B.Tech, Class XII, Class X from the resume) in a written-book panel; add schools in `educationData.js`
 - [x] Contact becomes a Contact tab of stacked stone buttons (like the option list in the reference) with brand icons; "Download Resume" sits in the footer
-  - [ ] Compass = LinkedIn
-  - [ ] Ender pearl = GitHub
-  - [ ] Book and quill = Email
 - [x] Hobbies as the original rotating text only ("Away from the keyboard, I'm usually ...", gold, on the Stats tab)
 - [x] Mobile: About as a written book with page-turn buttons
 
@@ -122,13 +95,6 @@ Detail screen
 ## Phase 4 - Projects
 
 **Status:** first pass shipped (commit "refined project section"). The original plan (item-frame wall plus written book) was replaced by a single lectern book that pages through projects; the unchecked items below are still open ideas.
-
-### Overview
-- [ ] Wall of item frames, one per project, all 7 visible at once
-- [ ] Click a frame to zoom into the project
-- [ ] Flagship projects get the enchanted purple glint
-- [ ] Status shown as item rarity colors (gold flagship, aqua live, gray in-progress)
-- [ ] Larger, readable previews (current screenshots are tiny with whitespace)
 
 ### Done: lectern book viewer
 - [x] Projects open as a book on the lectern (`lecturn_page.png` portrait on mobile/tablet, new `lecturn_page_extended.png` wide art on desktop) instead of the dark SaaS modal
@@ -204,11 +170,11 @@ Detail screen
 
 ### Performance
 - [ ] Convert backgrounds to WebP/AVIF, resize to about 1920px (currently 3-7 MB PNGs, 69 MB assets total)
-- [ ] Delete unused background variants (`bg_day.png`, `bg_sunset_3/4/5.png`, `bg_sunrise.png`, `bg_night.png`, `about_me_bg_10.png`, ...)
+- [x] Delete unused background variants (removed in the repo cleanup; the kept backgrounds were renamed to `bg_day.png`, `bg_night.png`, `bg_sunrise.png`, `bg_sunset.png`)
 - [ ] Preload only the active scene
-- [ ] Remove unused dependencies: `gsap`, `lenis`, `ogl`, `axios`
+- [x] Remove unused dependencies: `gsap`, `lenis`, `ogl`, `axios` (also `clsx`, `class-variance-authority`, `lucide-react`, `tailwind-merge`, `tailwindcss-animate`)
 - [ ] Decide whether `three` is worth keeping for the dust effect
-- [ ] Remove or revive unused `Hotbar.jsx` (reuse for the mobile nav) and `PageTransition.jsx`
+- [x] Remove or revive unused `Hotbar.jsx` and `PageTransition.jsx` (both removed in the repo cleanup; the bottom hotbar idea in Phase 2 would need a fresh build)
 
 ### Code cleanup
 - [x] Delete leftover About-only code (`ContactCard` removed; `RotatingText` is used again for hobbies)

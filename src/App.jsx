@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import LandingPage from './pages/LandingPage/LandingPage';
 import Homepage from './pages/Homepage/Homepage';
-import Projects from './pages/Projects/Projects';
-import Skills from './pages/Skills/Skills';
 import LoadingScreen from './pages/LoadingScreen/LoadingScreen';
 import buttonClickSound from '@/assets/audio/sfx/button_click.mp3';
 
@@ -96,8 +94,9 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/homepage" element={<Homepage />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/skills" element={<Skills />} />
+          <Route path="/projects" element={<Homepage initialPanel="projects" />} />
+          <Route path="/skills" element={<Homepage initialPanel="skills" />} />
+          <Route path="*" element={<Navigate to="/homepage" replace />} />
         </Routes>
       </Router>
     </>
