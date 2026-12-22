@@ -29,3 +29,12 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* The original Minecraft.ttf (before it was replaced for the McPanel): used by the landing title and Projects. */
+@font-face {
+  font-family: "Minecraft-Original";
+  src: url("../assets/fonts/Minecraft_Original.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

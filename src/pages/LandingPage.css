@@ -461,7 +461,7 @@
     width: 100%;
     height: 100%;
 
-    font-family: "Minecraft", sans-serif;
+    font-family: "Minecraft-Original", sans-serif;
     font-size: clamp(4.1rem, 6.8vw, 4.9rem);
     letter-spacing: 0.08em;
 
