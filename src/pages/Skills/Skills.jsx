@@ -54,6 +54,8 @@ export default function Skills({ onClose }) {
     });
 
     const currentSkills = skillsData[tabNames[activeTab]];
+    // Rows of 9 slots; tabs with more than 9 skills get another row
+    const slotCount = Math.max(1, Math.ceil(currentSkills.length / 9)) * 9;
 
     return (
         <div className="skills-overlay" onClick={onClose}>
@@ -205,8 +207,8 @@ export default function Skills({ onClose }) {
 
                         <div className="ci-title ci-inv-title">Inventory</div>
 
-                        <div className="ci-inventory-grid">
-                            {currentSkills.slice(0, 9).map((skill, i) => (
+                        <div className={`ci-inventory-grid ${slotCount > 9 ? "ci-inventory-grid--multi" : ""}`}>
+                            {currentSkills.map((skill, i) => (
                                 <div
                                     key={i}
                                     className={`ci-slot skill-slot ${selectedSkill?.name === skill.name ? "selected" : ""}`}
@@ -220,7 +222,7 @@ export default function Skills({ onClose }) {
                                     <img src={skill.icon} alt={skill.name} width="80%" />
                                 </div>
                             ))}
-                            {Array.from({ length: Math.max(0, 9 - currentSkills.length) }).map((_, i) => (
+                            {Array.from({ length: slotCount - currentSkills.length }).map((_, i) => (
                                 <div key={`empty-${i}`} className="ci-slot" />
                             ))}
                         </div>
@@ -229,13 +231,11 @@ export default function Skills({ onClose }) {
                     {!(isPortrait && isMobile) && (
                         <div className="rb-sidebar rb-sidebar-right">
                             {tabNames.slice(3, 6).map((tabName, i) => {
-                                const isDisabled = tabName === 'aiml';
                                 return (
                                     <div
                                         key={i + 3}
-                                        className={`rb-side-slot ${activeTab === i + 3 ? "active" : ""} ${isDisabled ? "disabled-tab" : ""}`}
-                                        onClick={() => !isDisabled && setActiveTab(i + 3)}
-                                        title={isDisabled ? "In progress, coming soon!" : ""}
+                                        className={`rb-side-slot ${activeTab === i + 3 ? "active" : ""}`}
+                                        onClick={() => setActiveTab(i + 3)}
                                     >
                                         <img
                                             src={tabIcons[tabName]}
@@ -256,13 +256,11 @@ export default function Skills({ onClose }) {
                     {isPortrait && isMobile && (
                         <div className="rb-sidebar rb-sidebar-bottom">
                             {tabNames.slice(3, 6).map((tabName, i) => {
-                                const isDisabled = tabName === 'aiml';
                                 return (
                                     <div
                                         key={i + 3}
-                                        className={`rb-side-slot rb-side-slot-horizontal ${activeTab === i + 3 ? "active" : ""} ${isDisabled ? "disabled-tab" : ""}`}
-                                        onClick={() => !isDisabled && setActiveTab(i + 3)}
-                                        title={isDisabled ? "In progress, coming soon!" : ""}
+                                        className={`rb-side-slot rb-side-slot-horizontal ${activeTab === i + 3 ? "active" : ""}`}
+                                        onClick={() => setActiveTab(i + 3)}
                                     >
                                         <img
                                             src={tabIcons[tabName]}

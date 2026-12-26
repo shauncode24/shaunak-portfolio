@@ -144,7 +144,7 @@ Detail screen
 - [ ] Hint line under the grid: "Drag items from your inventory into the grid" (also mention tap on mobile)
 - [ ] Mobile: single-column scrolling inventory with a fixed tab row
 - [ ] Inventory is capped at 9 slots (`slice(0, 9)`); make it scroll or add rows before any tab grows past 9
-- [ ] AI/ML tab is still disabled ("coming soon"); enable it or hide it, and host its hotlinked icons locally
+- [x] AI/ML tab is still disabled ("coming soon"); enable it or hide it, and host its hotlinked icons locally
 - [ ] Add missing skills (Git, Tailwind, Next.js, Linux, SQL) with matching recipes if used
 - [ ] Move the Skills hover tooltip onto the shared `McTooltip` so panels use one component
 

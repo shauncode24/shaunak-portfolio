@@ -24,6 +24,34 @@ import viteIcon from '@/assets/skills/skills_section/vite.png';
 import vscodeIcon from '@/assets/skills/skills_section/vscode.png';
 import figmaIcon from '@/assets/skills/skills_section/figma.png';
 import postmanIcon from '@/assets/skills/skills_section/postman.svg';
+import csharpSvg from '@/assets/skills/skills_section/csharp.svg';
+import dartSvg from '@/assets/skills/skills_section/dart.svg';
+import efcoreSvg from '@/assets/skills/skills_section/efcore.svg';
+import fastapiSvg from '@/assets/skills/skills_section/fastapi.svg';
+import finbertSvg from '@/assets/skills/skills_section/finbert.png';
+import flutterSvg from '@/assets/skills/skills_section/flutter.svg';
+import gitSvg from '@/assets/skills/skills_section/git.svg';
+import googlegeminiSvg from '@/assets/skills/skills_section/googlegemini.svg';
+import groqSvg from '@/assets/skills/skills_section/groq.svg';
+import huggingfaceSvg from '@/assets/skills/skills_section/huggingface.svg';
+import jsonwebtokensSvg from '@/assets/skills/skills_section/jsonwebtokens.svg';
+import jupyterSvg from '@/assets/skills/skills_section/jupyter.svg';
+import leafletSvg from '@/assets/skills/skills_section/leaflet.svg';
+import lightgbmSvg from '@/assets/skills/skills_section/lightgbm.svg';
+import matplotlibSvg from '@/assets/skills/skills_section/matplotlib.svg';
+import microsoftsqlserverSvg from '@/assets/skills/skills_section/microsoftsqlserver.svg';
+import numpySvg from '@/assets/skills/skills_section/numpy.svg';
+import pandasSvg from '@/assets/skills/skills_section/pandas.svg';
+import ragSvg from '@/assets/skills/skills_section/rag.svg';
+import reactSvg from '@/assets/skills/skills_section/react.svg';
+import scikitlearnSvg from '@/assets/skills/skills_section/scikitlearn.svg';
+import sqlSvg from '@/assets/skills/skills_section/sql.svg';
+import sqlalchemySvg from '@/assets/skills/skills_section/sqlalchemy.svg';
+import swiftSvg from '@/assets/skills/skills_section/swift.svg';
+import tailwindcssSvg from '@/assets/skills/skills_section/tailwindcss.svg';
+import tensorflowSvg from '@/assets/skills/skills_section/tensorflow.svg';
+import vaderSvg from '@/assets/skills/skills_section/vader.svg';
+import vercelSvg from '@/assets/skills/skills_section/vercel.svg';
 
 // Tab Icons
 import langTabIcon from '@/assets/skills/tab_icons/languages.png';
@@ -58,6 +86,10 @@ export const skillsData = {
         { name: "Python", icon: pythonIcon },
         { name: "JavaScript", icon: jsIcon },
         { name: "TypeScript", icon: tsIcon },
+        { name: "C#", icon: csharpSvg },
+        { name: "SQL", icon: sqlSvg },
+        { name: "Swift", icon: swiftSvg },
+        { name: "Dart", icon: dartSvg },
     ],
     frontend: [
         { name: "HTML 5", icon: htmlIcon },
@@ -65,12 +97,20 @@ export const skillsData = {
         { name: "React", icon: reactIcon },
         { name: "Angular", icon: angularIcon },
         { name: "Bootstrap", icon: bootstrapIcon },
+        { name: "Tailwind CSS", icon: tailwindcssSvg },
+        { name: "Leaflet", icon: leafletSvg },
+        { name: "React Native", icon: reactSvg },
+        { name: "Flutter", icon: flutterSvg },
     ],
     backend: [
         { name: "Node.js", icon: nodeIcon },
         { name: "Express.js", icon: expressIcon },
         { name: "ASP.NET Core", icon: aspIcon },
         { name: "Flask", icon: flaskIcon },
+        { name: "FastAPI", icon: fastapiSvg },
+        { name: "SQLAlchemy", icon: sqlalchemySvg },
+        { name: "Entity Framework", icon: efcoreSvg },
+        { name: "JWT", icon: jsonwebtokensSvg },
     ],
     database: [
         { name: "MongoDB", icon: mongoIcon },
@@ -78,15 +118,22 @@ export const skillsData = {
         { name: "MySQL", icon: mysqlIcon },
         { name: "Firebase", icon: firebaseIcon },
         { name: "Supabase", icon: supabaseIcon },
+        { name: "SQL Server", icon: microsoftsqlserverSvg },
     ],
     aiml: [
-        { name: "TensorFlow", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Tensorflow_logo.svg/960px-Tensorflow_logo.svg.png" },
-        { name: "Scikit-learn", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/1280px-Scikit_learn_logo_small.svg.png" },
-        { name: "Pandas", icon: "https://images.seeklogo.com/logo-png/48/2/pandas-icon-logo-png_seeklogo-483545.png" },
-        { name: "NumPy", icon: "https://img.icons8.com/color/512/numpy.png" },
-        { name: "Hugging Face", icon: "https://drmowinckels.io/blog/2024/ai-blog-summary/images/hf-logo.png" },
-        { name: "Jupyter", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/1280px-Jupyter_logo.svg.png" },
-        { name: "MatPlotLib", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Matplotlib_icon.svg/3840px-Matplotlib_icon.svg.png" },
+        { name: "Gemini API", icon: googlegeminiSvg },
+        { name: "Groq", icon: groqSvg },
+        { name: "RAG", icon: ragSvg },
+        { name: "FinBERT", icon: finbertSvg },
+        { name: "VADER", icon: vaderSvg },
+        { name: "LightGBM", icon: lightgbmSvg },
+        { name: "TensorFlow", icon: tensorflowSvg },
+        { name: "Scikit-learn", icon: scikitlearnSvg },
+        { name: "Pandas", icon: pandasSvg },
+        { name: "NumPy", icon: numpySvg },
+        { name: "Hugging Face", icon: huggingfaceSvg },
+        { name: "Jupyter", icon: jupyterSvg },
+        { name: "MatPlotLib", icon: matplotlibSvg },
     ],
     tools: [
         { name: "GitHub", icon: githubIcon },
@@ -95,6 +142,8 @@ export const skillsData = {
         { name: "VS Code", icon: vscodeIcon },
         { name: "Figma", icon: figmaIcon },
         { name: "Postman", icon: postmanIcon },
+        { name: "Git", icon: gitSvg },
+        { name: "Vercel", icon: vercelSvg },
     ],
 };
 
