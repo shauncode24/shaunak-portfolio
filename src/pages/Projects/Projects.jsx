@@ -75,7 +75,7 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
     });
 
     const isLive = Boolean(project.link);
-    const stack = project.stack ?? project.technologies.slice(0, 5);
+    const stack = project.technologies;
     const highlights = project.highlights
         ?? project.features.slice(0, 4).map((f) => f.split(' – ')[0]);
 

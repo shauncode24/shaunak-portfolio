@@ -178,10 +178,6 @@
     width: 95%;
     text-align: justify;
     hyphens: auto;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 /* Always-visible action buttons (pixel wood buttons) */
@@ -1488,7 +1484,6 @@
     line-height: 1.55;
     text-align: left;
     hyphens: none;
-    -webkit-line-clamp: 3;
     min-height: 3.1em;
 }
 
