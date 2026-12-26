@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { panelMotion } from '@/utils/motion';
 import { FiX } from 'react-icons/fi';
 import { BsArrowUpRight } from 'react-icons/bs';
 import { FaGithub } from 'react-icons/fa';
@@ -32,9 +33,9 @@ function getBookLayout() {
 
 // Slide direction for the "page turn": next slides in from the right, previous from the left.
 const pageVariants = {
-    enter: (dir) => ({ opacity: 0, x: dir * 28 }),
-    center: { opacity: 1, x: 0 },
-    exit: (dir) => ({ opacity: 0, x: dir * -28 }),
+    enter: (dir) => ({ opacity: 0, x: dir * 18 }),
+    center: { opacity: 1, x: 0, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } },
+    exit: (dir) => ({ opacity: 0, x: dir * -18, transition: { duration: 0.09, ease: 'easeIn' } }),
 };
 
 export default function Projects({ project, onNextProject, onPrevProject, currentPage, totalPages, onClose }) {
@@ -82,10 +83,7 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
             <motion.div
                 className={`projects-wrapper${layout.wide ? ' is-wide' : ''}`}
                 onClick={(e) => e.stopPropagation()}
-                initial={{ scale: 0.95, opacity: 0, filter: 'blur(10px)' }}
-                animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-                exit={{ scale: 0.95, opacity: 0, filter: 'blur(10px)' }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                {...panelMotion}
             >
                 <button className="projects-mobile-close" onClick={onClose} aria-label="Close">
                     <FiX size={20} />
@@ -105,7 +103,6 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
                             initial="enter"
                             animate="center"
                             exit="exit"
-                            transition={{ duration: 0.18, ease: "easeOut" }}
                         >
                             <header className="project-header">
                                 <div className="project-heading">

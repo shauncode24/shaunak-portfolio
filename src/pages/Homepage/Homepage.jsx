@@ -2,24 +2,25 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import './Homepage.css';
 import Projects from '../Projects/Projects';
-import aboutBg from '@/assets/about_me/about_me_bg.png';
+import homepageBg from '@/assets/homepage/homepage.webp';
 import AboutMe from '../AboutMe/AboutMe';
 import Skills from '../Skills/Skills';
 import Experience from '../Experience/Experience';
-import chest from '@/assets/about_me/chest.png';
-import craftingTable from '@/assets/about_me/crafting_table.png';
-import lecturn from '@/assets/about_me/lecturn.png';
-import dogGif from '@/assets/about_me/dog.gif';
-import dogStill from '@/assets/about_me/dog_still.gif';
+import chest from '@/assets/homepage/chest.png';
+import craftingTable from '@/assets/homepage/crafting_table.png';
+import lecturn from '@/assets/homepage/lecturn.png';
+import dogGif from '@/assets/homepage/dog.gif';
+import dogStill from '@/assets/homepage/dog_still.gif';
 import FireplaceEffects from '@/components/effects/SmokeEffect';
 import { setPanelOpen } from '@/utils/panelState';
 import RoomAtmosphere from '@/components/effects/RoomAtmosphere';
 import resumePdf from '@/assets/documents/resume.pdf';
-import sign from '@/assets/about_me/item_frame.png';
-import expButton from '@/assets/experience/exp_button.png';
+import sign from '@/assets/homepage/item_frame.png';
+import expButton from '@/assets/homepage/exp_button.png';
 import { projectsData } from '@/data/projectsData';
 import { useAboutMeAudio } from '@/hooks/home/useAboutMeAudio';
 import { useRandomMeow } from '@/hooks/home/useRandomMeow';
+import { backdropMotion } from '@/utils/motion';
 import { useDogAnimation } from '@/hooks/home/useDogAnimation';
 import { useProjectNavigation } from '@/hooks/home/useProjectNavigation';
 import { useAboutMeInteractions } from '@/hooks/home/useAboutMeInteractions';
@@ -79,7 +80,7 @@ export default function Homepage({ initialPanel = null }) {
     }, [activeComponent]);
 
     useEffect(() => {
-        const timer = setTimeout(() => setIsLoaded(true), 100);
+        const timer = setTimeout(() => setIsLoaded(true), 30);
         return () => clearTimeout(timer);
     }, []);
 
@@ -119,7 +120,7 @@ export default function Homepage({ initialPanel = null }) {
 
             <img
                 className={`homepage-background ${isLoaded ? 'appear' : ''}`}
-                src={aboutBg}
+                src={homepageBg}
                 alt="Homepage Background"
             />
 
@@ -200,15 +201,16 @@ export default function Homepage({ initialPanel = null }) {
                 </div>
             </div>
 
+            <div className={`esc-hint ${isLoaded ? 'appear' : ''}`}>
+                Press <kbd>ESC</kbd> {activeComponent ? 'to close' : 'for menu'}
+            </div>
+
             <AnimatePresence mode="wait">
                 {activeComponent === 'about' && (
                     <motion.div
                         key="about"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 50 }}
+                        {...backdropMotion}
+                        className="panel-backdrop"
                     >
                         <AboutMe onClose={() => setActiveComponent(null)} />
                     </motion.div>
@@ -216,11 +218,8 @@ export default function Homepage({ initialPanel = null }) {
                 {activeComponent === 'skills' && (
                     <motion.div
                         key="skills"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 50 }}
+                        {...backdropMotion}
+                        className="panel-backdrop"
                     >
                         <Skills onClose={() => setActiveComponent(null)} />
                     </motion.div>
@@ -228,11 +227,8 @@ export default function Homepage({ initialPanel = null }) {
                 {activeComponent === 'projects' && (
                     <motion.div
                         key="projects"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 50 }}
+                        {...backdropMotion}
+                        className="panel-backdrop"
                     >
                         <Projects
                             project={projectsData[currentProjectIndex]}
@@ -247,11 +243,8 @@ export default function Homepage({ initialPanel = null }) {
                 {activeComponent === 'experience' && (
                     <motion.div
                         key="experience"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 50 }}
+                        {...backdropMotion}
+                        className="panel-backdrop"
                     >
                         <Experience onClose={() => setActiveComponent(null)} />
                     </motion.div>

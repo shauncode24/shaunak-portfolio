@@ -1,16 +1,18 @@
 import campusIntel from '@/assets/projects/screenshots/campus_intel.mp4';
-import campusIntelImg from '@/assets/projects/screenshots/campus_intel.png';
 import floodAlert from '@/assets/projects/screenshots/flood_alert.mp4';
-import floodAlertImg from '@/assets/projects/screenshots/flood_alert.png';
 import nutriflow from '@/assets/projects/screenshots/nutriflow.png';
 import zencare from '@/assets/projects/screenshots/zencare.mp4';
-import zencareImg from '@/assets/projects/screenshots/zencare.png';
 import crate from '@/assets/projects/screenshots/crate.mp4';
-import crateImg from '@/assets/projects/screenshots/crate.png';
 import altInvest from '@/assets/projects/screenshots/altinvest.mp4';
-import altInvestImg from '@/assets/projects/screenshots/altinvest.png';
 import ascendence from '@/assets/projects/screenshots/ascendence.mp4';
 import polaris from '@/assets/projects/screenshots/polaris.mp4';
+import campusIntelImg from '@/assets/projects/posters/campus_intel.jpg';
+import floodAlertImg from '@/assets/projects/posters/flood_alert.jpg';
+import zencareImg from '@/assets/projects/posters/zencare.jpg';
+import crateImg from '@/assets/projects/posters/crate.jpg';
+import altInvestImg from '@/assets/projects/posters/altinvest.jpg';
+import ascendenceImg from '@/assets/projects/posters/ascendence.jpg';
+import polarisImg from '@/assets/projects/posters/polaris.jpg';
 
 export const projectsData = [
 {
@@ -24,7 +26,7 @@ export const projectsData = [
     "Builds job-specific interview questions mapped to your own real projects"
   ],
   "why": "Built so job seekers can tailor every application fast, without claiming anything they cannot defend in an interview.",
-  "preview": null,
+  "preview": polarisImg,
   "video": polaris,
   "link": "",
   "github": "https://github.com/shauncode24/polaris"
@@ -56,7 +58,7 @@ export const projectsData = [
     "Row Level Security keeps each user's data private and isolated"
   ],
   "why": "Applying abroad means a hundred scattered details, so I built one place to track every step, deadline and cost.",
-  "preview": null,
+  "preview": ascendenceImg,
   "video": ascendence,
   "link": "",
   "github": "https://github.com/shauncode24/masters-portal"

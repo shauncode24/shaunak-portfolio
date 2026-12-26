@@ -10,7 +10,7 @@ export const useAssetLoader = (imageSources) => {
         const handleImageLoad = () => {
             loadedCount++;
             if (loadedCount === totalImages) {
-                setTimeout(() => setIsLoaded(true), 800);
+                setIsLoaded(true);
             }
         };
 

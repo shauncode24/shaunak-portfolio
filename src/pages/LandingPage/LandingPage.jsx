@@ -9,10 +9,10 @@ import { useParallax } from '@/hooks/landing/useParallax';
 import { useAssetLoader } from '@/hooks/landing/useAssetLoader';
 
 // Assets
-import bgNight from '@/assets/landing_page/bg_night.png';
-import bgDay from '@/assets/landing_page/bg_day.png';
-import bgSunrise from '@/assets/landing_page/bg_sunrise.png';
-import bgSunset from '@/assets/landing_page/bg_sunset.png';
+import bgNight from '@/assets/landing_page/bg_night.webp';
+import bgDay from '@/assets/landing_page/bg_day.webp';
+import bgSunrise from '@/assets/landing_page/bg_sunrise.webp';
+import bgSunset from '@/assets/landing_page/bg_sunset.webp';
 import fireplace from '@/assets/landing_page/fireplace.gif';
 import fireplaceExtinguish from '@/assets/landing_page/fireplace_extinguish.gif';
 import FireplaceEffects from '@/components/effects/SmokeEffect';
@@ -79,7 +79,7 @@ export default function LandingPage() {
         e.stopPropagation();
         if (isEntering) return;
         setIsEntering(true);
-        setTimeout(() => navigate('/homepage'), 700);
+        setTimeout(() => navigate('/homepage'), 320);
     };
     const fireflies = useMemo(() => generateFireflies(), []);
 

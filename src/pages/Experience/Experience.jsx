@@ -8,6 +8,7 @@ import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
 import ExperienceDetail from '@/components/experience/ExperienceDetail';
 import { levelUp } from '@/audio/sounds';
+import { panelMotion } from '@/utils/motion';
 import { experienceData, getLevel, getXpProgress } from '@/data/experienceData';
 
 // Each experience gets its own frame icon so the nodes read as different advancements.
@@ -58,10 +59,7 @@ export default function Experience({ onClose }) {
                         key="map"
                         className="experience-content-wrapper"
                         onClick={(e) => e.stopPropagation()}
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0.8, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
+                        {...panelMotion}
                     >
                         <button className="experience-mobile-close" onClick={onClose} aria-label="Close">
                             <FiX size={18} />
@@ -112,7 +110,7 @@ export default function Experience({ onClose }) {
                                         className="exp-xp__fill"
                                         initial={{ width: 0 }}
                                         animate={{ width: `${xpProgress * 98.9}%` }}
-                                        transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
+                                        transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
                                         onAnimationComplete={handleXpFilled}
                                     />
                                 </div>

@@ -1,35 +1,13 @@
 import { useState, useEffect } from "react";
 import "./LoadingScreen.css";
-import { useProgress } from "@react-three/drei";
+import { preloadAssets } from "@/utils/preloadAssets";
 
 const LoadingScreen = ({ onFinished }) => {
-    const { progress: realProgress } = useProgress();
-    const [fakeProgress, setFakeProgress] = useState(0);
+    const [progress, setProgress] = useState(0); // real share of assets loaded
     const [isRevealed, setIsRevealed] = useState(false);
     const [isAnimationFinished, setIsAnimationFinished] = useState(false);
 
-    // Normalize progress to ensure it completes even if Three.js loader is idle
-    const progress = Math.max(realProgress, fakeProgress);
-
-    useEffect(() => {
-        // Randomized, accelerating progress simulation
-        if (fakeProgress < 100) {
-            // As progress increases, the potential delay decreases (acceleration)
-            // Base delay range: 50ms - 500ms
-            // Acceleration factor: (100 - fakeProgress) / 100 -> 1.0 down to 0.0
-            const acceleration = Math.max(0.1, (100 - fakeProgress) / 100);
-            const randomDelay = Math.random() * 400 * acceleration + 50;
-
-            // Random chunk size: 1% to 15%
-            const randomIncrement = Math.floor(Math.random() * 15) + 1;
-
-            const timeout = setTimeout(() => {
-                setFakeProgress(prev => Math.min(prev + randomIncrement, 100));
-            }, randomDelay);
-
-            return () => clearTimeout(timeout);
-        }
-    }, [fakeProgress]);
+    useEffect(() => preloadAssets(setProgress), []);
 
     const handleReveal = () => {
         setIsRevealed(true);

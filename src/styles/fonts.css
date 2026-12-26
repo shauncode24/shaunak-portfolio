@@ -11,7 +11,7 @@
   src: url("../assets/fonts/Minecraft_Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
+  font-display: block; /* never flash a fallback font (loading screen percentage) */
 }
 
 @font-face {

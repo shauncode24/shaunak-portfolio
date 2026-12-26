@@ -303,13 +303,12 @@ const decode = (url) => {
 const registered = new Set();
 
 // Download (and, once audio is unlocked, decode) samples ahead of their first use
-export const preloadSamples = (...urls) => {
-    urls.forEach((url) => {
-        registered.add(url);
-        if (typeof window !== 'undefined') fetchRaw(url).catch(() => { });
-        decode(url);
-    });
-};
+// Resolves once they are all downloaded and decoded (failures resolve too)
+export const preloadSamples = (...urls) => Promise.all(urls.map((url) => {
+    registered.add(url);
+    if (typeof window !== 'undefined') fetchRaw(url).catch(() => { });
+    return Promise.resolve(decode(url)).catch(() => { });
+}));
 
 const startSample = ({ buffer, offset }, gain) => {
     const source = ctx.createBufferSource();

@@ -5,6 +5,7 @@ import Homepage from './pages/Homepage/Homepage';
 import LoadingScreen from './pages/LoadingScreen/LoadingScreen';
 import PauseMenu from '@/components/ui/PauseMenu';
 import { installClickSfx } from '@/audio/clickSfx';
+import { preloadAssets } from '@/utils/preloadAssets';
 
 const PageTitleUpdater = () => {
   const location = useLocation();
@@ -43,6 +44,7 @@ function App() {
 
   // Every click sound on the site is played from here (see audio/clickSfx.js)
   useEffect(() => installClickSfx(), []);
+  useEffect(() => { preloadAssets(); }, []);
 
   return (
     <>

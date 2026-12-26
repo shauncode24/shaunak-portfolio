@@ -1,4 +1,5 @@
 import "./Skills.css";
+import { panelMotion } from '@/utils/motion';
 import arrow from "@/assets/skills/crafting_arrow.png";
 import craftingBook from "@/assets/skills/crafting_book.png";
 import craftingBookSelected from "@/assets/skills/crafting_book_selected.png";
@@ -59,10 +60,7 @@ export default function Skills({ onClose }) {
             <motion.div
                 className={`mc-root ${isPortrait && isMobile ? 'mc-root-mobile-portrait' : ''}`}
                 onClick={(e) => e.stopPropagation()}
-                initial={{ scale: 0.95, opacity: 0, filter: 'blur(10px)' }}
-                animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-                exit={{ scale: 0.95, opacity: 0, filter: 'blur(10px)' }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                {...panelMotion}
             >
                 <button className="skills-mobile-close" onClick={onClose} aria-label="Close">
                     <FiX size={18} />
