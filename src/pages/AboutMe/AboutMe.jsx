@@ -220,7 +220,7 @@ export default function AboutMe({ onClose }) {
                     <McButton as="a" href={resumePdf} download="Shaun_Resume.pdf">
                         Download Resume
                     </McButton>
-                    <McButton onClick={onClose}>Done</McButton>
+                    <McButton data-sfx="chestClose" onClick={onClose}>Done</McButton>
                 </>
             }
         >

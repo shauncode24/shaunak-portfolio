@@ -20,9 +20,7 @@ import RainEffect from '@/components/effects/RainEffect';
 
 // Utils
 import { generateFireflies } from '@/utils/fireflies';
-import { playSample, unlock } from '@/audio/audioEngine';
-import { thunder, hiss, crackle } from '@/audio/sfx';
-import buttonClick from '@/assets/audio/sfx/button_click.mp3';
+import { thunder } from '@/audio/sounds';
 
 export default function LandingPage() {
     const navigate = useNavigate();
@@ -57,11 +55,8 @@ export default function LandingPage() {
 
     // Clicking the fire: sparks pop and the wood crackles; the rain-soaked fire only hisses
     const handleFireClick = (e) => {
-        if (isRainOn) {
-            hiss();
-            return;
-        }
-        crackle();
+        // Sparks only; the fireplace makes no click sound (data-sfx="none" below)
+        if (isRainOn) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const originX = rect.left + rect.width / 2;
         const originY = rect.top + rect.height * 0.3;
@@ -83,8 +78,6 @@ export default function LandingPage() {
     const handleEnter = (e) => {
         e.stopPropagation();
         if (isEntering) return;
-        unlock();
-        playSample(buttonClick, 0.5);
         setIsEntering(true);
         setTimeout(() => navigate('/homepage'), 700);
     };
@@ -211,6 +204,7 @@ export default function LandingPage() {
                 className={`landing-fireplace ${!isRainOn && isLoaded ? 'appear' : ''}`}
                 src={fireplace}
                 alt="Fireplace"
+                data-sfx="none"
                 onClick={handleFireClick}
                 style={fireplaceTransform}
             />
@@ -218,6 +212,7 @@ export default function LandingPage() {
                 className={`landing-fireplace extinguished ${isRainOn && isLoaded ? 'appear' : ''}`}
                 src={fireplaceExtinguish}
                 alt="Extinguished Fireplace"
+                data-sfx="none"
                 onClick={handleFireClick}
                 style={fireplaceTransform}
             />

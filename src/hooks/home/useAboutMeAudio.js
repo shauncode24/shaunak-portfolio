@@ -1,8 +1,6 @@
 import { useAudioState } from '@/audio/useAudio';
-import { setMusicOn, getState, playSample } from '@/audio/audioEngine';
-import dogBark from '@/assets/audio/sfx/dog_bark.mp3';
-import chestOpenSound from '@/assets/audio/sfx/chest_open.ogg';
-import chestCloseSound from '@/assets/audio/sfx/chest_close.ogg';
+import { setMusicOn, getState } from '@/audio/audioEngine';
+import { chestClose } from '@/audio/sounds';
 
 export const useAboutMeAudio = () => {
     const { musicOn } = useAudioState();
@@ -13,9 +11,8 @@ export const useAboutMeAudio = () => {
         isMusicOn: musicOn,
         toggleMusic,
         actions: {
-            playDogBark: () => playSample(dogBark, 0.2),
-            playChestOpen: () => playSample(chestOpenSound, 0.2),
-            playChestClose: () => playSample(chestCloseSound, 0.2),
+            // Clicks get their sounds from audio/clickSfx.js; this one is for closing with Esc
+            playChestClose: chestClose,
         },
     };
 };

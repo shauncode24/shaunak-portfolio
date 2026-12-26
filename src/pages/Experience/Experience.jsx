@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FiX } from 'react-icons/fi';
 import './Experience.css';
@@ -7,6 +7,7 @@ import iconNew from '@/assets/experience/icon_new_exp.png';
 import iconNew2 from '@/assets/experience/icon_new_exp_2.png';
 import iconStart from '@/assets/experience/icon_start_exp.png';
 import ExperienceDetail from '@/components/experience/ExperienceDetail';
+import { levelUp } from '@/audio/sounds';
 import { experienceData, getLevel, getXpProgress } from '@/data/experienceData';
 
 // Each experience gets its own frame icon so the nodes read as different advancements.
@@ -18,6 +19,15 @@ export default function Experience({ onClose }) {
     // Level = internships; fill = progress through the latest one (see experienceData.js)
     const level = getLevel();
     const xpProgress = getXpProgress();
+
+    // Level-up sound when the XP bar finishes filling; once per opening, not again when
+    // coming back from an experience's detail screen
+    const leveledUp = useRef(false);
+    const handleXpFilled = () => {
+        if (leveledUp.current) return;
+        leveledUp.current = true;
+        levelUp();
+    };
 
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -103,6 +113,7 @@ export default function Experience({ onClose }) {
                                         initial={{ width: 0 }}
                                         animate={{ width: `${xpProgress * 98.9}%` }}
                                         transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
+                                        onAnimationComplete={handleXpFilled}
                                     />
                                 </div>
                             </div>

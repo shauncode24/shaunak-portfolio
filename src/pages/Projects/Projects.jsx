@@ -12,7 +12,7 @@ import buttonTemplate from '@/assets/ui/button_template.png';
 import pageButton from '@/assets/projects/ui/page_button.png';
 import pageButtonHover from '@/assets/projects/ui/page_button_hover.png';
 import { motion, AnimatePresence } from 'motion/react';
-import { pageTurn, anvil } from '@/audio/sfx';
+import { pageTurn } from '@/audio/sounds';
 
 // Desktop uses the wide book art (1717x810). It is laid out at a fixed 1240x585 "stage" and the
 // whole stage is scaled to fit the window, so text and art always keep the same proportions.
@@ -41,34 +41,31 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
     const [direction, setDirection] = useState(1);
     const [layout, setLayout] = useState(getBookLayout);
 
-    // Anvil clang when the book opens
-    useEffect(() => {
-        anvil();
-    }, []);
-
     useEffect(() => {
         const handleResize = () => setLayout(getBookLayout());
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const goNext = () => {
+    // Mouse/touch presses on the page buttons get their page-turn sound from audio/clickSfx.js
+    // (data-sfx="pageTurn"), so only keyboard turns play it here.
+    const goNext = (fromKey = false) => {
         setDirection(1);
-        pageTurn();
+        if (fromKey) pageTurn();
         onNextProject();
     };
 
-    const goPrev = () => {
+    const goPrev = (fromKey = false) => {
         setDirection(-1);
-        pageTurn();
+        if (fromKey) pageTurn();
         onPrevProject();
     };
 
     // Arrow keys turn the page
     useEffect(() => {
         const handleKeyDown = (e) => {
-            if (e.key === 'ArrowRight') goNext();
-            if (e.key === 'ArrowLeft') goPrev();
+            if (e.key === 'ArrowRight') goNext(true);
+            if (e.key === 'ArrowLeft') goPrev(true);
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
@@ -203,8 +200,9 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
                     alt="Next Project"
                     role="button"
                     tabIndex={0}
-                    onClick={goNext}
-                    onKeyDown={(e) => { if (e.key === 'Enter') goNext(); }}
+                    data-sfx="pageTurn"
+                    onClick={() => goNext()}
+                    onKeyDown={(e) => { if (e.key === 'Enter') goNext(true); }}
                     onMouseEnter={(e) => e.currentTarget.src = pageButtonHover}
                     onMouseLeave={(e) => e.currentTarget.src = pageButton}
                 />
@@ -214,8 +212,9 @@ export default function Projects({ project, onNextProject, onPrevProject, curren
                     alt="Previous Project"
                     role="button"
                     tabIndex={0}
-                    onClick={goPrev}
-                    onKeyDown={(e) => { if (e.key === 'Enter') goPrev(); }}
+                    data-sfx="pageTurn"
+                    onClick={() => goPrev()}
+                    onKeyDown={(e) => { if (e.key === 'Enter') goPrev(true); }}
                     onMouseEnter={(e) => e.currentTarget.src = pageButtonHover}
                     onMouseLeave={(e) => e.currentTarget.src = pageButton}
                 />

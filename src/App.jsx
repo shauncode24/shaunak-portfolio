@@ -4,8 +4,7 @@ import LandingPage from './pages/LandingPage/LandingPage';
 import Homepage from './pages/Homepage/Homepage';
 import LoadingScreen from './pages/LoadingScreen/LoadingScreen';
 import PauseMenu from '@/components/ui/PauseMenu';
-import { playSample } from '@/audio/audioEngine';
-import buttonClickSound from '@/assets/audio/sfx/button_click.mp3';
+import { installClickSfx } from '@/audio/clickSfx';
 
 const PageTitleUpdater = () => {
   const location = useLocation();
@@ -42,48 +41,8 @@ function App() {
     setIsLoading(false);
   };
 
-  useEffect(() => {
-    const handleGlobalClick = (e) => {
-      // 1. Exclude the Chest immediately
-      if (e.target.closest('.chest-wrapper') || e.target.closest('.homepage-chest')) {
-        return;
-      }
-
-      // 2. define interactive elements
-      // We check for standard interactive tags, roles, or common "clickable" classes
-      const interactiveSelector = `
-        button, a, 
-        input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"],
-        select, textarea,
-        [role="button"], [role="link"], [role="menuitem"], [role="tab"],
-        .homepage-interactive-wrapper,
-        .pixel-button,
-        .experience-node,
-        .exp-close-btn,
-        .exp-action-btn,
-        .mobile-nav-item,
-        .homepage-resume-wrapper,
-        .nav-arrow,
-        .close-button,
-        .clickable,
-        .cursor-pointer
-      `;
-
-      // 3. Check if the clicked element or its parent matches
-      const target = e.target.closest(interactiveSelector);
-
-      // 4. ALSO check if the computed cursor is 'pointer' - this catches most React clickables
-      const computedStyle = window.getComputedStyle(e.target);
-      const isPointer = computedStyle.cursor === 'pointer';
-
-      if (target || isPointer) {
-        playSample(buttonClickSound, 0.5);
-      }
-    };
-
-    window.addEventListener('click', handleGlobalClick);
-    return () => window.removeEventListener('click', handleGlobalClick);
-  }, []);
+  // Every click sound on the site is played from here (see audio/clickSfx.js)
+  useEffect(() => installClickSfx(), []);
 
   return (
     <>

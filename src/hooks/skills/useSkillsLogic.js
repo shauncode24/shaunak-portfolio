@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { skillsData, recipes } from "@/data/skillsData";
-import { xpOrb } from "@/audio/sfx";
+import { xpOrb } from "@/audio/sounds";
 
 const DISCOVERED_KEY = "portfolio-discovered-recipes";
 const FILL_DELAY_MS = 140;

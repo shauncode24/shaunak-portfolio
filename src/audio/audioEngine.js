@@ -74,27 +74,43 @@ const applyMaster = () => {
     master.gain.linearRampToValueAtTime(masterLevel(), t + 0.05);
 };
 
-// Browsers only allow audio after a gesture, so the context is created on the first one.
+// Creating an AudioContext opens the audio device, which can block for 100+ ms on Windows. So it
+// is created early (on the first mouse/touch movement), while it is still allowed to stay
+// suspended, and the first real gesture only has to resume it, which is instant.
+const createContext = () => {
+    if (ctx) return ctx;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    ctx = new Ctx({ latencyHint: 'interactive' });
+    master = ctx.createGain();
+    master.gain.value = masterLevel();
+    master.connect(ctx.destination);
+    applyAmbience();
+    decodeRegistered();
+    return ctx;
+};
+
+// Browsers only allow audio to start after a gesture; this resumes the context on one.
 export const unlock = () => {
-    if (!ctx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        ctx = new Ctx();
-        master = ctx.createGain();
-        master.gain.value = masterLevel();
-        master.connect(ctx.destination);
-        applyAmbience();
-    }
+    if (!createContext()) return null;
     if (ctx.state === 'suspended') ctx.resume().catch(() => { });
     return ctx;
 };
 
 if (typeof window !== 'undefined') {
     ['pointerdown', 'keydown'].forEach((evt) => window.addEventListener(evt, unlock, { capture: true, passive: true }));
+    const warmUp = () => {
+        createContext();
+        ['pointermove', 'touchstart'].forEach((evt) => window.removeEventListener(evt, warmUp, true));
+    };
+    ['pointermove', 'touchstart'].forEach((evt) => window.addEventListener(evt, warmUp, { capture: true, passive: true }));
 }
 
 // The context and master bus, or null until the first user gesture (so sfx stay silent, never throw)
 export const getAudio = () => (ctx ? { ctx, master } : null);
+
+// True once a gesture has unlocked audio (for sounds that are not themselves triggered by one)
+export const isRunning = () => Boolean(ctx) && ctx.state === 'running';
 
 const fade = (gainNode, target, seconds) => {
     const t = ctx.currentTime;
@@ -234,32 +250,88 @@ export const setMusicOn = (musicOn) => {
 };
 
 // ---------- One-shot samples ----------
+// Files are downloaded as soon as they are registered and decoded the moment the audio context
+// exists, so a click plays its sound synchronously instead of waiting on fetch + decode.
 const rawCache = new Map();
-const bufferCache = new Map();
+const bufferCache = new Map(); // url -> Promise<{ buffer, offset }>
+const ready = new Map();       // url -> { buffer, offset } once decoded
 
 const fetchRaw = (url) => {
     if (!rawCache.has(url)) rawCache.set(url, fetch(url).then((r) => r.arrayBuffer()));
     return rawCache.get(url);
 };
 
-const getBuffer = (url) => {
+// MP3/OGG files often start with encoder padding or a few ms of silence; skip it so the
+// sound lands on the click rather than after it.
+const leadingSilence = (buffer) => {
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+        if (Math.abs(data[i]) > 0.01) return Math.max(0, i - 32) / buffer.sampleRate;
+    }
+    return 0;
+};
+
+// Decoding needs a context, but the real one only exists after the first gesture. An offline
+// context can decode right away (no gesture needed), so samples are ready before the first click.
+let decoder = null;
+const getDecoder = () => {
+    if (ctx) return ctx;
+    if (!decoder && typeof window !== 'undefined') {
+        const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (Offline) decoder = new Offline(1, 1, 48000);
+    }
+    return decoder;
+};
+
+const decode = (url) => {
+    const dec = getDecoder();
+    if (!dec) return null;
     if (!bufferCache.has(url)) {
-        bufferCache.set(url, fetchRaw(url).then((raw) => ctx.decodeAudioData(raw.slice(0))));
+        const p = fetchRaw(url)
+            .then((raw) => dec.decodeAudioData(raw.slice(0)))
+            .then((buffer) => {
+                const entry = { buffer, offset: leadingSilence(buffer) };
+                ready.set(url, entry);
+                return entry;
+            });
+        p.catch(() => bufferCache.delete(url));
+        bufferCache.set(url, p);
     }
     return bufferCache.get(url);
 };
 
-export const playSample = (url, gain = 1) => {
-    if (!ctx) return;
-    getBuffer(url).then((buffer) => {
-        const source = ctx.createBufferSource();
-        const g = ctx.createGain();
-        g.gain.value = gain;
-        source.buffer = buffer;
-        source.connect(g).connect(master);
-        source.start();
-    }).catch(() => { });
+const registered = new Set();
+
+// Download (and, once audio is unlocked, decode) samples ahead of their first use
+export const preloadSamples = (...urls) => {
+    urls.forEach((url) => {
+        registered.add(url);
+        if (typeof window !== 'undefined') fetchRaw(url).catch(() => { });
+        decode(url);
+    });
 };
 
-// Start downloading the click sound now so the very first click is not silent
-if (typeof window !== 'undefined') fetchRaw(buttonClick);
+const startSample = ({ buffer, offset }, gain) => {
+    const source = ctx.createBufferSource();
+    const g = ctx.createGain();
+    g.gain.value = gain;
+    source.buffer = buffer;
+    source.connect(g).connect(master);
+    source.start(0, offset);
+};
+
+export const playSample = (url, gain = 1) => {
+    if (!ctx) unlock();
+    if (!ctx) return;
+    const entry = ready.get(url);
+    if (entry) {
+        startSample(entry, gain); // the normal path: no awaiting, plays on this event
+        return;
+    }
+    decode(url)?.then((e) => startSample(e, gain)).catch(() => { });
+};
+
+// Decode everything registered as soon as the context is created on the first gesture
+const decodeRegistered = () => registered.forEach((url) => decode(url));
+
+preloadSamples(buttonClick);

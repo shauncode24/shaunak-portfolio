@@ -131,7 +131,7 @@ Detail screen
 - [x] Shift-click or double-click a skill to send it to the first empty slot
 - [x] Clicking a recipe clears the grid and places the ingredients one by one (140 ms apart)
 - [x] Hover tooltip with the skill name only, framed with `hover.png` (9-slice border-image, 13px pixel font, 6px/14px padding), follows the cursor, mouse-only; applies to inventory and grid slots
-- [x] Correct craft: synthesized chime (Web Audio, no audio file) plus a pixel particle burst from the result slot
+- [x] Correct craft: XP orb sound (xp_orb.mp3) plus a pixel particle burst from the result slot
 - [x] "Discovered X/16" recipe counter, saved in `localStorage`
 - [x] Recipe book shows undiscovered recipes as dark silhouettes with a "???" tooltip (still clickable to auto-fill)
 - [x] Near-miss hint: when one ingredient is missing, the result slot shows a faded "???" icon
@@ -157,7 +157,7 @@ Detail screen
   - [ ] Craft the MERN stack
   - [ ] Open the chest twice
 - [ ] `/` chat styled like Minecraft chat (`/hire`, `/resume`, `/email`)
-- [x] Sound pass: chest (already in), book page, anvil (project open), XP orb (on craft); the advancement-toast part is still open
+- [x] Sound pass: chest, book page turn, XP orb (on craft), XP level-up (Experience bar), thunder (rain), random cat meow (homepage); all are audio files now, played on press with no doubles (anvil and fire crackle/hiss removed); the advancement-toast part is still open
 - [x] Pause-menu-style volume slider (plus a global mute, both saved in `localStorage`)
 
 ---

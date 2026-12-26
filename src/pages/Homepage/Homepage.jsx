@@ -19,6 +19,7 @@ import sign from '@/assets/about_me/item_frame.png';
 import expButton from '@/assets/experience/exp_button.png';
 import { projectsData } from '@/data/projectsData';
 import { useAboutMeAudio } from '@/hooks/home/useAboutMeAudio';
+import { useRandomMeow } from '@/hooks/home/useRandomMeow';
 import { useDogAnimation } from '@/hooks/home/useDogAnimation';
 import { useProjectNavigation } from '@/hooks/home/useProjectNavigation';
 import { useAboutMeInteractions } from '@/hooks/home/useAboutMeInteractions';
@@ -49,6 +50,8 @@ export default function Homepage({ initialPanel = null }) {
         activeComponent,
         setActiveComponent
     } = useAboutMeInteractions(actions.playChestClose, initialPanel);
+
+    useRandomMeow(Boolean(activeComponent));
 
     useEffect(() => {
         setPanelOpen(Boolean(activeComponent));
@@ -125,10 +128,8 @@ export default function Homepage({ initialPanel = null }) {
             <div className={`homepage-items-container ${isLoaded ? 'appear' : ''}`}>
                 <div
                     className="homepage-interactive-wrapper chest-wrapper"
-                    onClick={() => {
-                        actions.playChestOpen();
-                        setActiveComponent('about');
-                    }}
+                    data-sfx="chestOpen"
+                    onClick={() => setActiveComponent('about')}
                 >
                     <img
                         className="homepage-overlay homepage-chest"
@@ -176,7 +177,7 @@ export default function Homepage({ initialPanel = null }) {
                 alt="Dog"
                 onMouseEnter={() => setIsDogHovered(true)}
                 onMouseLeave={() => setIsDogHovered(false)}
-                onClick={actions.playDogBark}
+                data-sfx="dogBark"
             />
 
 
@@ -209,10 +210,7 @@ export default function Homepage({ initialPanel = null }) {
                         transition={{ duration: 0.2 }}
                         style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 50 }}
                     >
-                        <AboutMe onClose={() => {
-                            actions.playChestClose();
-                            setActiveComponent(null);
-                        }} />
+                        <AboutMe onClose={() => setActiveComponent(null)} />
                     </motion.div>
                 )}
                 {activeComponent === 'skills' && (
